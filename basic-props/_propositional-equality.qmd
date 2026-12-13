@@ -8,13 +8,12 @@ The equality relation. It has one introduction rule, `Eq.refl`.
 We use `a = b` as notation for `Eq a b`.
 A fundamental property of equality is that it is an equivalence relation.
 
-```
+```lean
 variable (α : Type) (a b c d : α)
 variable (hab : a = b) (hcb : c = b) (hcd : c = d)
 
 example : a = d :=
   Eq.trans (Eq.trans hab (Eq.symm hcb)) hcd
-
 ```
 
 Equality is much more than an equivalence relation, however. It has the important property that every assertion
@@ -22,7 +21,7 @@ respects the equivalence, in the sense that we can substitute equal expressions 
 That is, given `h1 : a = b` and `h2 : p a`, we can construct a proof for `p b` using substitution: `Eq.subst h1 h2`.
 Example:
 
-```
+```lean
 example (α : Type) (a b : α) (p : α → Prop)
         (h1 : a = b) (h2 : p a) : p b :=
   Eq.subst h1 h2
@@ -30,7 +29,6 @@ example (α : Type) (a b : α) (p : α → Prop)
 example (α : Type) (a b : α) (p : α → Prop)
     (h1 : a = b) (h2 : p a) : p b :=
   h1 ▸ h2
-
 ```
 
 The triangle in the second presentation is a macro built on top of `Eq.subst` and `Eq.symm`, and you can enter it by typing `\t`.
@@ -40,8 +38,9 @@ Conventions for notations in identifiers:
 
 - The recommended spelling of `=` in identifiers is `eq`.
 
-`Eq.refl a : a = a` is reflexivity, the unique constructor of the
-equality type. See also `rfl`, which is usually used instead.
+```lean
+Eq.refl.{u_1} {α : Sort u_1} (a : α) : a = a
+```
 
 Propositional Equality
 
@@ -70,7 +69,7 @@ for `Eq.trans h₁ h₂`.
 
 For more information: [Equality](https://lean-lang.org/theorem_proving_in_lean4/quantifiers_and_equality.html#equality)
 
-The substitution principle for equality. If `a = b ` and `P a` holds,
+The substitution principle for equality. If `a = b` and `P a` holds,
 then `P b` also holds. We conventionally use the name `motive` for `P` here,
 so that you can specify it explicitly using e.g.
 `Eq.subst (motive := fun x => x < 5)` if it is not otherwise inferred correctly.
@@ -175,7 +174,9 @@ Conventions for notations in identifiers:
 
 - The recommended spelling of `≍` in identifiers is `heq`.
 
-Reflexivity of heterogeneous equality.
+```lean
+HEq.refl.{u} {α : Sort u} (a : α) : a ≍ a
+```
 
 Heterogeneous Equality
 

@@ -12,7 +12,7 @@ function, but the square brackets on the `[i : α]` argument means that it will
 attempt to construct this argument by typeclass inference. (This will fail if
 `α` is not a `class`.) Example:
 
-```
+```lean
 #check (inferInstance : Inhabited Nat) -- Inhabited Nat
 
 def foo : Inhabited (Nat × Nat) :=
@@ -20,7 +20,6 @@ def foo : Inhabited (Nat × Nat) :=
 
 example : foo.default = (default, default) :=
   rfl
-
 ```
 
 `inferInstanceAs α` synthesizes an instance of type `α` and then adjusts it to conform to the
@@ -28,10 +27,9 @@ expected type `β`, which must be inferable from context.
 
 Example:
 
-```
+```lean
 def D := Nat
 instance : Inhabited D := inferInstanceAs (Inhabited Nat)
-
 ```
 
 The adjustment will make sure that when the resulting instance will not "leak" the RHS `Nat` when
@@ -463,16 +461,30 @@ If the instance does not reduce to a constructor application and its type does n
 
 ### Options {#The-Lean-Language-Reference--Type-Classes--Instance-Synthesis--Options}
 
-use optimization that relies on 'morally canonical' instances during type class resolution
+```lean
+true
+```
 
-maximum amount of heartbeats per typeclass resolution problem. A heartbeat is number of (small) memory allocations (in thousands), 0 means no limit
+```lean
+20000
+```
 
-maximum number of instances used to construct a solution in the type class instance synthesis procedure
+```lean
+128
+```
 
-wrap instance bodies in `inferInstanceAs` and the default `deriving` handler
+```lean
+true
+```
 
-when recursing into sub-instances, reuse existing instances for the target type instead of re-wrapping them, which can be important to avoid non-defeq instance diamonds
+```lean
+true
+```
 
-wrap non-reducible instances in auxiliary definitions to fix their types
+```lean
+true
+```
 
-wrap data fields in auxiliary definitions to fix their types
+```lean
+true
+```

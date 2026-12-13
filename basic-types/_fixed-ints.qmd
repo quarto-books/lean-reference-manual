@@ -13,8 +13,9 @@ Unsigned integers that are the size of a word on the platform's architecture.
 On a 32-bit architecture, `USize` is equivalent to `UInt32`. On a 64-bit machine, it is equivalent
 to `UInt64`.
 
-Creates a `USize` from a `BitVec System.Platform.numBits`. This function is overridden with a
-native implementation.
+```lean
+USize.ofBitVec
+```
 
 Unpacks a `USize` into a `BitVec System.Platform.numBits`. This function is overridden with a native
 implementation.
@@ -24,7 +25,9 @@ Unsigned 8-bit integers.
 This type has special support in the compiler so it can be represented by an unboxed 8-bit value
 rather than wrapping a `BitVec 8`.
 
-Creates a `UInt8` from a `BitVec 8`. This function is overridden with a native implementation.
+```lean
+UInt8.ofBitVec
+```
 
 Unpacks a `UInt8` into a `BitVec 8`. This function is overridden with a native implementation.
 
@@ -33,7 +36,9 @@ Unsigned 16-bit integers.
 This type has special support in the compiler so it can be represented by an unboxed 16-bit value
 rather than wrapping a `BitVec 16`.
 
-Creates a `UInt16` from a `BitVec 16`. This function is overridden with a native implementation.
+```lean
+UInt16.ofBitVec
+```
 
 Unpacks a `UInt16` into a `BitVec 16`. This function is overridden with a native implementation.
 
@@ -42,7 +47,9 @@ Unsigned 32-bit integers.
 This type has special support in the compiler so it can be represented by an unboxed 32-bit value
 rather than wrapping a `BitVec 32`.
 
-Creates a `UInt32` from a `BitVec 32`. This function is overridden with a native implementation.
+```lean
+UInt32.ofBitVec
+```
 
 Unpacks a `UInt32` into a `BitVec 32`. This function is overridden with a native implementation.
 
@@ -51,7 +58,9 @@ Unsigned 64-bit integers.
 This type has special support in the compiler so it can be represented by an unboxed 64-bit value
 rather than wrapping a `BitVec 64`.
 
-Creates a `UInt64` from a `BitVec 64`. This function is overridden with a native implementation.
+```lean
+UInt64.ofBitVec
+```
 
 Unpacks a `UInt64` into a `BitVec 64`. This function is overridden with a native implementation.
 
@@ -62,12 +71,20 @@ Signed integers that are the size of a word on the platform's architecture.
 On a 32-bit architecture, `ISize` is equivalent to `Int32`. On a 64-bit machine, it is equivalent to
 `Int64`. This type has special support in the compiler so it can be represented by an unboxed value.
 
+```lean
+ISize.ofUSize
+```
+
 Converts a word-sized signed integer into the word-sized unsigned integer that is its two's
 complement encoding.
 
 Signed 8-bit integers.
 
 This type has special support in the compiler so it can be represented by an unboxed 8-bit value.
+
+```lean
+Int8.ofUInt8
+```
 
 Converts an 8-bit signed integer into the 8-bit unsigned integer that is its two's complement
 encoding.
@@ -76,6 +93,10 @@ Signed 16-bit integers.
 
 This type has special support in the compiler so it can be represented by an unboxed 16-bit value.
 
+```lean
+Int16.ofUInt16
+```
+
 Converts an 16-bit signed integer into the 16-bit unsigned integer that is its two's complement
 encoding.
 
@@ -83,12 +104,20 @@ Signed 32-bit integers.
 
 This type has special support in the compiler so it can be represented by an unboxed 32-bit value.
 
+```lean
+Int32.ofUInt32
+```
+
 Converts an 32-bit signed integer into the 32-bit unsigned integer that is its two's complement
 encoding.
 
 Signed 64-bit integers.
 
 This type has special support in the compiler so it can be represented by an unboxed 64-bit value.
+
+```lean
+Int64.ofUInt64
+```
 
 Converts an 64-bit signed integer into the 64-bit unsigned integer that is its two's complement
 encoding.

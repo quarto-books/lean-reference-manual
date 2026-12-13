@@ -63,82 +63,98 @@ Many of the constructors of `IO.Error` correspond to POSIX error numbers. In the
 documentation string lists POSIX standard error macros that correspond to the error. This list is
 not necessarily exhaustive, and these constructor includes a field for the underlying error number.
 
-The operation failed because a file already exists.
+```lean
+IO.Error.alreadyExists (filename : Option String)
+  (osCode : UInt32) (details : String) : IO.Error
+```
 
-This corresponds to POSIX errors `EEXIST`, `EINPROGRESS`, and `EISCONN`.
+```lean
+IO.Error.otherError (osCode : UInt32) (details : String) :
+  IO.Error
+```
 
-Some error not covered by the other constructors of `IO.Error` occurred.
+```lean
+IO.Error.resourceBusy (osCode : UInt32) (details : String) :
+  IO.Error
+```
 
-This also includes POSIX error `EFAULT`.
+```lean
+IO.Error.resourceVanished (osCode : UInt32)
+  (details : String) : IO.Error
+```
 
-A necessary resource was busy.
+```lean
+IO.Error.unsupportedOperation (osCode : UInt32)
+  (details : String) : IO.Error
+```
 
-This corresponds to POSIX errors `EADDRINUSE`, `EBUSY`, `EDEADLK`, and `ETXTBSY`.
+```lean
+IO.Error.hardwareFault (osCode : UInt32)
+  (details : String) : IO.Error
+```
 
-A necessary resource is no longer available.
+```lean
+IO.Error.unsatisfiedConstraints (osCode : UInt32)
+  (details : String) : IO.Error
+```
 
-This corresponds to POSIX errors `ECONNRESET`, `EIDRM`, `ENETDOWN`, `ENETRESET`, `ENOLINK`, and
-`EPIPE`.
+```lean
+IO.Error.illegalOperation (osCode : UInt32)
+  (details : String) : IO.Error
+```
 
-An operation was not supported.
+```lean
+IO.Error.protocolError (osCode : UInt32)
+  (details : String) : IO.Error
+```
 
-This corresponds to POSIX errors `EADDRNOTAVAIL`, `EAFNOSUPPORT`, `ENODEV`, `ENOPROTOOPT`
-`ENOSYS`, `EOPNOTSUPP`, `ERANGE`, `ESPIPE`, and `EXDEV`.
+```lean
+IO.Error.timeExpired (osCode : UInt32) (details : String) :
+  IO.Error
+```
 
-The operation failed due to a hardware problem, such as an I/O error.
+```lean
+IO.Error.interrupted (filename : String) (osCode : UInt32)
+  (details : String) : IO.Error
+```
 
-This corresponds to the POSIX error `EIO`.
+```lean
+IO.Error.noFileOrDirectory (filename : String)
+  (osCode : UInt32) (details : String) : IO.Error
+```
 
-A constraint required by an operation was not satisfied (e.g. a directory was not empty).
+```lean
+IO.Error.invalidArgument (filename : Option String)
+  (osCode : UInt32) (details : String) : IO.Error
+```
 
-This corresponds to the POSIX error `ENOTEMPTY`.
+```lean
+IO.Error.permissionDenied (filename : Option String)
+  (osCode : UInt32) (details : String) : IO.Error
+```
 
-An inappropriate I/O control operation was attempted.
+```lean
+IO.Error.resourceExhausted (filename : Option String)
+  (osCode : UInt32) (details : String) : IO.Error
+```
 
-This corresponds to the POSIX error `ENOTTY`.
+```lean
+IO.Error.inappropriateType (filename : Option String)
+  (osCode : UInt32) (details : String) : IO.Error
+```
 
-A protocol error occurred.
+```lean
+IO.Error.noSuchThing (filename : Option String)
+  (osCode : UInt32) (details : String) : IO.Error
+```
 
-This corresponds to the POSIX errors `EPROTO`, `EPROTONOSUPPORT`, and `EPROTOTYPE`.
+```lean
+IO.Error.unexpectedEof : IO.Error
+```
 
-An operation timed out.
-
-This corresponds to the POSIX errors `ETIME`, and `ETIMEDOUT`.
-
-The operation was interrupted.
-
-This corresponds to the POSIX error `EINTR`.
-
-No such file or directory.
-
-This corresponds to the POSIX error `ENOENT`.
-
-An argument to an I/O operation was invalid.
-
-This corresponds to the POSIX errors `ELOOP`, `ENAMETOOLONG`, `EDESTADDRREQ`, `EILSEQ`, `EINVAL`, `EDOM`, `EBADF`
-`ENOEXEC`, `ENOSTR`, `ENOTCONN`, and `ENOTSOCK`.
-
-An operation failed due to insufficient permissions.
-
-This corresponds to the POSIX errors `EACCES`, `EROFS`, `ECONNABORTED`, `EFBIG`, and `EPERM`.
-
-A resource was exhausted.
-
-This corresponds to the POSIX errors  `EMFILE`, `ENFILE`, `ENOSPC`, `E2BIG`, `EAGAIN`, `EMLINK`,
-`EMSGSIZE`, `ENOBUFS`, `ENOLCK`, `ENOMEM`, and `ENOSR`.
-
-An argument was the wrong type (e.g. a directory when a file was required).
-
-This corresponds to the POSIX errors `EISDIR`, `EBADMSG`, and `ENOTDIR`.
-
-A required resource does not exist.
-
-This corresponds to the POSIX errors `ENXIO`, `EHOSTUNREACH`, `ENETUNREACH`, `ECHILD`,
-`ECONNREFUSED`, `ENODATA`, `ENOMSG`, and `ESRCH`.
-
-An unexpected end-of-file marker was encountered.
-
-Some other error occurred.
+```lean
+IO.Error.userError (msg : String) : IO.Error
+```
 
 Converts an `IO.Error` to a descriptive string.
 

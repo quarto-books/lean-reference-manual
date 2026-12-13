@@ -133,9 +133,8 @@ Universe-polymorphic identity function
 
 When fully explicit, the identity function takes a universe parameter `u`. Its signature is:
 
-```
+```lean
 id.{u} {α : Sort u} (x : α) : α
-
 ```
 
 Universe variables may additionally occur in [universe level expressions](type-system.qmd#level-expressions), which provide specific universe levels in definitions. When the polymorphic definition is instantiated with concrete levels, these universe level expressions are also evaluated to yield concrete levels.
@@ -200,9 +199,8 @@ def id' (x : α) := x
 
 results in the signature:
 
-```
+```lean
 id'.{u} {α : Sort u} (x : α) : α
-
 ```
 
 Universe monomorphism in auto-bound implicit parameters
@@ -368,7 +366,9 @@ Examples:
 - `(Nat : Type 0)`
 - `(PLift Nat : Type 1)`
 
-Wraps a proof or value to increase its type's universe level by 1.
+```lean
+PLift.up.{u}
+```
 
 Extracts a wrapped proof or value from a universe-lifted proposition or type.
 
@@ -391,6 +391,8 @@ Examples:
 - `(ULift Nat : Type 5)`
 - `(ULift.{7} (PUnit : Type 3) : Type 7)`
 
-Wraps a value to increase its type's universe level.
+```lean
+ULift.up.{r, s}
+```
 
 Extracts a wrapped value from a universe-lifted type.

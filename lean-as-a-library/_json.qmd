@@ -4,9 +4,38 @@ The `Json` datatype represents [JSON](https://www.json.org/json-en.html) values.
 
 A [JSON](https://www.json.org/json-en.html) value.
 
+```lean
+Lean.Json.null : Json
+```
+
+```lean
+Lean.Json.bool (b : Bool) : Json
+```
+
+```lean
+Lean.Json.num (n : JsonNumber) : Json
+```
+
+```lean
+Lean.Json.str (s : String) : Json
+```
+
+```lean
+Lean.Json.arr (elems : Array Json) : Json
+```
+
+```lean
+Lean.Json.obj
+  (kvPairs : Std.TreeMap.Raw String Json compare) : Json
+```
+
 JSON can express arbitrary precision rational numbers. We store these as `JsonNumber`s: a mantissa and a negative exponent. Beware that if decoded in JavaScript, these numbers may [lose precision](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON#lossless_number_serialization).
 
 A decimal number represented as `mantissa * 10^-exponent`.
+
+```lean
+Lean.JsonNumber.mk
+```
 
 To parse JSON text into a `Json` value, use `Json.parse`. Note that `Json.parse` is not necessarily robust against adversarial inputs. For example, a number with a large exponent, such as `1e100000`, occupies eight bytes of input but parses to a value that takes up about 41 kilobytes of memory.
 
@@ -131,12 +160,20 @@ The following encoding strategy is employed by auto-generated instances:
     `{ "ctorName": [argVal1, ..., argValN] }`.
 - Certain other types have special handling: see the instances below.
 
+```lean
+Lean.ToJson.mk.{u}
+```
+
 Types that can be decoded from JSON.
 
 Use `deriving FromJson`
 to [automatically generate](https://lean-lang.org/doc/reference/4.37.0-rc2/find/?domain=Verso.Genre.Manual.section&name=deriving-instances) an instance.
 See `ToJson`
 for details of auto-generated instances.
+
+```lean
+Lean.FromJson.mk.{u}
+```
 
 Many helper functions are available for writing custom JSON encoders and decoders.
 

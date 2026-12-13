@@ -152,6 +152,10 @@ Termination measure to be used in well-founded recursive functions recursing ove
 This type is a wrapper around `IterM` so that it becomes a useful termination measure for
 recursion over finite iterators. See also `IterM.finitelyManySteps` and `Iter.finitelyManySteps`.
 
+```lean
+Std.IterM.TerminationMeasures.Finite.mk.{w, w'}
+```
+
 The wrapped iterator.
 
 In the wrapper, its finiteness is used as a termination measure.
@@ -164,6 +168,10 @@ iterator (see also `Productive`).
 
 This type is a wrapper around `IterM` so that it becomes a useful termination measure for
 recursion over productive iterators. See also `IterM.finitelyManySkips` and `Iter.finitelyManySkips`.
+
+```lean
+Std.IterM.TerminationMeasures.Productive.mk.{w, w'}
+```
 
 The wrapped iterator.
 
@@ -246,15 +254,13 @@ Example:
 
 ```
 
-```
+```lean
 Almost! 6
 Almost! 5
-
 ```
 
-```
+```lean
 some 1
-
 ```
 
 Returns the first non-`none` result of applying `f` to each output of the iterator, in order.
@@ -282,25 +288,22 @@ If the iterator is not finite, this function might run forever. The variant
 
 Example:
 
-```
+```lean
 #eval [7, 6, 5, 8, 1, 2, 6].iter.findSomeM? fun i => do
   if i < 5 then
     return some (i * 10)
   if i ≤ 6 then
     IO.println s!"Almost! {i}"
   return none
-
 ```
 
-```
+```lean
 Almost! 6
 Almost! 5
-
 ```
 
-```
+```lean
 some 10
-
 ```
 
 Returns the `n`-th value emitted by `it`, or `none` if `it` terminates earlier.
@@ -404,15 +407,13 @@ Example:
 
 ```
 
-```
+```lean
 Almost! 6
 Almost! 5
-
 ```
 
-```
+```lean
 some 1
-
 ```
 
 Returns the first non-`none` result of applying `f` to each output of the iterator, in order.
@@ -440,25 +441,22 @@ If the iterator is not finite, this function might run forever. The variant
 
 Example:
 
-```
+```lean
 #eval ([7, 6, 5, 8, 1, 2, 6].iterM IO).findSomeM? fun i => do
   if i < 5 then
     return some (i * 10)
   if i ≤ 6 then
     IO.println s!"Almost! {i}"
   return none
-
 ```
 
-```
+```lean
 Almost! 6
 Almost! 5
-
 ```
 
-```
+```lean
 some 10
-
 ```
 
 Returns the `n`-th value emitted by `it`, or `none` if `it` terminates earlier.

@@ -213,6 +213,10 @@ Configuration for a child process to be spawned.
 Use `IO.Process.spawn` to start the child process. `IO.Process.output` and `IO.Process.run` can be
 used when the child process should be run to completion, with its output and/or error code captured.
 
+```lean
+IO.Process.SpawnArgs.mk
+```
+
 The command to run.
 
 A command without a directory separator is searched for in the directories of the `PATH` variable
@@ -264,6 +268,10 @@ from the console.
 
 Configuration for the standard input, output, and error handles of a child process.
 
+```lean
+IO.Process.StdioConfig.mk
+```
+
 Configuration for the process' stdin handle.
 
 A child process that inherits standard input can consume input meant for the parent or wait for
@@ -278,13 +286,17 @@ pipes, inherited from the parent, or null.
 
 If the stream is a pipe, then the parent process can use it to communicate with the child.
 
-The stream should be attached to a pipe. The pipe carries bytes unchanged on all platforms; in
-particular, line endings are not translated on Windows.
+```lean
+IO.Process.Stdio.piped : IO.Process.Stdio
+```
 
-The stream should be inherited from the parent process. On POSIX platforms, a parent process that
-was started with that stream closed passes on the null device.
+```lean
+IO.Process.Stdio.inherit : IO.Process.Stdio
+```
 
-The stream should be empty.
+```lean
+IO.Process.Stdio.null : IO.Process.Stdio
+```
 
 The type of handles that can be used to communicate with a child process on its standard input,
 output, or error streams.
@@ -391,6 +403,10 @@ There are 90 four-digit palindromes.
 ```
 
 The result of running a process to completion.
+
+```lean
+IO.Process.Output.mk
+```
 
 The process's exit code.
 

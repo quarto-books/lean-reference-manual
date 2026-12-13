@@ -104,6 +104,10 @@ Use `Ring` instead if the type also has negation,
 `CommSemiring` if the multiplication is commutative,
 or `CommRing` if the type has negation and multiplication is commutative.
 
+```lean
+Lean.Grind.Semiring.mk.{u}
+```
+
 In every semiring there is a canonical map from the natural numbers to the semiring,
 providing the values of `0` and `1`. Note that this function need not be injective.
 
@@ -149,12 +153,20 @@ A commutative semiring, i.e. a semiring with commutative multiplication.
 
 Use `CommRing` if the type has negation.
 
+```lean
+Lean.Grind.CommSemiring.mk.{u}
+```
+
 Multiplication is commutative.
 
 A ring, i.e. a type equipped with addition, negation, multiplication, and a map from the integers,
 satisfying appropriate compatibilities.
 
 Use `CommRing` if the multiplication is commutative.
+
+```lean
+Lean.Grind.Ring.mk.{u}
+```
 
 In every ring there is a canonical map from the integers to the ring.
 
@@ -174,6 +186,10 @@ The canonical map from the integers is consistent with negation.
 
 A commutative ring, i.e. a ring with commutative multiplication.
 
+```lean
+Lean.Grind.CommRing.mk.{u}
+```
+
 Multiplication is commutative.
 
 ##### Fields {#grind-ring-field}
@@ -192,6 +208,10 @@ example [Field α] (a : α) :
 ```
 
 A field is a commutative ring with inverses for all non-zero elements.
+
+```lean
+Lean.Grind.Field.mk.{u}
+```
 
 An exponentiation operator.
 
@@ -217,6 +237,10 @@ Note that for `p = 0`, we have `x % p = x`, so this says that `OfNat.ofNat` is i
 
 In the case of a semiring, we take the stronger condition that
 `OfNat.ofNat x = OfNat.ofNat y` iff `x % p = y % p`.
+
+```lean
+Lean.Grind.IsCharP.mk.{u}
+```
 
 Two numerals in a semiring are equal iff they are congruent module `p` in the natural numbers.
 
@@ -269,6 +293,10 @@ For a module over the integers this is equivalent to
 `k ≠ 0` and `k * a = 0` implies `a = 0`.
 (See the alternative constructor `NoNatZeroDivisors.mk'`,
 and the theorem `eq_zero_of_mul_eq_zero`.)
+
+```lean
+Lean.Grind.NoNatZeroDivisors.mk.{u}
+```
 
 If `k * a ≠ k * b` then `k ≠ 0` or `a ≠ b`.
 
@@ -341,6 +369,10 @@ example (x y : Nat) :
 ```
 
 A type where addition is right-cancellative, i.e. `a + c = b + c` implies `a = b`.
+
+```lean
+Lean.Grind.AddRightCancel.mk.{u}
+```
 
 Addition is right-cancellative.
 

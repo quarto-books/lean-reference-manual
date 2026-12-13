@@ -252,22 +252,20 @@ applies theorems that hold by reflexivity.
 
 Examples:
 
-```
+```lean
 example (a : Nat): (0 + 0) = a - a := by
   conv =>
     lhs
     dsimp
     rw [← Nat.sub_self a]
-
 ```
 
 `simp_match` simplifies match expressions. For example,
 
-```
+```lean
 match [a, b] with
 | [] => 0
 | hd :: tl => hd
-
 ```
 
 simplifies to `a`.

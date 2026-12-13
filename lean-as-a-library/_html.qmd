@@ -9,18 +9,22 @@ It is not formally related to
 the [HTML DOM representation](https://html.spec.whatwg.org/dev/dom.html).
 It is analogous to React's [Fragment](https://react.dev/reference/react/Fragment).
 
-An element with the given tag name, attributes, and children.
+```lean
+Lean.Html.element (tag : String)
+  (attrs : Array (String × String)) (children : Html) : Html
+```
 
-Textual content.
+```lean
+Lean.Html.text : String → Html
+```
 
-The characters `&`, `<`, and `>` are always escaped to HTML entities during rendering.
-Use `raw`
-in [raw text elements](https://html.spec.whatwg.org/dev/syntax.html#raw-text-elements)
-(`script` and `style`) instead.
+```lean
+Lean.Html.raw : String → Html
+```
 
-Characters to be copied verbatim (and not escaped) during rendering.
-
-A sequence of HTML values.
+```lean
+Lean.Html.seq : Array Html → Html
+```
 
 Because this inductive type includes a sequence constructor, its values are multi-rooted HTML *forests* rather than single-rooted trees. This is convenient for grouping content, as in `Html.seq #[.text "Paragraph.", .element "br" #[] .empty]`, but also introduces redundancy. The empty HTML forest, for example, is denoted by `Html.seq #[]`, by `Html.seq #[Html.seq #[]]`, and by infinitely many other expressions. To counter this, `Html.isEmpty` recognizes any input that renders to the empty string, not just the simplest one. In general, functions that consume `Html` should handle all possible forms of their input.
 
@@ -271,6 +275,21 @@ Returns the sequence of items in an HTML `content` node.
 Runs of text interspersed with comments are merged into a single item.
 This is because their text must be processed together into a single output
 (see `TextCommentsView.getText`).
+
+```lean
+Lean.Html.Syntax.ContentItemView.element
+  (stx : Syntax.Element) : Syntax.ContentItemView
+```
+
+```lean
+Lean.Html.Syntax.ContentItemView.textComments
+  (stx : Syntax.TextCommentsView) : Syntax.ContentItemView
+```
+
+```lean
+Lean.Html.Syntax.ContentItemView.interp (isMany : Bool)
+  (stx : Syntax.Interp isMany) : Syntax.ContentItemView
+```
 
 Views implement details of whitespace handling and character reference decoding, simplifying elaborator implementations.
 

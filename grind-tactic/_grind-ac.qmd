@@ -34,30 +34,54 @@ The `ac` solver can be extended to support new operators by providing an instanc
 `Associative op` indicates `op` is an associative operation,
 i.e. `(a ∘ b) ∘ c = a ∘ (b ∘ c)`.
 
+```lean
+Std.Associative.mk.{u}
+```
+
 An associative operation satisfies `(a ∘ b) ∘ c = a ∘ (b ∘ c)`.
 
 `Commutative op` says that `op` is a commutative operation,
 i.e. `a ∘ b = b ∘ a`.
+
+```lean
+Std.Commutative.mk.{u}
+```
 
 A commutative operation satisfies `a ∘ b = b ∘ a`.
 
 `IdempotentOp op` indicates `op` is an idempotent binary operation.
 i.e. `a ∘ a = a`.
 
+```lean
+Std.IdempotentOp.mk.{u}
+```
+
 An idempotent operation satisfies `a ∘ a = a`.
 
 `LawfulIdentity op o` indicates `o` is a verified left and right
 identity of `op`.
 
+```lean
+Std.LawfulIdentity.mk.{u}
+```
+
 While extending the `ac` solver, it can be useful to observe its operation. The option `trace.grind.ac`, as well as the more specific options `trace.grind.ac.assert`, `trace.grind.ac.internalize`, and `trace.grind.ac.basis`, can be used to observe its internal behavior. In particular, `trace.grind.ac.assert` displays the results of normalization that are added to the “whiteboard.”
 
-enable/disable tracing for the given module and submodules
+```lean
+false
+```
 
-enable/disable tracing for the given module and submodules
+```lean
+false
+```
 
-enable/disable tracing for the given module and submodules
+```lean
+false
+```
 
-enable/disable tracing for the given module and submodules
+```lean
+false
+```
 
 Idempotence and Identity
 

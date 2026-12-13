@@ -54,45 +54,25 @@ Furthermore, they are not inherited across process creation (i.e. `O_NOINHERIT` 
   [`_fdopen`](https://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/fdopen-wfdopen?view=msvc-170)
 - Linux: [`open`](https://linux.die.net/man/2/open), [`fdopen`](https://linux.die.net/man/3/fdopen)
 
-The file should be opened for reading.
+```lean
+IO.FS.Mode.read : IO.FS.Mode
+```
 
-The read/write cursor is positioned at the beginning of the file. It is an error if the file does
-not exist.
+```lean
+IO.FS.Mode.write : IO.FS.Mode
+```
 
-- `open` flags: `O_RDONLY`
-- `fdopen` mode: `r`
+```lean
+IO.FS.Mode.writeNew : IO.FS.Mode
+```
 
-The file should be opened for writing.
+```lean
+IO.FS.Mode.readWrite : IO.FS.Mode
+```
 
-If the file already exists, it is truncated to zero length. Otherwise, a new file is created. The
-read/write cursor is positioned at the beginning of the file.
-
-- `open` flags: `O_WRONLY | O_CREAT | O_TRUNC`
-- `fdopen` mode: `w`
-
-A new file should be created for writing.
-
-It is an error if the file already exists. A new file is created, with the read/write cursor
-positioned at the start.
-
-- `open` flags: `O_WRONLY | O_CREAT | O_TRUNC | O_EXCL`
-- `fdopen` mode: `w`
-
-The file should be opened for both reading and writing.
-
-It is an error if the file does not already exist. The read/write cursor is positioned at the
-start of the file.
-
-- `open` flags: `O_RDWR`
-- `fdopen` mode: `r+`
-
-The file should be opened for writing.
-
-If the file does not already exist, it is created. If the file already exists, it is opened, and
-the read/write cursor is positioned at the end of the file.
-
-- `open` flags: `O_WRONLY | O_CREAT | O_APPEND`
-- `fdopen` mode: `a`
+```lean
+IO.FS.Mode.append : IO.FS.Mode
+```
 
 Reads up to the given number of bytes from the handle. If the returned array is empty, an
 end-of-file marker (EOF) has been reached.
@@ -223,6 +203,10 @@ be implemented by Lean code.
 Because standard input, standard output, and standard error are all `IO.FS.Stream`s that can be
 overridden, Lean code may capture and redirect input and output.
 
+```lean
+IO.FS.Stream.mk
+```
+
 Flushes the stream's output buffers.
 
 Reads up to the given number of bytes from the stream.
@@ -260,6 +244,10 @@ A byte buffer that can simulate a file in memory.
 
 Use `IO.FS.Stream.ofBuffer` to create a stream from a buffer.
 
+```lean
+IO.FS.Stream.Buffer.mk
+```
+
 The contents of the buffer.
 
 The read/write cursor's position in the buffer.
@@ -276,6 +264,10 @@ A path on the file system.
 
 Paths consist of a sequence of directories followed by the name of a file or directory. They are
 delimited by a platform-dependent separator character (see `System.FilePath.pathSeparator`).
+
+```lean
+System.FilePath.mk
+```
 
 The string representation of the path.
 
@@ -390,6 +382,10 @@ File metadata.
 The metadata for a file can be accessed with `System.FilePath.metadata`/
 `System.FilePath.symlinkMetadata`.
 
+```lean
+IO.FS.Metadata.mk
+```
+
 File access time.
 
 File modification time.
@@ -414,6 +410,10 @@ symlinks.
 
 An entry in a directory on a filesystem.
 
+```lean
+IO.FS.DirEntry.mk
+```
+
 The directory in which the entry is found.
 
 The name of the entry.
@@ -433,6 +433,10 @@ POSIX-style file permissions.
 
 The `FileRight` structure describes these permissions for a file's owner, members of its designated
 group, and all others.
+
+```lean
+IO.AccessRight.mk
+```
 
 The file can be read.
 
@@ -456,6 +460,10 @@ Examples:
 
 POSIX-style file permissions that describe access rights for a file's owner, members of its
 assigned group, and all others.
+
+```lean
+IO.FileRight.mk
+```
 
 The owner's permissions to access the file.
 

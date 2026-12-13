@@ -32,7 +32,9 @@ The canonical universe-polymorphic type with just one element.
 It should be used in contexts that require a type to be universe polymorphic, thus disallowing
 `Unit`.
 
-The only element of the universe-polymorphic unit type.
+```lean
+PUnit.unit.{u} : PUnit
+```
 
 ### Definitional Equality {#The-Lean-Language-Reference--Basic-Types--The-Unit-Type--Definitional-Equality}
 

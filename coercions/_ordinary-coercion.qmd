@@ -165,10 +165,18 @@ instance does not provide concrete values for (semi-)out-params
 `CoeHead α β` is for coercions that are applied from left-to-right at most once
 at beginning of the coercion chain.
 
+```lean
+CoeHead.mk.{u, v}
+```
+
 Coerces a value of type `α` to type `β`. Accessible by the notation `↑x`,
 or by double type ascription `((x : α) : β)`.
 
 `CoeOut α β` is for coercions that are applied from left-to-right.
+
+```lean
+CoeOut.mk.{u, v}
+```
 
 Coerces a value of type `α` to type `β`. Accessible by the notation `↑x`,
 or by double type ascription `((x : α) : β)`.
@@ -176,6 +184,10 @@ or by double type ascription `((x : α) : β)`.
 `CoeTail α β` is for coercions that can only appear at the end of a
 sequence of coercions. That is, `α` can be further coerced via `Coe σ α` and
 `CoeHead τ σ` instances but `β` will only be the expected type of the expression.
+
+```lean
+CoeTail.mk.{u, v}
+```
 
 Coerces a value of type `α` to type `β`. Accessible by the notation `↑x`,
 or by double type ascription `((x : α) : β)`.
@@ -187,6 +199,10 @@ It can also be triggered explicitly with the notation `↑x` or by double type
 ascription `((x : α) : β)`.
 
 A `CoeT` chain has the grammar `CoeHead? CoeOut* Coe* CoeTail? | CoeDep`.
+
+```lean
+CoeT.mk.{u, v}
+```
 
 The resulting value of type `β`. The input `x : α` is a parameter to
 the type class, so the value of type `β` may possibly depend on additional
@@ -200,6 +216,10 @@ so an instance that relates `β` to `x` is allowed).
 
 Dependent coercions do not participate in the transitive chaining process of
 regular coercions: they must exactly match the type mismatch on both sides.
+
+```lean
+CoeDep.mk.{u, v}
+```
 
 The resulting value of type `β`. The input `x : α` is a parameter to
 the type class, so the value of type `β` may possibly depend on additional
@@ -436,6 +456,10 @@ simplification sets that are aware of all combinations. Libraries should make it
 
 The prototypical example is `Int.ofNat`.
 
+```lean
+NatCast.mk.{u}
+```
+
 The canonical map `Nat → R`.
 
 The canonical homomorphism `Nat → R`. In most use cases, the target type will have a (semi)ring
@@ -457,6 +481,10 @@ as natural numbers to have consistent `simp` normal forms without needing to cre
 simplification sets that are aware of all combinations. Libraries should make it easy to work with
 `IntCast` where possible. For instance, in Mathlib there will be such a homomorphism (and thus an
 `IntCast R` instance) whenever `R` is an additive group with a `1`.
+
+```lean
+IntCast.mk.{u}
+```
 
 The canonical map `Int → R`.
 

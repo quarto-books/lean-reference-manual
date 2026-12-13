@@ -13,6 +13,10 @@ The predicate transformer semantics of programs is based on a logic in which pro
 An assertion type is equipped with a `CompleteLattice` structure,
 used as the carrier for pre- and postconditions.
 
+```lean
+Std.WP.Assertion.mk.{w}
+```
+
 The lattice structure provides the logical vocabulary of assertions:
 
 - The order relation `⊑` is entailment.
@@ -148,6 +152,10 @@ Weakest precondition interpretation of a program type `Prog` whose results have 
 as a monotone predicate transformer over assertion language `Pred` with exception postconditions
 `EPosts`.
 
+```lean
+Std.WP.WP.mk.{u, v, w, w'}
+```
+
 The weakest precondition transformer for a program.
 
 Deprecated alias for `trans`; provide either field when defining an instance.
@@ -166,6 +174,10 @@ below the weakest precondition of the componentwise meet of the postconditions. 
 condition of the `WP` interpretation for the individual program `x`; it holds for the base
 interpretations and lifts through the transformers.
 
+```lean
+Std.WP.WPConjunctive.mk.{u, v, w, z}
+```
+
 The meet of the weakest preconditions `wp x Q₁ E₁` and `wp x Q₂ E₂` lies below the weakest
 precondition `wp x (Q₁ ⊓ Q₂) (E₁ ⊓ E₂)` of the componentwise meet of the postconditions.
 
@@ -176,6 +188,10 @@ Most of the built-in specification lemmas for `vcgen` rely on the presence of a 
 Weakest precondition monad: a monad `m` whose weakest precondition interpretation is sound for
 `pure` and `bind`. The interpretation for every result type is carried as the `toWP` field; an
 instance exposes it as a `WP (m α) …` interpretation.
+
+```lean
+Std.WP.WPMonad.mk.{u, v, w, w'}
+```
 
 The weakest precondition interpretation of `m` at every result type.
 
@@ -295,7 +311,9 @@ A Hoare triple for reasoning about programs. A Hoare triple `Triple x pre post e
 is a *specification* for `x`: if assertion `pre` holds before `x`, then postcondition `post` holds
 after running `x` (and `eposts` handles any errors).
 
-Construct a triple from a weakest precondition entailment.
+```lean
+Std.WP.Triple.intro.{u, v, w, w'}
+```
 
 The weakest precondition entailment witnessing the triple.
 
@@ -332,7 +350,7 @@ A **logical variable** is a universally quantified variable of a specification l
 
 An **auto-framing specification** is a specification lemma whose postcondition is a universally quantified variable, with a precondition that is stated in terms of that variable. When `vcgen` applies an auto-framing specification, unification instantiates the postcondition with the assertion that the rest of the program requires; this means that there's no need to prove that the postcondition entails the subsequent precondition. Every fact that the postcondition states about parts of the state that the program does not change is preserved without further proof. As an example, the specification lemma `Spec.bind` is auto-framing: its precondition is the weakest precondition of the first action with respect to the weakest precondition of the second.
 
-```
+```lean
 Std.WP.Spec.bind.{u, v, w, w'}
   {m : Type u → Type v} [Monad m]
   {Pred : Type w} {EPred : Type w'}
@@ -348,7 +366,6 @@ Std.WP.Spec.bind.{u, v, w, w'}
       epost ⦄
   x >>= f
   ⦃ post; epost ⦄
-
 ```
 
 Logical Variables

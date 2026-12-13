@@ -12,7 +12,9 @@ Conventions for notations in identifiers:
 
 - The recommended spelling of `∧` in identifiers is `and`.
 
-`And.intro : a → b → a ∧ b` is the constructor for the And operation.
+```lean
+And.intro
+```
 
 Extract the left conjunct from a conjunction. `h : a ∧ b` then
 `h.left`, also notated as `h.1`, is a proof of `a`.
@@ -35,9 +37,13 @@ Conventions for notations in identifiers:
 
 - The recommended spelling of `∨` in identifiers is `or`.
 
-`Or.inl` is "left injection" into an `Or`. If `h : a` then `Or.inl h : a ∨ b`.
+```lean
+Or.inl {a b : Prop} (h : a) : a ∨ b
+```
 
-`Or.inr` is "right injection" into an `Or`. If `h : b` then `Or.inr h : a ∨ b`.
+```lean
+Or.inr {a b : Prop} (h : b) : a ∨ b
+```
 
 When either disjunct is *decidable*, it becomes possible to use `Or` to compute data. This is because the decision procedure's result provides a suitable branch condition.
 
@@ -59,9 +65,8 @@ Conventions for notations in identifiers:
 
 Anything follows from two contradictory hypotheses. Example:
 
-```
+```lean
 example (hp : p) (hnp : ¬p) : q := absurd hp hnp
-
 ```
 
 For more information: [Propositional Logic](https://lean-lang.org/theorem_proving_in_lean4/propositions_and_proofs.html#propositional-logic)
@@ -98,7 +103,9 @@ Conventions for notations in identifiers:
 - The recommended spelling of `↔` in identifiers is `iff`.
 - The recommended spelling of `<->` in identifiers is `iff` (prefer `↔` over `<->`).
 
-If `a → b` and `b → a` then `a` and `b` are equivalent.
+```lean
+Iff.intro
+```
 
 Modus ponens for if and only if. If `a ↔ b` and `a`, then `b`.
 

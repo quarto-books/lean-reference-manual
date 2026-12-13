@@ -69,6 +69,10 @@ so that the compiler will generate inefficient code from recursive functions ret
 Moreover, `PostconditionT m α` is not a well-behaved monad transformer because `PostconditionT.lift`
 neither commutes with `pure` nor with `bind`.
 
+```lean
+Std.Iterators.PostconditionT.mk.{w, w'}
+```
+
 A predicate that holds for the return value(s) of the `m`-monadic operation.
 
 The actual monadic operation. Its return value is bundled together with a proof that
@@ -87,9 +91,21 @@ Lifts a monadic value from `m { a : α // P a }` to a value `PostconditionT m α
 Asserts that a certain iterator `it` could plausibly yield the value `out` after an arbitrary
 number of steps.
 
-The output value could plausibly be emitted in the next step.
+```lean
+Std.Iter.IsPlausibleIndirectOutput.direct.{w} {α β : Type w}
+  [Iterator α Id β] {it : Iter β} {out : β} :
+  it.IsPlausibleOutput out →
+    it.IsPlausibleIndirectOutput out
+```
 
-The output value could plausibly be emitted in a step after the next step.
+```lean
+Std.Iter.IsPlausibleIndirectOutput.indirect.{w}
+  {α β : Type w} [Iterator α Id β] {it it' : Iter β}
+  {out : β} :
+  it'.IsPlausibleSuccessorOf it →
+    it'.IsPlausibleIndirectOutput out →
+      it.IsPlausibleIndirectOutput out
+```
 
 If `m` is a monad, then `HetT m` is a monad that has two features:
 
@@ -107,6 +123,10 @@ To lift from `m` to `HetT m`, use `HetT.lift`.
 Because this monad is fundamentally universe-polymorphic, it is recommended for consistency to
 always use the methods `HetT.pure`, `HetT.map` and `HetT.bind` instead of the homogeneous versions
 `Pure.pure`, `Functor.map` and `Bind.bind`.
+
+```lean
+Std.Iterators.HetT.mk.{w, w', v}
+```
 
 A predicate that holds for the return value(s) of the `m`-monadic operation.
 

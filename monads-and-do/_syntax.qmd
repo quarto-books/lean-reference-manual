@@ -451,6 +451,10 @@ Monadic iteration in `do`-blocks, using the `for x in xs` notation.
 The parameter `m` is the monad of the `do`-block in which iteration is performed, `ρ` is the type of
 the collection being iterated over, and `α` is the type of elements.
 
+```lean
+ForIn.mk.{u, v, u₁, u₂}
+```
+
 Monadically iterates over the contents of a collection `xs`, with a local state `b` and the
 possibility of early termination.
 
@@ -470,6 +474,10 @@ Monadic iteration in `do`-blocks with a membership proof, using the `for h : x i
 The parameter `m` is the monad of the `do`-block in which iteration is performed, `ρ` is the type of
 the collection being iterated over, `α` is the type of elements, and `d` is the specific membership
 predicate to provide.
+
+```lean
+ForIn'.mk.{u, v, u₁, u₂}
+```
 
 Monadically iterates over the contents of a collection `xs`, with a local state `b` and the
 possibility of early termination. At each iteration, the body of the loop is provided with a proof
@@ -493,13 +501,13 @@ A collection's `ForIn` or `ForIn'` instance describes how to iterate over its el
 action that represents the body of the loop returns a `ForInStep α`, where `α` is the local state
 used to implement features such as `let mut`.
 
-The loop should terminate early.
+```lean
+ForInStep.done.{u} {α : Type u} : α → ForInStep α
+```
 
-`ForInStep.done` is produced by uses of `break` or `return` in the loop body.
-
-The loop should continue with the next iteration, using the returned state.
-
-`ForInStep.yield` is produced by `continue` and by reaching the bottom of the loop body.
+```lean
+ForInStep.yield.{u} {α : Type u} : α → ForInStep α
+```
 
 Extracts the value from a `ForInStep`, ignoring whether it is `ForInStep.done` or `ForInStep.yield`.
 
@@ -511,6 +519,10 @@ monad and the container.
 
 Use `ForM.forIn` to construct a `ForIn` instance from a `ForM` instance, thus enabling the use of
 the `for` operator in `do`-notation.
+
+```lean
+ForM.mk.{u, v, w₁, w₂}
+```
 
 Runs the monadic action `f` on each element of the collection `coll`.
 

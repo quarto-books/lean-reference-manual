@@ -109,7 +109,9 @@ The compiler option `trace.compiler.ir.result` can be used to inspect the compil
 
 The specifics of reference count manipulations can depend on the results of optimization passes such as inlining. While the vast majority of Lean code doesn't require this kind of attention to achieve good performance, knowing how to diagnose unique reference issues can be very important when writing performance-critical code.
 
-enable/disable tracing for the given module and submodules
+```lean
+false
+```
 
 Reference Counts in IR
 

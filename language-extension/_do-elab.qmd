@@ -4,7 +4,9 @@ Macros and elaborators can be used to extend Lean with new commands and terms. I
 
 This chapter describes the extension mechanisms that are available for `do`-notation. Extensible `do`-notation was introduced in Lean version 4.29.0; prior to this release, it was not extensible. The extensible `do` elaborator is controlled by the option `backward.do.legacy`, which defaults to `false`:
 
-Use the legacy `do` elaborator instead of the new, extensible implementation.
+```lean
+false
+```
 
 When `backward.do.legacy` is `false`, the extensible elaborator is enabled. Custom `do`-element elaborators extend the desugaring described in [the section on syntax for monads](monads-and-do.qmd#do-notation).
 
@@ -193,6 +195,10 @@ but is expected to have type
 
 Elaboration of `do`-elements occurs in the `DoElabM` monad. This monad is a wrapper around `TermElabM` that provides one extra [reader](monads-and-do.qmd#reader-monad) value: a `do`-elaboration context. The elaborators also receive an additional argument: a description of the elaboration **continuation**. The continuation represents the remainder of the `do`-block, after the current element; it includes both a `DoElabM` action that will elaborate the remainder of the block and the name by which that term will refer to the result of the current elaboration step. Unlike term elaborators, which return the elaborated term to a surrounding elaboration context, `do`-element elaborators invoke the provided continuation to arrange for the elaboration of the rest of the `do`-block.
 
+```lean
+Lean.Elab.Do.Context.mk
+```
+
 Inferred and cached information about the monad.
 
 The mutable variables in declaration order. Kept in sync with `mutVarDefs`; insertions go
@@ -209,6 +215,10 @@ Whether the current `do` element is dead code. `elabDoElem` will emit a warning 
 
 Pluggable builders for `pure` and `bind` applications.
 
+```lean
+Lean.Elab.Do.MonadInfo.mk
+```
+
 The inferred type of the monad of type `Type u → Type v`.
 
 The `u` in `m : Type u → Type v`.
@@ -221,18 +231,34 @@ The cached `PUnit.unit` expression.
 
 Whether a code block is alive or dead.
 
-We inferred the code is syntactically dead and don't need to elaborate it at all.
+```lean
+Lean.Elab.Do.CodeLiveness.deadSyntactically :
+  Elab.Do.CodeLiveness
+```
 
-We inferred the code is semantically dead, but we need to elaborate it to produce a program.
+```lean
+Lean.Elab.Do.CodeLiveness.deadSemantically :
+  Elab.Do.CodeLiveness
+```
 
-The code is alive. (Or it is dead, but we failed to prove it so.)
+```lean
+Lean.Elab.Do.CodeLiveness.alive : Elab.Do.CodeLiveness
+```
 
 To avoid circularity in the implementation, the `Context.contInfo` and `Context.ops` fields are references that are filled in after construction. Use `ContInfoRef.toContInfo` and `DoOpsRef.toDoOps` to recover the underlying data:
 
 Information about a success, `return`, `break` or `continue` continuation that will be filled in
 after the code using it has been elaborated.
 
+```lean
+Lean.Elab.Do.ContInfo.mk
+```
+
 Pluggable builders for the `pure` / `bind` applications emitted by the `do` elaborator.
+
+```lean
+Lean.Elab.Do.DoOps.mk
+```
 
 Build `pure (α:=α) e : m α`.
 
@@ -310,6 +336,10 @@ Examples:
 - `one; two` elaborates to `one >>= fun (_ : PUnit) => two`; it is an error if `one` does not have
   type `PUnit`.
 
+```lean
+Lean.Elab.Do.DoElemCont.mk
+```
+
 The name of the monadic result variable.
 
 The type of the monadic result.
@@ -323,6 +353,16 @@ branches of a `match` or `if`.
 
 Whether the continuation of a `do` element is duplicable. Saying `nonDuplicable` is always safe;
 `duplicable` allows for more optimizations.
+
+```lean
+Lean.Elab.Do.DoElemContKind.nonDuplicable :
+  Elab.Do.DoElemContKind
+```
+
+```lean
+Lean.Elab.Do.DoElemContKind.duplicable :
+  Elab.Do.DoElemContKind
+```
 
 Many elaborators require that the continuation is expecting a particular type for its result. It is very common, for example, for an elaborator to result in `Unit` if it returns no result. Checking the type at an earlier stage can result in better error messages:
 
@@ -604,6 +644,10 @@ The fields split by flavor:
 
 Invariant: `numRegularExits = 0 → noFallthrough`. The converse does not hold.
 
+```lean
+Lean.Elab.Do.ControlInfo.mk
+```
+
 The `do` block syntactically contains a `break`.
 
 The `do` block syntactically contains a `continue`.
@@ -645,6 +689,10 @@ In some advanced cases, one of the functions in `Lean.Elab.Do.InferControlInfo` 
 One important part of the context is the set of mutable variables available for the `do`-element being elaborated. This is available in two fields: `mutVars` provides the identifiers that initially bound the variables, while `mutVarDefs` maps their names to the local variables that represent them. Due to *hygiene*, the identifiers in `mutVars` contain *macro scopes*, but these are automatically removed by the `ToMessageData MutVar` instance. If the names are displayed in some other way, then the macro scopes should be removed using `Name.simpMacroScopes` prior to constructing a user-facing error message.
 
 A mutable variable declared by `let mut` in a `do` block.
+
+```lean
+Lean.Elab.Do.MutVar.mk
+```
 
 The identifier of the `let mut` or `erased mut` declaration.
 
@@ -782,6 +830,10 @@ A `do`-element elaborator can arrange for the body of the function that is passe
 The lifting code resembles the implementation of Lean's built-in [monad transformers](monads-and-do.qmd#monad-transformers). For example, if the inner `do`-sequence mutates a variable, then the wrapping and unwrapping code arranges for the variable to be passed to the lifted code and returned in a tuple, just like `StateT`. If the inner `do`-sequence could throw an exception, then the lifted version resembles a use of `ExceptT`.
 
 Plan for embedding a non-tail-resumptive body inside `origCont` via a monad-transformer stack.
+
+```lean
+Lean.Elab.Do.EffectForwarder.mk
+```
 
 Continuation of the surrounding `do` block; restored after the body.
 

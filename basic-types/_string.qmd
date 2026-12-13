@@ -20,6 +20,10 @@ of bytes using the UTF-8 encoding. Both the size in bytes (`String.utf8ByteSize`
 (`String.length`) are cached and take constant time. Many operations on strings perform in-place
 modifications when the reference to the string is unique.
 
+```lean
+String.ofByteArray
+```
+
 The bytes of the UTF-8 encoding of the string. Since strings have a special representation in
 the runtime, this function actually takes linear time and space at runtime. For efficient access
 to the string's bytes, use `String.utf8ByteSize` and `String.getUTF8Byte`.
@@ -403,6 +407,10 @@ Examples:
 A `Pos s` is a byte offset in `s` together with a proof that this position is at a UTF-8
 character boundary.
 
+```lean
+String.Pos.mk
+```
+
 The underlying byte offset of the `Pos`.
 
 The proof that `offset` is valid for the string `s`.
@@ -520,6 +528,10 @@ character boundary, see `String.Pos.Raw.IsValid`.
 
 There is another type, `String.Pos`, which bundles the validity predicate. Using `String.Pos`
 instead of `String.Pos.Raw` is recommended because it will lead to less error handling and fewer edge cases.
+
+```lean
+String.Pos.Raw.mk
+```
 
 Get the underlying byte index of a `String.Pos.Raw`
 
@@ -642,10 +654,9 @@ check is performed.
 A typical pattern combines `String.Pos.Raw.next'` with a dependent `if`-expression to avoid the overhead of
 an additional bounds check. For example:
 
-```
+```lean
 def next? (s : String) (p : String.Pos.Raw) : Option Char :=
   if h : p.atEnd s then none else some ((p.next' s h).get s)
-
 ```
 
 This is a legacy function. The recommended alternative is `String.Pos.next`, combined with
@@ -770,10 +781,9 @@ in `String.Pos.Raw.get`.
 A typical pattern combines `get'` with a dependent `if`-expression to avoid the overhead of an
 additional bounds check. For example:
 
-```
+```lean
 def getInBounds? (s : String) (p : String.Pos.Raw) : Option Char :=
   if h : p.atEnd s then none else some (p.get' s h)
-
 ```
 
 Even with evidence of `¬ p.atEnd s`, `p` may be invalid if a byte index points into the middle of a
@@ -1391,6 +1401,10 @@ in the `String.Legacy.Iterator` API rule out the creation of invalid iterators, 
 - `Iterator.forward iter n`/`Iterator.nextn iter n` is invalid if `n` is strictly greater than the
   number of remaining characters.
 
+```lean
+String.Legacy.Iterator.mk
+```
+
 The string being iterated over.
 
 The current UTF-8 byte position in the string `s`.
@@ -1512,6 +1526,10 @@ achieved by tracking the bounds by hand, the slice API is much more convenient.
 `String.Slice` bundles proofs to ensure that the start and end positions always delineate a valid
 string. For this reason, it should be preferred over `Substring.Raw`.
 
+```lean
+String.Slice.mk
+```
+
 The underlying string.
 
 The byte position of the start of the string slice.
@@ -1528,6 +1546,10 @@ The slice from the beginning of `s` up to `p` (exclusive).
 
 A `Slice.Pos s` is a byte offset in `s` together with a proof that this position is at a UTF-8
 character boundary.
+
+```lean
+String.Slice.Pos.mk
+```
 
 The underlying byte offset of the `Slice.Pos`.
 
@@ -2104,11 +2126,19 @@ need to specialize in this fashion, then
 `ToForwardSearcher.defaultImplementation` can be
 used to automatically derive an instance.
 
+```lean
+String.Slice.Pattern.ToForwardSearcher.mk
+```
+
 Builds an iterator of `SearchStep` corresponding to matches of `pat` along the slice
 `s`. The `SearchStep`s returned by this iterator must contain ranges that are
 adjacent, non-overlapping and cover all of `s`.
 
 Provides simple pattern matching capabilities from the start of a `Slice`.
+
+```lean
+String.Slice.Pattern.ForwardPattern.mk
+```
 
 Checks whether the slice starts with the pattern. If it does, the position just after the prefix
 is returned; otherwise the result is `none`.
@@ -2131,11 +2161,19 @@ need to specialize in this fashion, then
 `ToBackwardSearcher.defaultImplementation` can be
 used to automatically derive an instance.
 
+```lean
+String.Slice.Pattern.ToBackwardSearcher.mk
+```
+
 Build an iterator of `SearchStep` corresponding to matches of `pat` along the slice
 `s`. The `SearchStep`s returned by this iterator must contain ranges that are
 adjacent, non-overlapping and cover all of `s`.
 
 Provides simple pattern matching capabilities from the end of a `Slice`.
+
+```lean
+String.Slice.Pattern.BackwardPattern.mk
+```
 
 Checks whether the slice ends with the pattern. If it does, the start position of the suffix is
 returned; otherwise the result is `none`.
@@ -2226,6 +2264,10 @@ Using its constructor explicitly, it is possible to construct a `Substring` in w
 the positions is invalid for the string. Many operations will return unexpected or confusing results
 if the start and stop positions are not valid. For this reason, `Substring` will be deprecated in
 favor of `String.Slice`, which always represents a valid substring.
+
+```lean
+Substring.Raw.mk
+```
 
 The underlying string.
 

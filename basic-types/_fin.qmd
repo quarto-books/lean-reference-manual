@@ -7,7 +7,9 @@ Natural numbers less than some upper bound.
 In particular, a `Fin n` is a natural number `i` with the constraint that `i < n`. It is the
 canonical type with `n` elements.
 
-Creates a `Fin n` from `i : Nat` and a proof that `i < n`.
+```lean
+Fin.mk
+```
 
 The number that is strictly less than `n`.
 
@@ -285,16 +287,14 @@ known.
 
 Examples:
 
-```
+```lean
 example : Fin 12 := (7 : Fin 10).castLT (by decide : 7 < 12)
-
 ```
 
-```
+```lean
 example (i : Fin 10) : Fin 12 :=
   i.castLT <| by
     cases i; simp; omega
-
 ```
 
 Coarsens a bound to one at least as large.

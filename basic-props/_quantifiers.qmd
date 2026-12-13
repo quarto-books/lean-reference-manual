@@ -51,15 +51,16 @@ example (h : ∃ x : Nat, x = x) : Nat :=
 The error message `recursor 'Exists.casesOn' can only eliminate into Prop` means
 that this only works when the current goal is another proposition:
 
-```
+```lean
 example (h : ∃ x : Nat, x = x) : True :=
   let ⟨x, _⟩ := h  -- ok, because the goal is `True : Prop`
   trivial
-
 ```
 
-Existential introduction. If `a : α` and `h : p a`,
-then `⟨a, h⟩` is a proof that `∃ x : α, p x`.
+```lean
+Exists.intro.{u} {α : Sort u} {p : α → Prop} (w : α)
+  (h : p w) : Exists p
+```
 
 Existential Quantification
 

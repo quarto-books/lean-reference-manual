@@ -19,6 +19,10 @@ are satisfied. Because `Functor` instances may provide optimized implementations
 `LawfulFunctor` instances must also prove that the optimized implementation is equivalent to the
 standard implementation.
 
+```lean
+LawfulFunctor.mk.{u, v}
+```
+
 The `mapConst` implementation is equivalent to the default implementation.
 
 The `map` implementation preserves identity.
@@ -36,6 +40,10 @@ includes proofs that the laws are satisfied.
 Because `Applicative` instances may provide optimized implementations of `seqLeft` and `seqRight`,
 `LawfulApplicative` instances must also prove that the optimized implementation is equivalent to the
 standard implementation.
+
+```lean
+LawfulApplicative.mk.{u, v}
+```
 
 `seqLeft` is equivalent to the default implementation.
 
@@ -64,6 +72,10 @@ Lawful monads are those that satisfy a certain behavioral specification. While a
 `Monad` should satisfy these laws, not all implementations are required to prove this.
 
 `LawfulMonad.mk'` is an alternative constructor that contains useful defaults for many fields.
+
+```lean
+LawfulMonad.mk.{u, v}
+```
 
 A `bind` followed by `pure` composed with a function is equivalent to a functorial map.
 

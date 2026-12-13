@@ -49,8 +49,14 @@ Whether a given linter is enabled is determined by multiple options. Even though
 
 There are a few consequences of this prioritization. First, linter sets can only ever enable linters, not disable them. Setting a linter set's option to `false` has no effect. Second, setting `linter.all` to either `true` or `false` takes precedence over all linter sets. `linter.all` also takes precedence over a linter option's default value, but not over an explicit value.
 
-enable all linters
+```lean
+false
+```
 
-enables the set of extra linters — linters that are turned off by default and only available via `lake lint`. An extra linter early-returns unless this option is true.
+```lean
+false
+```
 
-enables the set of core-internal linters — linters that enforce conventions of the Lean repository itself and are not intended for use by non-core projects.
+```lean
+false
+```

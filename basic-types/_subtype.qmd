@@ -26,6 +26,10 @@ Conventions for notations in identifiers:
 
 - The recommended spelling of `{ x // p x }` in identifiers is `subtype`.
 
+```lean
+Subtype.mk.{u}
+```
+
 The value in the underlying type that satisfies the predicate.
 
 The proof that `val` satisfies the predicate `p`.

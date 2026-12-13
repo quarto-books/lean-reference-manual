@@ -724,6 +724,8 @@ Builds the specified facets of the specified targets.
 
 Each of the `targets` is specified by a string of the form:
 
+`[[@]package[/]][target|[+]module][:facet]`
+
 The optional `@` and `+` markers can be used to disambiguate packages and modules from file paths as well as executables, and libraries, which are specified by name as `target`. If not provided, `package` defaults to the *workspace*'s *root package*. If the same target name exists in multiple packages in the workspace, then the first occurrence of the target name found in a topological sort of the package dependency graph is selected. Module targets may also be specified by their filename, with an optional facet after a colon.
 
 The available *facets* depend on whether a package, library, executable, or module is to be built. They are listed in [the section on facets](build-tools-and-distribution.qmd#lake-facets).
@@ -2161,6 +2163,10 @@ The fields of `lean_lib` are those of the `LeanLibConfig` structure.
 
 A Lean library's declarative configuration.
 
+```lean
+Lake.LeanLibConfig.mk
+```
+
 The subdirectory of the package's source directory containing the library's
 Lean source files. Defaults simply to said `srcDir`.
 
@@ -2242,6 +2248,10 @@ The default configuration can be modified by providing the new values.
 The fields of `lean_exe` are those of the `LeanExeConfig` structure.
 
 A Lean executable's declarative configuration.
+
+```lean
+Lake.LeanExeConfig.mk
+```
 
 The subdirectory of the package's source directory containing the executable's
 Lean source file. Defaults simply to said `srcDir`.
@@ -2379,19 +2389,21 @@ The `mod` parameter (and its type specifier) is optional.
 Lake equivalent of CMake's
 [`CMAKE_BUILD_TYPE`](https://stackoverflow.com/a/59314670).
 
-Debug optimization, asserts enabled, custom debug code enabled, and
-debug info included in executable (so you can step through the code with a
-debugger and have address to source-file:line-number translation).
-For example, passes `-O0 -g` when compiling C code.
+```lean
+Lake.BuildType.debug : Lake.BuildType
+```
 
-Optimized, *with* debug info, but no debug code or asserts
-(e.g., passes `-O3 -g -DNDEBUG` when compiling C code).
+```lean
+Lake.BuildType.relWithDebInfo : Lake.BuildType
+```
 
-Same as `release` but optimizing for size rather than speed
-(e.g., passes `-Os -DNDEBUG` when compiling C code).
+```lean
+Lake.BuildType.minSizeRel : Lake.BuildType
+```
 
-High optimization level and no debug info, code, or asserts
-(e.g., passes `-O3 -DNDEBUG` when compiling C code).
+```lean
+Lake.BuildType.release : Lake.BuildType
+```
 
 In Lake's DSL, **globs** are patterns that match sets of module names. There is a coercion from names to globs that match the name in question, and there are two postfix operators for constructing further globs.
 
@@ -2405,13 +2417,23 @@ Whitespace is not permitted between the name and `.*` or `.+`.
 
 A specification of a set of module names.
 
-Selects just the specified module name.
+```lean
+Lake.Glob.one : Lean.Name → Lake.Glob
+```
 
-Selects all submodules of the specified module, but not the module itself.
+```lean
+Lake.Glob.submodules : Lean.Name → Lake.Glob
+```
 
-Selects the specified module and all submodules.
+```lean
+Lake.Glob.andSubmodules : Lean.Name → Lake.Glob
+```
 
 An option that is used by Lean as if it was passed using `-D`.
+
+```lean
+Lean.LeanOption.mk
+```
 
 The option's name.
 
@@ -2419,11 +2441,17 @@ The option's value.
 
 Compiler backend with which to compile Lean.
 
-Force the C backend.
+```lean
+Lake.Backend.c : Lake.Backend
+```
 
-Force the LLVM backend.
+```lean
+Lake.Backend.llvm : Lake.Backend
+```
 
-Use the default backend. Can be overridden by more specific configuration.
+```lean
+Lake.Backend.default : Lake.Backend
+```
 
 ##### Cache Services {#The-Lean-Language-Reference--Build-Tools-and-Distribution--Lake--Package-Configuration-File-Format--Lean-Format--Cache-Services}
 
@@ -2455,7 +2483,7 @@ Define a new Lake script for the package.
 
 **Example**
 
-```
+```lean
 /-- Display a greeting -/
 script «script-name» (args) do
   if h : 0 < args.length then
@@ -2463,7 +2491,6 @@ script «script-name» (args) do
   else
     IO.println "Hello, world!"
   return 0
-
 ```
 
 The type of a `Script`'s monad.
@@ -2611,6 +2638,10 @@ Get the path of the `lake` binary in the detected Lake installation.
 Monads that provide access to information about the current Lake workspace have `MonadWorkspace` instances. In particular, there are instances for `ScriptM` and `LakeM`.
 
 A monad equipped with a (read-only) Lake `Workspace`.
+
+```lean
+Lake.MonadWorkspace.mk.{u}
+```
 
 Gets the current Lake workspace.
 

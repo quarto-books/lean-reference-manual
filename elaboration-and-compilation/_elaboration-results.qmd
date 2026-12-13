@@ -4,7 +4,9 @@ Lean's core type theory does not include pattern matching or recursive definitio
 
 The translation to recursors happens in two phases: during term elaboration, uses of pattern matching are replaced by appeals to **auxiliary matching functions** (also referred to as **matcher functions**) that implement the particular case distinction that occurs in the code. These auxiliary functions are themselves defined using recursors, though they do not make use of the recursors' ability to actually implement recursive behavior.[They use variants of the `casesOn` construction that is described in the [section on recursors and elaboration](type-system.qmd#recursor-elaboration-helpers), specialized to reduce code size.]{.aside} The term elaborator thus returns core-language terms in which pattern matching has been replaced with the use of special functions that implement case distinction, but these terms may still contain recursive occurrences of the function being defined. A definition that still includes recursion, but has otherwise been elaborated to the core language, is called a *pre-definition*. To see auxiliary pattern matching functions in Lean's output, set the option `pp.match` to `false`.
 
-(pretty printer) disable/enable 'match' notation
+```lean
+true
+```
 
 The pre-definition is then sent to the compiler and to the kernel. The compiler receives the pre-definition as-is, with recursion intact. The version sent to the kernel, on the other hand, undergoes a second transformation that replaces explicit recursion with [uses of recursors](definitions.qmd#structural-recursion), [well-founded recursion](definitions.qmd#well-founded-recursion), or [partial fixpoint recursion](definitions.qmd#partial-fixpoint). This split is for three reasons:
 
@@ -30,45 +32,41 @@ equational lemmas are generated that relate `thirdOfFive` to its definition.
 
 `thirdOfFive.eq_unfold` states that it can be unfolded to its original definition when no arguments are provided:
 
-```
+```lean
 thirdOfFive.eq_unfold.{u_1} :
   @thirdOfFive.{u_1} = fun {α : Type u_1} x =>
     match x with
     | [head, head_1, x, head_2, head_3] => some x
     | x => none
-
 ```
 
 `thirdOfFive.eq_def` states that it matches its definition when applied to arguments:
 
-```
+```lean
 thirdOfFive.eq_def.{u_1} {α : Type u_1} :
   ∀ (x : List α),
     thirdOfFive x =
       match x with
       | [head, head_1, x, head_2, head_3] => some x
       | x => none
-
 ```
 
 `thirdOfFive.eq_1` shows that its first defining equation holds:
 
-```
+```lean
 thirdOfFive.eq_1.{u} {α : Type u}
     (head head_1 x head_2 head_3 : α) :
   thirdOfFive [head, head_1, x, head_2, head_3] = some x
-
 ```
 
 `thirdOfFive.eq_2` shows that its second defining equation holds:
 
-```
+```lean
 thirdOfFive.eq_2.{u_1} {α : Type u_1} :
   ∀ (x : List α),
     (∀ (head head_1 x_1 head_2 head_3 : α),
       x = [head, head_1, x_1, head_2, head_3] → False) →
     thirdOfFive x = none
-
 ```
 
 The final lemma `thirdOfFive.eq_2` includes a premise that the first branch could not have matched (that is, that the list does not have exactly five elements).
@@ -88,19 +86,18 @@ equational lemmas are generated that relate `everyOther`'s recursor-based implem
 
 `everyOther.eq_unfold` states that `everyOther` with no arguments is equal to its unfolding:
 
-```
+```lean
 everyOther.eq_unfold.{u} :
   @everyOther.{u} = fun {α} x =>
     match x with
     | [] => []
     | [x] => [x]
     | x :: _ :: xs => x :: everyOther xs
-
 ```
 
 `everyOther.eq_def` states that a `everyOther` is equal to its definition when applied to arguments:
 
-```
+```lean
 everyOther.eq_def.{u} {α : Type u} :
   ∀ (x : List α),
     everyOther x =
@@ -108,29 +105,25 @@ everyOther.eq_def.{u} {α : Type u} :
       | [] => []
       | [x] => [x]
       | x :: _ :: xs => x :: everyOther xs
-
 ```
 
 `everyOther.eq_1` demonstrates its first pattern:
 
-```
+```lean
 everyOther.eq_1.{u} {α : Type u} : everyOther [] = ([] : List α)
-
 ```
 
 `everyOther.eq_2` demonstrates its second pattern:
 
-```
+```lean
 everyOther.eq_2.{u} {α : Type u} (x : α) : everyOther [x] = [x]
-
 ```
 
 `everyOther.eq_3` demonstrates its final pattern:
 
-```
+```lean
 everyOther.eq_3.{u} {α : Type u} (x y : α) (xs : List α) :
   everyOther (x :: y :: xs) = x :: everyOther xs
-
 ```
 
 Because the patterns do not overlap, no assumptions about prior patterns not having matched are necessary for the equational lemmas.

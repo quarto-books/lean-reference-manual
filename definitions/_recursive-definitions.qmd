@@ -992,6 +992,10 @@ Instances are used to prove that functions terminate using well-founded recursio
 recursive calls reduce some measure according to a well-founded relation. This relation can combine
 well-founded relations on the recursive function's parameters.
 
+```lean
+WellFoundedRelation.mk.{u}
+```
+
 A well-founded relation on `α`.
 
 A proof that `rel` is, in fact, well-founded.
@@ -1231,12 +1235,11 @@ The measure is a tuple, so every recursive call has to be on arguments that are 
 
 In particular, note that the third recursive call has a second argument that is smaller than the second parameter and a first argument that is definitionally equal to the first parameter. This allowed  `decreasing_tactic` to apply `Prod.Lex.right`.
 
-```
+```lean
 Prod.Lex.right {α β} {ra : α → α → Prop} {rb : β → β → Prop}
   (a : α) {b₁ b₂ : β}
   (h : rb b₁ b₂) :
   Prod.Lex ra rb (a, b₁) (a, b₂)
-
 ```
 
 It fails, however, with the following modified function definition, where the third recursive call's first argument is provably smaller or equal to the first parameter, but not syntactically equal:
@@ -1264,12 +1267,11 @@ Because `Prod.Lex.right` is not applicable, the tactic used `Prod.Lex.left`, whi
 
 This function definition may require a manual proof that uses the more general theorem `Prod.Lex.right'`, which allows the first component of the tuple (which must be of type `Nat`) to be less or equal instead of strictly equal:
 
-```
+```lean
 Prod.Lex.right' {β} (rb : β → β → Prop)
   {a₂ : Nat} {b₂ : β} {a₁ : Nat} {b₁ : β}
   (h₁ : a₁ ≤ a₂) (h₂ : rb b₁ b₂) :
   Prod.Lex Nat.lt rb (a₁, b₁) (a₂, b₂)
-
 ```
 
 ```lean
@@ -1476,9 +1478,8 @@ The preprocessing happens in three steps:
 
 1. Lean annotates occurrences of a function's parameter, or a subterm of a parameter, with the `wfParam` *gadget*.
 
-   ```
+   ```lean
    wfParam {α} (a : α) : α
-
    ```
 
    More precisely, every occurrence of the function's parameters is wrapped in `wfParam`. Whenever a `match` expression has *any* discriminant wrapped in `wfParam`, the gadget is removed and every occurrence of a pattern match variable (regardless of whether it comes from the discriminant with the `wfParam` gadget) is wrapped in `wfParam`. The `wfParam` gadget is additionally floated out of *projection function* applications.
@@ -1506,35 +1507,32 @@ of `List.attach` (or similar) is plausible.
 
 Some rewrite rules in the `wf_preprocess` simp set apply generally, without heeding the `wfParam` marker. In particular, the theorem `ite_eq_dite` is used to extend the context of an [if-then-else](terms.qmd#if-then-else) expression branch with an assumption about the condition:[This assumption's name should be an inaccessible name based on `h`, as is indicated by using `binderNameHint` with the term `()`. Binder name hints are described in the [tactic language reference](tactics.qmd#bound-variable-name-hints).]{.aside}
 
-```
+```lean
 ite_eq_dite {P : Prop} {α : Sort u} {a b : α} [Decidable P]  :
   (if P then a else b) =
   if h : P then
     binderNameHint h () a
   else
     binderNameHint h () b
-
 ```
 
 Other rewrite rules use the `wfParam` marker to restrict their applicability; they are used only when a function (like `List.map`) is applied to a parameter or subterm of a parameter, but not otherwise. This is typically done in two steps:
 
 1. A theorem such as `List.map_wfParam` recognizes a call of `List.map` on a function parameter (or subterm), and uses `List.attach` to enrich the type of the list elements with the assertion that they are indeed elements of that list:
 
-   ```
+   ```lean
    List.map_wfParam (xs : List α) (f : α → β) :
      (wfParam xs).map f = xs.attach.unattach.map f
-
    ```
 2. A theorem such as `List.map_unattach` makes that assertion available to the function parameter of `List.map`.
 
-   ```
+   ```lean
    List.map_unattach (P : α → Prop)
      (xs : List { x : α // P x }) (f : α → β) :
      xs.unattach.map f = xs.map fun ⟨x, h⟩ =>
        binderNameHint x f <|
        binderNameHint h () <|
        f (wfParam x)
-
    ```
 
    This theorem uses the `binderNameHint` gadget to preserve a user-chosen binder name, should `f` be a lambda expression.
@@ -1543,7 +1541,9 @@ By separating the introduction of `List.attach` from the propagation of the intr
 
 This preprocessing can be disabled by setting the option `wf.preprocess` to `false`. To see the preprocessed function definition, before and after the removal of `wfParam` markers, set the option `trace.Elab.definition.wf` to `true`.
 
-enable/disable tracing for the given module and submodules
+```lean
+false
+```
 
 Preprocessing for a custom data type
 
@@ -1723,16 +1723,20 @@ If the arguments of the recursive calls in a function definition decrease accord
 a well founded relation, then the function terminates.
 Well-founded relations are sometimes called *Artinian* or said to satisfy the “descending chain condition”.
 
-If all elements are accessible via `r`, then `r` is well-founded.
+```lean
+WellFounded.intro.{u} {α : Sort u} {r : α → α → Prop}
+  (h : ∀ (a : α), Acc r a) : WellFounded r
+```
 
 `Acc` is the accessibility predicate. Given some relation `r` (e.g. `<`) and a value `x`,
 `Acc r x` means that `x` is accessible through `r`:
 
 `x` is accessible if there exists no infinite sequence `... < y₂ < y₁ < y₀ < x`.
 
-A value is accessible if for all `y` such that `r y x`, `y` is also accessible.
-Note that if there exists no `y` such that `r y x`, then `x` is accessible. Such an `x` is called a
-*base case*.
+```lean
+Acc.intro.{u} {α : Sort u} {r : α → α → Prop} (x : α)
+  (h : ∀ (y : α), r y x → Acc r y) : Acc r x
+```
 
 Division by Iterated Subtraction: Termination Proof
 
@@ -2009,7 +2013,7 @@ partial_fixpoint
 
 With this function definition, Lean automatically proves the following partial correctness theorem:
 
-```
+```lean
 List.findIndex.partial_correctness.{u_1} {α : Type u_1}
   (p : α → Bool)
   (motive : List α → Nat → Prop)
@@ -2026,7 +2030,6 @@ List.findIndex.partial_correctness.{u_1} {α : Type u_1}
   (xs : List α) (r : Nat) :
   xs.findIndex p = some r →
     motive xs r
-
 ```
 
 Here, the motive is a relation between the parameter and return types of `List.findIndex`, with the `Option` removed from the return type. If, when given an arbitrary partial function with a signature that's compatible with `List.findIndex`, the following hold:
@@ -2078,6 +2081,10 @@ A partial order is a reflexive, transitive and antisymmetric relation.
 
 This is intended to be used in the construction of `partial_fixpoint`, and not meant to be used otherwise.
 
+```lean
+Lean.Order.PartialOrder.mk.{u}
+```
+
 A “less-or-equal-to” or “approximates” relation.
 
 This is intended to be used in the construction of `partial_fixpoint`, and not meant to be used otherwise.
@@ -2092,6 +2099,10 @@ A chain-complete partial order (CCPO) is a partial order where every chain has a
 
 This is intended to be used in the construction of `partial_fixpoint`, and not meant to be used
 otherwise.
+
+```lean
+Lean.Order.CCPO.mk.{u}
+```
 
 The least upper bound of chains exists.
 
@@ -2300,11 +2311,10 @@ coinductive InfSeq (R : α → α → Prop) : α → Prop where
 
 The coinductive reasoning principle takes a predicate `pred`. To prove that `a` is the start of an infinite `R`-sequence, it suffices to show that `R` relates each element that satisfies `pred` to some other such element. In other words, it that the presence of an infinite sequence can be demonstrated by providing one:
 
-```
+```lean
 InfSeq.coinduct (R : α → α → Prop) (pred : α → Prop) :
   (∀ (a : α), pred a → ∃ y, R a y ∧ pred y) →
   ∀ (a : α), pred a → InfSeq R a
-
 ```
 
 There are two ways to define coinductive predicates in Lean:
@@ -2487,11 +2497,10 @@ Because `InfSeq` is the *greatest* fixpoint of `F`, the existence of *any* predi
 
 This coinduction principle is named `InfSeq.coinduct`:
 
-```
+```lean
 InfSeq.coinduct {α} (R : α → α → Prop) (pred : α → Prop) :
   (∀ (a : α), pred a → ∃ b, R a b ∧ pred b) →
   ∀ (a : α), pred a → InfSeq R a
-
 ```
 
 Simple Proof by Coinduction
@@ -2560,7 +2569,7 @@ coinductive_fixpoint
 
 The coinduction principle captures the standard notion of bisimulation of deterministic automata:
 
-```
+```lean
 languageEquivalent.coinduct {Q A Q' : Type}
   (M : DFA Q A) (M' : DFA Q' A) (pred : Q → Q' → Prop) :
   (∀ (q : Q) (q' : Q'), pred q q' →
@@ -2568,7 +2577,6 @@ languageEquivalent.coinduct {Q A Q' : Type}
     ∀ (a : A), pred (M.δ q a) (M'.δ q' a)) →
   ∀ (q : Q) (q' : Q'), pred q q' →
     languageEquivalent M M' q q'
-
 ```
 
 It can be used to prove that these two DFAs have equivalent languages:
@@ -2678,12 +2686,11 @@ inductive_fixpoint
 
 An induction principle is generated:
 
-```
+```lean
 StarInd.induct (tr : α → α → Prop) (q₂ : α) (pred : α → Prop)
   (hyp : ∀ (q₁ : α), (q₁ = q₂ ∨ ∃ z, tr q₁ z ∧ pred z) → pred q₁)
   (q₁ : α) :
   StarInd tr q₁ q₂ → pred q₁
-
 ```
 
 The induction principle can be used to prove that the two formulations are equivalent:
@@ -2722,11 +2729,10 @@ end
 
 A mutual induction principle is generated for the first definition in the mutual block:
 
-```
+```lean
 tick.mutual_induct (pred_1 pred_2 : Prop) :
   (pred_1 → pred_2 → False) → ((pred_1 → False) → pred_2) →
   (pred_1 → tick) ∧ (tock → pred_2)
-
 ```
 
 #### Further Examples {#coinductive-predicate-examples}
@@ -2854,28 +2860,25 @@ coinductive InfSeq (r : α → α → Prop) : α → Prop where
 
 This generates a constructor and a *coinduction principle*:
 
-```
+```lean
 InfSeq.step (α : Type) (r : α → α → Prop) {a b : α} :
   r a b → InfSeq α r b → InfSeq α r a
-
 ```
 
-```
+```lean
 InfSeq.coinduct (α : Type) (r : α → α → Prop) (pred : α → Prop) :
   (∀ (a : α), pred a → ∃ b, r a b ∧ pred b) →
   ∀ (a : α), pred a → InfSeq α r a
-
 ```
 
 A case analysis principle is also generated:
 
-```
+```lean
 InfSeq.casesOn (α : Type) (r : α → α → Prop)
     {motive : (a : α) → InfSeq α r a → Prop} {a : α} (t : InfSeq α r a) :
   (∀ {a b} (a_1 : r a b) (a_2 : InfSeq α r b),
     motive a (InfSeq.step α r a_1 a_2)) →
   motive a t
-
 ```
 
 Case analysis can be used in proofs via the `cases` tactic:
@@ -2903,9 +2906,8 @@ coinductive InfSeq (r : α → α → Prop) : α → Prop where
 
 For `InfSeq`, the generated flat inductive is:
 
-```
+```lean
 InfSeq._functor : (α : Type) → (α → α → Prop) → (α → Prop) → α → Prop
-
 ```
 
 Its constructor takes the predicate parameter in place of recursive calls:
@@ -3059,6 +3061,10 @@ The key idea is that `Prop` carries a [complete lattice](definitions.qmd#complet
 A *complete lattice* is a partial order where every subset has a least upper bound, not just every chain.
 
 A complete lattice is a partial order where every subset has a least upper bound.
+
+```lean
+Lean.Order.CompleteLattice.mk.{u}
+```
 
 The least upper bound of an arbitrary subset exists.
 
@@ -3576,4 +3582,6 @@ Applying this attribute makes `foo` semireducible only within the local scope.
 
 For performance, the elaborator and many tactics construct indices and caches. Many of these take reducibility into account, and there's no way to invalidate and regenerate them if reducibility changes globally. Unsafe changes to reducibility settings that could have unpredictable results are disallowed by default, but they can be enabled by using the `allowUnsafeReducibility` option.
 
-enables users to modify the reducibility settings for declarations even when such changes are deemed potentially hazardous. For example, `simp` and type class resolution maintain term indices where reducible declarations are expanded.
+```lean
+false
+```

@@ -28,11 +28,10 @@ Tactic proofs may use pattern matching and conditionals. However, their meaning 
 
 In tactic mode, `if t then tac1 else tac2` is alternative syntax for:
 
-```
+```lean
 by_cases t
 · tac1
 · tac2
-
 ```
 
 It performs case distinction on `h† : t` or `h† : ¬t`, where `h†` is an anonymous hypothesis, and
@@ -74,12 +73,11 @@ See [Induction and Recursion](https://lean-lang.org/theorem_proving_in_lean4/ind
 The syntax for the `match` tactic is the same as term-mode `match`, except that
 the match arms are tactics instead of expressions.
 
-```
+```lean
 example (n : Nat) : n = n := by
   match n with
   | 0 => rfl
   | i+1 => simp
-
 ```
 
 When pattern matching, instances of the *discriminant* in the goal are replaced with the patterns that match them in each branch. Each branch must then prove the refined goal. Compared to the `cases` tactic, using `match` can allow a greater degree of flexibility in the cases analysis being performed, but the requirement that each branch solve its goal completely makes it more difficult to incorporate into larger automation scripts.
@@ -209,12 +207,11 @@ Usually `· tac`, which enforces that the goal is closed by `tac`, should be pre
 `iterate`'s argument is a tactic sequence,
 so multiple tactics can be run using `iterate n (tac₁; tac₂; ⋯)` or
 
-```
+```lean
 iterate n
   tac₁
   tac₂
   ⋯
-
 ```
 
 `repeat tac` repeatedly applies `tac` so long as it succeeds.
@@ -255,7 +252,9 @@ A consequence of hygienic tactics is that the only way to refer to an assumption
 
 Hygiene can be disabled by setting the option `tactic.hygienic` to `false`. This is not recommended, as many tactics rely on the hygiene system to prevent capture and thus do not incur the overhead of careful manual name selection.
 
-make sure tactics are hygienic
+```lean
+true
+```
 
 Tactic hygiene: inaccessible assumptions
 

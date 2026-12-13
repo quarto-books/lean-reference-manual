@@ -7,6 +7,10 @@ Passed to `simp` using, for example, the `simp +contextual` or `simp (maxSteps :
 
 See also `Lean.Meta.Simp.neutralConfig` and `Lean.Meta.DSimp.Config`.
 
+```lean
+Lean.Meta.Simp.Config.mk
+```
+
 The maximum number of subexpressions to visit when performing simplification.
 The default is 100000.
 
@@ -118,6 +122,10 @@ Passed to `dsimp` using, for example, the `dsimp (config := {zeta := false})` sy
 Implementation note: this structure is only used for processing the `(config := ...)` syntax, and it is not used internally.
 It is immediately converted to `Lean.Meta.Simp.Config` by `Lean.Elab.Tactic.elabSimpConfig`.
 
+```lean
+Lean.Meta.DSimp.Config.mk
+```
+
 When `true` (default: `true`), performs zeta reduction of `let` and `have` expressions.
 That is, `let x := v; e[x]` reduces to `e[v]`.
 If `zetaHave` is `false` then `have` expressions are not zeta reduced.
@@ -172,12 +180,22 @@ If option `backward.dsimp.instances` is `true`, it overrides this field.
 
 Some global options affect `simp`:
 
-Enable/disable `simproc`s (simplification procedures).
+```lean
+true
+```
 
-When tracing is enabled, calls to `simp` or `dsimp` will print an equivalent `simp only` call.
+```lean
+false
+```
 
-enable the 'unnecessary simpa' linter
+```lean
+true
+```
 
-enable/disable tracing for the given module and submodules
+```lean
+false
+```
 
-enable/disable tracing for the given module and submodules
+```lean
+false
+```

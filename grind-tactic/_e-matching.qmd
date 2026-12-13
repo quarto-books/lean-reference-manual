@@ -425,7 +425,7 @@ Constructor Patterns
 The `intro` modifier instructs `grind` to use the constructors (introduction rules)
 of an inductive predicate as E-matching theorems.Example:
 
-```
+```lean
 inductive Even : Nat → Prop where
 | zero : Even 0
 | add2 : Even x → Even (x + 2)
@@ -433,7 +433,6 @@ inductive Even : Nat → Prop where
 attribute [grind intro] Even
 example (h : Even x) : Even (x + 6) := by grind
 example : Even 0 := by grind
-
 ```
 
 Here `attribute [grind intro] Even` acts like a macro that expands to
@@ -541,10 +540,9 @@ Unfolding During Preprocessing
 The `unfold` modifier instructs `grind` to unfold the given definition during the preprocessing step.
 Example:
 
-```
+```lean
 @[grind unfold] def h (x : Nat) := 2 * x
 example : 6 ∣ 3*h x := by grind
-
 ```
 
 Normalization Rules
@@ -582,7 +580,7 @@ the equality `c = 1`. Thus, `grind` instantiates `fax2` with `x := 0`, producing
 In the future, we plan to include linters to automatically detect issues like these.
 Example:
 
-```
+```lean
 opaque f : Nat → Nat
 opaque g : Nat → Nat
 
@@ -592,7 +590,6 @@ opaque g : Nat → Nat
 example : f x ≥ 2 := by grind
 example : f x ≥ g x := by grind
 example : f x + g x ≥ 4 := by grind
-
 ```
 
 The `grind` tactic can work with a source algebra that doesn't have a great deal of solving infrastructure (e.g. bitvectors) by “injecting” it into another algebra that has more solving infrastructure (like natural numbers or integers). [Homomorphism rules](grind-tactic.qmd#grind-hom) describe the injection from source to target, and how the injection commutes with other operations (like addition or multiplication in the case of bitvectors). Homomorphism predicates present additional facts that `grind` can use about the injection (like that a bitvector of length $n$ corresponds to a natural number less than $2^n$).
@@ -994,4 +991,6 @@ h_2 : x = n + 1
 ```
 :::
 
-enable/disable tracing for the given module and submodules
+```lean
+false
+```

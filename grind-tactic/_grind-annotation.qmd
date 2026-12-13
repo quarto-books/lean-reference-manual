@@ -12,45 +12,39 @@ Besides using `@[grind =]` to encourage `grind` to perform rewriting from left t
 
 Use `@[grind ←]` (which generates patterns from the conclusion of the theorem) for backwards reasoning theorems, i.e. theorems that should be tried when their conclusion matches a goal. Some examples of theorems in the standard library that are annotated with `grind ←` are:
 
-- ```
+- ```lean
   Array.not_mem_empty (a : α) : ¬ a ∈ #[]
-
   ```
-- ```
+- ```lean
   Array.getElem_filter
     {xs : Array α} {p : α → Bool} {i : Nat}
     (h : i < (xs.filter p).size) :
     p (xs.filter p)[i]
-
   ```
-- ```
+- ```lean
   List.Pairwise.tail
     {l : List α} (h : Pairwise R l) :
     Pairwise R l.tail
-
   ```
 
 In each case, the lemma is relevant when its conclusion matches a proof goal.
 
 Use `@[grind →]` (which generates patterns from the hypotheses) for forwards reasoning theorems, i.e. where facts should be propagated from existing facts on the whiteboard. Some examples of theorems in the standard library that are annotated with `grind →` are:
 
-- ```
+- ```lean
   List.getElem_of_getElem? {l : List α} :
     l[i]? = some a →
     ∃ h : i < l.length, l[i] = a
-
   ```
-- ```
+- ```lean
   Array.mem_of_mem_erase [BEq α] {a b : α} {xs : Array α}
     (h : a ∈ xs.erase b) :
     a ∈ xs
-
   ```
-- ```
+- ```lean
   List.forall_none_of_filterMap_eq_nil
     (h : filterMap f xs = []) :
     ∀ x ∈ xs, f x = none
-
   ```
 
 In these cases, the theorems' assumptions determine when they are relevant.

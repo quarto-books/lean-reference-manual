@@ -239,4 +239,6 @@ Case analysis is powerful, but computationally expensive: each new branch result
 - Flags can be combined, e.g. `by grind -splitMatch (branches := 10) +splitImp`.
 - The `grind cases` attribute is [*scoped*](attributes.qmd#scoped-attributes). The modifiers `local` and `scoped` restrict extra splitting to a section or namespace.
 
-enable/disable tracing for the given module and submodules
+```lean
+false
+```

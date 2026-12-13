@@ -16,6 +16,10 @@ programming applications. See `LawfulBEq` for a version that requires that
 Typically we prefer to put the "more variable" term on the left,
 and the "more constant" term on the right.
 
+```lean
+BEq.mk.{u}
+```
+
 Boolean equality, notated as `a == b`.
 
 Conventions for notations in identifiers:
@@ -23,6 +27,10 @@ Conventions for notations in identifiers:
 - The recommended spelling of `==` in identifiers is `beq`.
 
 Types that can be hashed into a `UInt64`.
+
+```lean
+Hashable.mk.{u}
+```
 
 Hashes a value into a `UInt64`.
 
@@ -38,18 +46,34 @@ In other words:
 - `a == b` implies `a = b`.
 - `a == a` is true.
 
+```lean
+LawfulBEq.mk.{u}
+```
+
 If `a == b` evaluates to `true`, then `a` and `b` are equal in the logic.
 
 `ReflBEq α` says that the `BEq` implementation is reflexive.
+
+```lean
+ReflBEq.mk.{u_1}
+```
 
 `==` is reflexive, that is, `(a == a) = true`.
 
 `EquivBEq` says that the `BEq` implementation is an equivalence relation.
 
+```lean
+EquivBEq.mk.{u_1}
+```
+
 The `BEq α` and `Hashable α` instances on `α` are compatible. This means that `a == b` implies
 `hash a = hash b`.
 
 This is automatic if the `BEq` instance is lawful.
+
+```lean
+LawfulHashable.mk.{u}
+```
 
 If `a == b`, then `hash a = hash b`.
 
@@ -70,6 +94,10 @@ but this is not enforced by the typeclass.
 
 There is a derive handler, so appending `deriving Ord` to an inductive type or structure
 will attempt to create an `Ord` instance.
+
+```lean
+Ord.mk.{u}
+```
 
 Compare two elements in `α` using the comparator contained in an `[Ord α]` instance.
 
@@ -98,11 +126,17 @@ The relationship between the compared items may be:
 - `Ordering.eq`: equal
 - `Ordering.gt`: greater than
 
-Less than.
+```lean
+Ordering.lt : Ordering
+```
 
-Equal.
+```lean
+Ordering.eq : Ordering
+```
 
-Greater than.
+```lean
+Ordering.gt : Ordering
+```
 
 Swaps less-than and greater-than ordering results.
 
@@ -124,7 +158,7 @@ Use `compareLex` to lexicographically combine two comparison functions.
 
 Examples:
 
-```
+```lean
 structure Person where
   name : String
   age : Nat
@@ -133,7 +167,6 @@ structure Person where
 -- descending order)
 instance : Ord Person where
   compare a b := (compare a.name b.name).then (compare b.age a.age)
-
 ```
 
 ```
@@ -141,9 +174,8 @@ instance : Ord Person where
 
 ```
 
-```
+```lean
 Ordering.gt
-
 ```
 
 ```
@@ -151,9 +183,8 @@ Ordering.gt
 
 ```
 
-```
+```lean
 Ordering.gt
-
 ```
 
 ```
@@ -161,9 +192,8 @@ Ordering.gt
 
 ```
 
-```
+```lean
 Ordering.lt
-
 ```
 
 Checks whether the ordering is `lt`.
@@ -209,6 +239,10 @@ The greater-than and greater-than-or-equal-to operators are the reverse of the l
 
 `LT α` is the typeclass which supports the notation `x < y` where `x y : α`.
 
+```lean
+LT.mk.{u}
+```
+
 The less-than relation: `x < y`
 
 Conventions for notations in identifiers:
@@ -216,6 +250,10 @@ Conventions for notations in identifiers:
 - The recommended spelling of `<` in identifiers is `lt`.
 
 `LE α` is the typeclass which supports the notation `x ≤ y` where `x y : α`.
+
+```lean
+LE.mk.{u}
+```
 
 The less-equal relation: `x ≤ y`
 
@@ -333,9 +371,17 @@ The classes `Max` and `Min` provide overloaded operators for choosing the greate
 
 An overloaded operation to find the lesser of two values of type `α`.
 
+```lean
+Min.mk.{u}
+```
+
 Returns the lesser of its two arguments.
 
 An overloaded operation to find the greater of two values of type `α`.
+
+```lean
+Max.mk.{u}
+```
 
 Returns the greater of its two arguments.
 
@@ -364,8 +410,9 @@ Because `Decidable` carries data, when writing `@[simp]` lemmas which include a 
 on the LHS, it is best to use `{_ : Decidable p}` rather than `[Decidable p]` so that non-canonical
 instances can be found via unification rather than instance synthesis.
 
-Introduces `Decidable p` using a boolean `decide` and a proof of `¬p` if `decide` is `false`
-or `p` if `decide` is `true`.
+```lean
+Decidable.intro
+```
 
 Converts a decidable proposition into a `Bool`.
 
@@ -439,6 +486,10 @@ the array, it reports a panic message, but this does not halt the program,
 so it must still return a value of type `α` (and in fact this is required
 for logical consistency), so in this case it returns `default`.
 
+```lean
+Inhabited.mk.{u}
+```
+
 `default` is a function that produces a "default" element of any
 `Inhabited` type. This element does not have any particular specified
 properties, but it is often an all-zeroes value.
@@ -450,7 +501,9 @@ an element of `α`, only a proof that *there exists* such an element.
 Given `Nonempty α`, you can construct an element of `α` *nonconstructively*
 using `Classical.choice`.
 
-If `val : α`, then `α` is nonempty.
+```lean
+Nonempty.intro.{u} {α : Sort u} (val : α) : Nonempty α
+```
 
 ### Subsingleton Types {#The-Lean-Language-Reference--Type-Classes--Basic-Classes--Subsingleton-Types}
 
@@ -460,7 +513,9 @@ All propositions are subsingletons because of proof irrelevance: false propositi
 all proofs of a true proposition are equal to one another. Some non-propositional types are also
 subsingletons.
 
-Prove that `α` is a subsingleton by showing that any two elements are equal.
+```lean
+Subsingleton.intro.{u}
+```
 
 Any two elements of a subsingleton are equal.
 
@@ -473,14 +528,26 @@ If two types are equal and one of them is a subsingleton, then all of their elem
 
 A type with a zero element.
 
+```lean
+Zero.mk.{u}
+```
+
 The zero element of the type.
 
 A type-class version of `n ≠ 0`.
+
+```lean
+NeZero.mk.{u_1}
+```
 
 The proposition that `n` is not zero.
 
 The notation typeclass for heterogeneous addition.
 This enables the notation `a + b : γ` where `a : α`, `b : β`.
+
+```lean
+HAdd.mk.{u, v, w}
+```
 
 `a + b` computes the sum of `a` and `b`.
 The meaning of this notation is type-dependent.
@@ -491,10 +558,18 @@ Conventions for notations in identifiers:
 
 The homogeneous version of `HAdd`: `a + b : α` where `a b : α`.
 
+```lean
+Add.mk.{u}
+```
+
 `a + b` computes the sum of `a` and `b`. See `HAdd`.
 
 The notation typeclass for heterogeneous subtraction.
 This enables the notation `a - b : γ` where `a : α`, `b : β`.
+
+```lean
+HSub.mk.{u, v, w}
+```
 
 `a - b` computes the difference of `a` and `b`.
 The meaning of this notation is type-dependent.
@@ -507,10 +582,18 @@ Conventions for notations in identifiers:
 
 The homogeneous version of `HSub`: `a - b : α` where `a b : α`.
 
+```lean
+Sub.mk.{u}
+```
+
 `a - b` computes the difference of `a` and `b`. See `HSub`.
 
 The notation typeclass for heterogeneous multiplication.
 This enables the notation `a * b : γ` where `a : α`, `b : β`.
+
+```lean
+HMul.mk.{u, v, w}
+```
 
 `a * b` computes the product of `a` and `b`.
 The meaning of this notation is type-dependent.
@@ -521,15 +604,27 @@ Conventions for notations in identifiers:
 
 Typeclass for types with a scalar multiplication operation, denoted `•` (`\bu`)
 
+```lean
+SMul.mk.{u, v}
+```
+
 `m • a : α` denotes the product of `m : M` and `a : α`. The meaning of this notation is type-dependent,
 but it is intended to be used for left actions.
 
 The homogeneous version of `HMul`: `a * b : α` where `a b : α`.
 
+```lean
+Mul.mk.{u}
+```
+
 `a * b` computes the product of `a` and `b`. See `HMul`.
 
 The notation typeclass for heterogeneous division.
 This enables the notation `a / b : γ` where `a : α`, `b : β`.
+
+```lean
+HDiv.mk.{u, v, w}
+```
 
 `a / b` computes the result of dividing `a` by `b`.
 The meaning of this notation is type-dependent.
@@ -550,9 +645,17 @@ Conventions for notations in identifiers:
 
 The homogeneous version of `HDiv`: `a / b : α` where `a b : α`.
 
+```lean
+Div.mk.{u}
+```
+
 `a / b` computes the result of dividing `a` by `b`. See `HDiv`.
 
 Notation typeclass for the `∣` operation (typed as `\|`), which represents divisibility.
+
+```lean
+Dvd.mk.{u_1}
+```
 
 Divisibility. `a ∣ b` (typed as `\|`) means that there is some `c` such that `b = a * c`.
 
@@ -562,6 +665,10 @@ Conventions for notations in identifiers:
 
 The notation typeclass for heterogeneous modulo / remainder.
 This enables the notation `a % b : γ` where `a : α`, `b : β`.
+
+```lean
+HMod.mk.{u, v, w}
+```
 
 `a % b` computes the remainder upon dividing `a` by `b`.
 The meaning of this notation is type-dependent.
@@ -575,10 +682,18 @@ Conventions for notations in identifiers:
 
 The homogeneous version of `HMod`: `a % b : α` where `a b : α`.
 
+```lean
+Mod.mk.{u}
+```
+
 `a % b` computes the remainder upon dividing `a` by `b`. See `HMod`.
 
 The notation typeclass for heterogeneous exponentiation.
 This enables the notation `a ^ b : γ` where `a : α`, `b : β`.
+
+```lean
+HPow.mk.{u, v, w}
+```
 
 `a ^ b` computes `a` to the power of `b`.
 The meaning of this notation is type-dependent.
@@ -597,6 +712,10 @@ an instance to either `NatPow` or `HomogeneousPow`:
 - `NatPow` is for types whose exponents is preferentially a `Nat`.
 - `HomogeneousPow` is for types whose base and exponent are preferentially the same.
 
+```lean
+Pow.mk.{u, v}
+```
+
 `a ^ b` computes `a` to the power of `b`. See `HPow`.
 
 The homogeneous version of `Pow` where the exponent is a `Nat`.
@@ -605,6 +724,10 @@ which can be used to specialize the exponent to `Nat` during elaboration.
 
 For example, if `x ^ 2` should preferentially elaborate with `2 : Nat` then `x`'s type should
 provide an instance for this class.
+
+```lean
+NatPow.mk.{u}
+```
 
 `a ^ n` computes `a` to the power of `n` where `n : Nat`. See `Pow`.
 
@@ -617,9 +740,17 @@ with both `x` and `y` having the same type.
 For example, the `Float` type provides an instance of this class, which causes expressions
 such as `(2.2 ^ 2.2 : Float)` to elaborate.
 
+```lean
+HomogeneousPow.mk.{u}
+```
+
 `a ^ b` computes `a` to the power of `b` where `a` and `b` both have the same type.
 
 The typeclass behind the notation `a <<< b : γ` where `a : α`, `b : β`.
+
+```lean
+HShiftLeft.mk.{u, v, w}
+```
 
 `a <<< b` computes `a` shifted to the left by `b` places.
 The meaning of this notation is type-dependent.
@@ -634,9 +765,17 @@ Conventions for notations in identifiers:
 
 The homogeneous version of `HShiftLeft`: `a <<< b : α` where `a b : α`.
 
+```lean
+ShiftLeft.mk.{u}
+```
+
 The implementation of `a <<< b : α`. See `HShiftLeft`.
 
 The typeclass behind the notation `a >>> b : γ` where `a : α`, `b : β`.
+
+```lean
+HShiftRight.mk.{u, v, w}
+```
 
 `a >>> b` computes `a` shifted to the right by `b` places.
 The meaning of this notation is type-dependent.
@@ -650,10 +789,18 @@ Conventions for notations in identifiers:
 
 The homogeneous version of `HShiftRight`: `a >>> b : α` where `a b : α`.
 
+```lean
+ShiftRight.mk.{u}
+```
+
 The implementation of `a >>> b : α`. See `HShiftRight`.
 
 The notation typeclass for negation.
 This enables the notation `-a : α` where `a : α`.
+
+```lean
+Neg.mk.{u}
+```
 
 `-a` computes the negative or opposite of `a`.
 The meaning of this notation is type-dependent.
@@ -663,6 +810,10 @@ Conventions for notations in identifiers:
 - The recommended spelling of `-` in identifiers is `neg` (when used as a unary operator).
 
 The typeclass behind the notation `a &&& b : γ` where `a : α`, `b : β`.
+
+```lean
+HAnd.mk.{u, v, w}
+```
 
 `a &&& b` computes the bitwise AND of `a` and `b`.
 The meaning of this notation is type-dependent.
@@ -674,9 +825,17 @@ Conventions for notations in identifiers:
 The homogeneous version of `HAnd`: `a &&& b : α` where `a b : α`.
 (It is called `AndOp` because `And` is taken for the propositional connective.)
 
+```lean
+AndOp.mk.{u}
+```
+
 The implementation of `a &&& b : α`. See `HAnd`.
 
 The typeclass behind the notation `a ||| b : γ` where `a : α`, `b : β`.
+
+```lean
+HOr.mk.{u, v, w}
+```
 
 `a ||| b` computes the bitwise OR of `a` and `b`.
 The meaning of this notation is type-dependent.
@@ -688,9 +847,17 @@ Conventions for notations in identifiers:
 The homogeneous version of `HOr`: `a ||| b : α` where `a b : α`.
 (It is called `OrOp` because `Or` is taken for the propositional connective.)
 
+```lean
+OrOp.mk.{u}
+```
+
 The implementation of `a ||| b : α`. See `HOr`.
 
 The typeclass behind the notation `a ^^^ b : γ` where `a : α`, `b : β`.
+
+```lean
+HXor.mk.{u, v, w}
+```
 
 `a ^^^ b` computes the bitwise XOR of `a` and `b`.
 The meaning of this notation is type-dependent.
@@ -701,12 +868,20 @@ Conventions for notations in identifiers:
 
 The homogeneous version of `HXor`: `a ^^^ b : α` where `a b : α`.
 
+```lean
+XorOp.mk.{u}
+```
+
 The implementation of `a ^^^ b : α`. See `HXor`.
 
 ### Append {#The-Lean-Language-Reference--Type-Classes--Basic-Classes--Append}
 
 The notation typeclass for heterogeneous append.
 This enables the notation `a ++ b : γ` where `a : α`, `b : β`.
+
+```lean
+HAppend.mk.{u, v, w}
+```
 
 `a ++ b` is the result of concatenation of `a` and `b`, usually read "append".
 The meaning of this notation is type-dependent.
@@ -716,6 +891,10 @@ Conventions for notations in identifiers:
 - The recommended spelling of `++` in identifiers is `append`.
 
 The homogeneous version of `HAppend`: `a ++ b : α` where `a b : α`.
+
+```lean
+Append.mk.{u}
+```
 
 `a ++ b` is the result of concatenation of `a` and `b`. See `HAppend`.
 
@@ -765,6 +944,10 @@ Important instances include:
   indexing with no runtime bounds check and a proof side goal `i < arr.size`.
 - `l[i] : α` where `l : List α` and `i : Nat`: index into a list, with proof
   side goal `i < l.length`.
+
+```lean
+GetElem.mk.{u, v, w}
+```
 
 The syntax `arr[i]` gets the `i`'th element of the collection `arr`. If there
 are proof side conditions to the application, they will be automatically
@@ -820,6 +1003,10 @@ Important instances include:
 - `l[i] : α` where `l : List α` and `i : Nat`: index into a list, with proof
   side goal `i < l.length`.
 
+```lean
+GetElem?.mk.{u, v, w}
+```
+
 The syntax `arr[i]?` gets the `i`'th element of the collection `arr`,
 if it is present (and wraps it in `some`), and otherwise returns `none`.
 
@@ -838,6 +1025,10 @@ Conventions for notations in identifiers:
 Lawful `GetElem?` instances (which extend `GetElem`) are those for which the potentially-failing
 `GetElem?.getElem?` and `GetElem?.getElem!` operators succeed when the validity predicate is
 satisfied, and fail when it is not.
+
+```lean
+LawfulGetElem.mk.{u, v, w}
+```
 
 `GetElem?.getElem?` succeeds when the validity predicate is satisfied and fails otherwise.
 

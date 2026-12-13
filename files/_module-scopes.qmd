@@ -139,12 +139,17 @@ Nonetheless, the proof of the theorem `incr_eq_plus1` can unfold its definition.
 
 The option `backward.privateInPublic` can be used while transitioning from ordinary source files to modules. When it is set to `true`, private definitions are exported, though their names are not accessible in importing modules. However, references to them in the public part of their defining module are allowed. Such references result in a warning unless the option `backward.privateInPublic.warn` is set to `false`. These warnings can be used to locate and eventually eliminate these references, allowing `backward.privateInPublic` to be disabled. Similarly, `backward.proofsInPublic` causes proofs created with `by` to be public, rather than private; this can enable `by` to fill in metavariables in its expected type. Most use cases for `backward.proofsInPublic` also require that `backward.privateInPublic` is enabled.
 
-(module system) Export `private` declarations, allowing for arbitrary access to them while code is being ported to the module system. Such accesses will generate warnings
-unless `backward.privateInPublic.warn` is disabled.
+```lean
+false
+```
 
-(module system) Warn on accesses to `private` declarations that are allowed only by `backward.privateInPublic` being enabled.
+```lean
+true
+```
 
-(module system) Do not abstract proofs used in the public scope into auxiliary theorems. Enabling this option may lead to failures or, when `backward.privateInPublic` and its `warn` sub-option are enabled, additional warnings from private accesses.
+```lean
+false
+```
 
 Exporting Private Definitions
 

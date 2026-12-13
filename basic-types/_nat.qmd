@@ -12,15 +12,13 @@ This type is special-cased by both the kernel and the compiler, and overridden w
 implementation. Both use a fast arbitrary-precision arithmetic library (usually
 [GMP](https://gmplib.org/)); at runtime, `Nat` values that are sufficiently small are unboxed.
 
-Zero, the smallest natural number.
+```lean
+Nat.zero : Nat
+```
 
-Using `Nat.zero` explicitly should usually be avoided in favor of the literal `0`, which is the
-[simp normal form](https://lean-lang.org/doc/reference/4.37.0-rc2/find/?domain=Verso.Genre.Manual.section&name=simp-normal-forms).
-
-The successor of a natural number `n`.
-
-Using `Nat.succ n` should usually be avoided in favor of `n + 1`, which is the [simp normal
-form](https://lean-lang.org/doc/reference/4.37.0-rc2/find/?domain=Verso.Genre.Manual.section&name=simp-normal-forms).
+```lean
+Nat.succ (n : Nat) : Nat
+```
 
 Proofs by Induction
 
@@ -43,13 +41,12 @@ example (n : Nat) : n < n + 1 := by
 
 The Peano axioms are a consequence of this definition. The induction principle generated for `Nat` is the one demanded by the axiom of induction:
 
-```
+```lean
 Nat.rec.{u} {motive : Nat → Sort u}
   (zero : motive zero)
   (succ : (n : Nat) → motive n → motive n.succ)
   (t : Nat) :
   motive t
-
 ```
 
 This induction principle also implements primitive recursion. The injectivity of `Nat.succ` and the disjointness of `Nat.succ` and `Nat.zero` are consequences of the induction principle, using a construction typically called “no confusion”:
@@ -373,9 +370,13 @@ Examples:
 
 Non-strict, or weak, inequality of natural numbers, usually accessed via the `≤` operator.
 
-Non-strict inequality is reflexive: `n ≤ n`
+```lean
+Nat.le.refl {n : Nat} : n.le n
+```
 
-If `n ≤ m`, then `n ≤ m + 1`.
+```lean
+Nat.le.step {n m : Nat} : n.le m → n.le m.succ
+```
 
 Strict inequality of natural numbers, usually accessed via the `<` operator.
 
@@ -446,36 +447,32 @@ Executes a monadic action on all the numbers less than some bound, in increasing
 
 Example:
 
-```
+```lean
 #eval Nat.forM 5 fun i _ => IO.println i
-
 ```
 
-```
+```lean
 0
 1
 2
 3
 4
-
 ```
 
 Executes a monadic action on all the numbers less than some bound, in decreasing order.
 
 Example:
 
-```
+```lean
 #eval Nat.forRevM 5 fun i _ => IO.println i
-
 ```
 
-```
+```lean
 4
 3
 2
 1
 0
-
 ```
 
 Checks whether `f` returns `true` for every number strictly less than a bound.

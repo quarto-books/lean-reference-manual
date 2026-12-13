@@ -117,6 +117,10 @@ A range of elements of `α` with a closed lower bound and an open upper bound.
 `a...b` or `a...<b` is the range of all values greater than or equal to `a : α` and
 less than `b : α`. This is notation for `Rco.mk a b`.
 
+```lean
+Std.Rco.mk.{u}
+```
+
 The lower bound of the range. `lower` is included in the range.
 
 The upper bound of the range. `upper` is not included in the range.
@@ -139,6 +143,10 @@ A range of elements of `α` with closed lower and upper bounds.
 
 `a...=b` is the range of all values greater than or equal to `a : α` and less than or
 equal to `b : α`. This is notation for `Rcc.mk a b`.
+
+```lean
+Std.Rcc.mk.{u}
+```
 
 The lower bound of the range. `lower` is included in the range.
 
@@ -163,6 +171,10 @@ An upward-unbounded range of elements of `α` with a closed lower bound.
 `a...*` is the range of all values greater than or equal to `a : α`.
 This is notation for `Rci.mk a`.
 
+```lean
+Std.Rci.mk.{u}
+```
+
 The lower bound of the range. `lower` is included in the range.
 
 Returns an iterator over the given range. This iterator will emit the elements of the range
@@ -183,6 +195,10 @@ A range of elements of `α` with an open lower and upper bounds.
 
 `a<...b` or `a<...<b` is the range of all values greater than `a : α` and less than
 `b : α`. This is notation for `Roo.mk a b`.
+
+```lean
+Std.Roo.mk.{u}
+```
 
 The lower bound of the range. `lower` is not included in the range.
 
@@ -207,6 +223,10 @@ A range of elements of `α` with an open lower bound and a closed upper bound.
 `a<...=b` is the range of all values greater than `a : α` and less than or equal to
 `b : α`. This is notation for `Roc.mk a b`.
 
+```lean
+Std.Roc.mk.{u}
+```
+
 The lower bound of the range. `lower` is not included in the range.
 
 The upper bound of the range. `upper` is included in the range.
@@ -230,6 +250,10 @@ An upward-unbounded range of elements of `α` with an open lower bound.
 `a<...*` is the range of all values greater than `a : α`.
 This is notation for `Roi.mk a`.
 
+```lean
+Std.Roi.mk.{u}
+```
+
 The lower bound of the range. `lower` is not included in the range.
 
 Returns an iterator over the given range. This iterator will emit the elements of the range
@@ -249,6 +273,10 @@ A downward-unbounded range of elements of `α` with an open upper bound.
 
 `*...b` or `*...<b` is the range of all values less than `b : α`.
 This is notation for `Rio.mk b`.
+
+```lean
+Std.Rio.mk.{u}
+```
 
 The upper bound of the range. `upper` is not included in the range.
 
@@ -271,6 +299,10 @@ A downward-unbounded range of elements of `α` with a closed upper bound.
 `*...=b` is the range of all values less than or equal to `b : α`.
 This is notation for `Ric.mk b`.
 
+```lean
+Std.Ric.mk.{u}
+```
+
 The upper bound of the range. `upper` is included in the range.
 
 Returns an iterator over the given range. This iterator will emit the elements of the range
@@ -289,6 +321,10 @@ left-unbounded right-closed ranges are never empty.
 
 A full range of all elements of `α`. Its only inhabitant is the range `*...*`, which is
 notation for `Rii.mk`.
+
+```lean
+Std.Rii.mk.{u}
+```
 
 Returns an iterator over the given range. This iterator will emit the elements of the range
 in increasing order.
@@ -315,6 +351,10 @@ If `α` is ordered, then every element larger than `a : α` should be a transiti
 These properties and the compatibility of `succ?` with `succMany?` are encoded in the typeclasses
 `LawfulUpwardEnumerable`, `LawfulUpwardEnumerableLE` and `LawfulUpwardEnumerableLT`.
 
+```lean
+Std.PRange.UpwardEnumerable.mk.{u}
+```
+
 Maps elements of `α` to their successor, or none if no successor exists.
 
 Maps elements of `α` to their `n`-th successor, or none if no successor exists.
@@ -335,6 +375,10 @@ Given `LawfulUpwardEnumerable α`, no element of `α` is less than itself.
 
 This typeclass ensures that an `UpwardEnumerable α` instance is well-behaved.
 
+```lean
+Std.PRange.LawfulUpwardEnumerable.mk.{u}
+```
+
 There is no cyclic chain of successors.
 
 The `0`-th successor of `a` is `a` itself.
@@ -347,6 +391,10 @@ The typeclass `Least? α` optionally provides a smallest element of `α`, `least
 The main use case of this typeclass is to use it in combination with `UpwardEnumerable` to
 obtain a (possibly infinite) ascending enumeration of all elements of `α`.
 
+```lean
+Std.PRange.Least?.mk.{u}
+```
+
 Returns the smallest element of `α`, or none if `α` is empty.
 
 Only empty types are allowed to define `least? := none`. If `α` is ordered and nonempty, then
@@ -355,9 +403,17 @@ the value of `least?` should be the smallest element according to the order on `
 This propositional typeclass ensures that `UpwardEnumerable.succ?` will never return `none`.
 In other words, it ensures that there will always be a successor.
 
+```lean
+Std.PRange.InfinitelyUpwardEnumerable.mk.{u}
+```
+
 Every element of `α` has a successor.
 
 This propositional typeclass ensures that `UpwardEnumerable.succ?` is injective.
+
+```lean
+Std.PRange.LinearlyUpwardEnumerable.mk.{u}
+```
 
 The implementation of `UpwardEnumerable.succ?` for `α` is injective.
 
@@ -365,6 +421,10 @@ This type class ensures that right-unbounded ranges (i.e., for a bound `a`,
 `a...*`, `a<...*` and `*...*`) are always finite.
 This is a prerequisite for many functions and instances, such as
 `Rci.toList` or `ForIn'`.
+
+```lean
+Std.Rxi.IsAlwaysFinite.mk.{u}
+```
 
 For every elements `init`, there exists a chain of successors that
 results in an element that has no successors.
@@ -378,12 +438,20 @@ The returned size should be equal to the number of elements returned by `toList`
 condition is captured by the typeclass
 `LawfulHasSize`.
 
+```lean
+Std.Rxi.HasSize.mk.{u}
+```
+
 Returns the number of elements starting from `lo` that satisfy the given upper bound.
 
 This type class ensures that right-closed ranges (i.e., for bounds `a` and `b`,
 `a...=b`, `a<...=b` and `*...=b`) are always finite.
 This is a prerequisite for many functions and instances, such as
 `Rcc.toList` or `ForIn'`.
+
+```lean
+Std.Rxc.IsAlwaysFinite.mk.{u}
+```
 
 For every pair of elements `init` and `hi`, there exists a chain of successors that
 results in an element that either has no successors or is greater than `hi`.
@@ -396,6 +464,10 @@ This typeclass provides support for the size function for ranges with closed low
 The returned size should be equal to the number of elements returned by `toList`. This
 condition is captured by the typeclass
 `LawfulHasSize`.
+
+```lean
+Std.Rxc.HasSize.mk.{u}
+```
 
 Returns the number of elements starting from `lo` that satisfy the given upper bound.
 
@@ -861,12 +933,20 @@ This typeclass indicates how to obtain slices of elements of `α` over ranges in
 
 The type of the resulting slices is `γ`.
 
+```lean
+Std.Rco.Sliceable.mk.{u, v, w}
+```
+
 Slices `carrier` from `range.lower` (inclusive) to `range.upper` (exclusive).
 
 This typeclass indicates how to obtain slices of elements of `α` over ranges in the index type
 `β`, the ranges being closed.
 
 The type of the resulting slices is `γ`.
+
+```lean
+Std.Rcc.Sliceable.mk.{u, v, w}
+```
 
 Slices `carrier` from `range.lower` to `range.upper`, both inclusive.
 
@@ -875,12 +955,20 @@ This typeclass indicates how to obtain slices of elements of `α` over ranges in
 
 The type of the resulting slices is `γ`.
 
+```lean
+Std.Rci.Sliceable.mk.{u, v, w}
+```
+
 Slices `carrier` from `range.lower` (inclusive).
 
 This typeclass indicates how to obtain slices of elements of `α` over ranges in the index type
 `β`, the ranges being open.
 
 The type of the resulting slices is `γ`.
+
+```lean
+Std.Roo.Sliceable.mk.{u, v, w}
+```
 
 Slices `carrier` from `range.lower` to `range.upper`, both exclusive.
 
@@ -889,12 +977,20 @@ This typeclass indicates how to obtain slices of elements of `α` over ranges in
 
 The type of the resulting slices is `γ`.
 
+```lean
+Std.Roc.Sliceable.mk.{u, v, w}
+```
+
 Slices `carrier` from `range.lower` (exclusive) to `range.upper` (inclusive).
 
 This typeclass indicates how to obtain slices of elements of `α` over ranges in the index type
 `β`, the ranges being left-open right-unbounded.
 
 The type of the resulting slices is `γ`.
+
+```lean
+Std.Roi.Sliceable.mk.{u, v, w}
+```
 
 Slices `carrier` from `range.lower` (exclusive).
 
@@ -903,6 +999,10 @@ This typeclass indicates how to obtain slices of elements of `α` over ranges in
 
 The type of the resulting slices is `γ`.
 
+```lean
+Std.Rio.Sliceable.mk.{u, v, w}
+```
+
 Slices `carrier` up to `range.upper` (exclusive).
 
 This typeclass indicates how to obtain slices of elements of `α` over ranges in the index type
@@ -910,11 +1010,19 @@ This typeclass indicates how to obtain slices of elements of `α` over ranges in
 
 The type of the resulting slices is `γ`.
 
+```lean
+Std.Ric.Sliceable.mk.{u, v, w}
+```
+
 Slices `carrier` up to `range.upper` (inclusive).
 
 This typeclass indicates how to obtain slices of elements of `α` over the full range in the
 index type `β`.
 
 The type of the resulting slices is `γ`.
+
+```lean
+Std.Rii.Sliceable.mk.{u, v, w}
+```
 
 Slices `carrier` with no bounds.

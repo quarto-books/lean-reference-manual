@@ -7,9 +7,9 @@ There is no literal syntax for byte arrays. `List.toByteArray` can be used to co
 `ByteArray` is like `Array UInt8`, but with an efficient run-time representation as a packed
 byte buffer.
 
-Packs an array of bytes into a `ByteArray`.
-
-Converting between `Array` and `ByteArray` takes linear time.
+```lean
+ByteArray.mk
+```
 
 The data contained in the byte array.
 
@@ -163,6 +163,10 @@ the `ByteArray.Iterator` API should rule out the creation of invalid iterators, 
 - `Iterator.forward iter n`/`Iterator.nextn iter n` is invalid if `n` is strictly greater than the
   number of remaining bytes.
 
+```lean
+ByteArray.Iterator.mk
+```
+
 The array the iterator is for.
 
 The current position.
@@ -270,9 +274,8 @@ Examples:
 
 ```
 
-```
+```lean
 some 6
-
 ```
 
 Runs a monadic action on each byte of a byte slice.

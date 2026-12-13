@@ -15,6 +15,10 @@ Generates a random natural number in the interval [lo, hi].
 
 Interface for random number generators.
 
+```lean
+RandomGen.mk.{u}
+```
+
 `range` returns the range of values returned by
 the generator.
 

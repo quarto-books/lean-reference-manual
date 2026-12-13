@@ -187,6 +187,10 @@ chained with other `Coe` instances, and coercion is automatically used when
 `x` has type `α` but it is used in a context where `β` is expected.
 You can use the `↑x` operator to explicitly trigger coercion.
 
+```lean
+Coe.mk.{u, v}
+```
+
 Coerces a value of type `α` to type `β`. Accessible by the notation `↑x`,
 or by double type ascription `((x : α) : β)`.
 

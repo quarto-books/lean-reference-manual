@@ -12,6 +12,10 @@ New instances should use this class, `MonadLift`. Clients that require one monad
 another should instead request `MonadLiftT`, which is the reflexive, transitive closure of
 `MonadLift`.
 
+```lean
+MonadLift.mk.{u, v, w}
+```
+
 Translates an action from monad `m` into monad `n`.
 
 *Lifting* between monads is reflexive and transitive:
@@ -29,18 +33,21 @@ This is the reflexive, transitive closure of `MonadLift`. Clients that require o
 liftable into another should request an instance of `MonadLiftT`. New instances should instead be
 defined for `MonadLift` itself.
 
+```lean
+MonadLiftT.mk.{u, v, w}
+```
+
 Translates an action from monad `m` into monad `n`.
 
 Monad Lifts in Function Signatures
 
 The function `IO.withStdin` has the following signature:
 
-```
+```lean
 IO.withStdin.{u} {m : Type → Type u} {α : Type}
   [Monad m] [MonadFinally m] [MonadLiftT BaseIO m]
   (h : IO.FS.Stream) (x : m α) :
   m α
-
 ```
 
 Because it doesn't require its parameter to precisely be in `IO`, it can be used in many monads, and the body does not need to restrict itself to `IO`. The instance implicit parameter `MonadLiftT BaseIO m` allows the reflexive transitive closure of `MonadLift` to be used to assemble the lift.
@@ -49,32 +56,29 @@ When a term of type `n β` is expected, but the provided term has type `m α`, a
 
 1. If `m` and `n` can be unified to the same monad, then `α` and `β` are not the same. In this case, no monad lifts are necessary, but the value in the monad must be *coerced*. If the appropriate coercion is found, then a call to `Lean.Internal.coeM` is inserted, which has the following signature:
 
-   ```
+   ```lean
    Lean.Internal.coeM.{u, v} {m : Type u → Type v} {α β : Type u}
      [(a : α) → CoeT α a β] [Monad m]
      (x : m α) :
      m β
-
    ```
 2. If `α` and `β` can be unified, then the monads differ. In this case, a monad lift is necessary to transform an expression with type `m α` to `n α`. If `m` can be lifted to `n` (that is, there is an instance of `MonadLiftT m n`) then a call to `liftM`, which is an alias for `MonadLiftT.monadLift`, is inserted.
 
-   ```
+   ```lean
    liftM.{u, v, w}
      {m : Type u → Type v} {n : Type u → Type w}
      [self : MonadLiftT m n] {α : Type u} :
      m α → n α
-
    ```
 3. If neither `m` and `n` nor `α` and `β` can be unified, but `m` can be lifted into `n` and `α` can be *coerced* to `β`, then a lift and a coercion can be combined. This is done by inserting a call to `Lean.Internal.liftCoeM`:
 
-   ```
+   ```lean
    Lean.Internal.liftCoeM.{u, v, w}
      {m : Type u → Type v} {n : Type u → Type w}
      {α β : Type u}
      [MonadLiftT m n] [(a : α) → CoeT α a β] [Monad n]
      (x : m α) :
      n β
-
    ```
 
 As their names suggest, `Lean.Internal.coeM` and `Lean.Internal.liftCoeM` are implementation details, not part of the public API. In the resulting terms, occurrences of `Lean.Internal.coeM`, `Lean.Internal.liftCoeM`, and coercions are unfolded.
@@ -136,7 +140,9 @@ but is expected to have type
 
 Automatic lifting can be disabled by setting `autoLift` to `false`.
 
-Insert monadic lifts (i.e., `liftM` and coercions) when needed.
+```lean
+true
+```
 
 ### Reversing Lifts {#The-Lean-Language-Reference--Functors___-Monads-and--do--Notation--Lifting-Monads--Reversing-Lifts}
 
@@ -153,6 +159,10 @@ provided.
 Clients of `MonadFunctor` should typically use `MonadFunctorT`, which is the reflexive, transitive
 closure of `MonadFunctor`. New instances should be defined for `MonadFunctor.`
 
+```lean
+MonadFunctor.mk.{u, v, w}
+```
+
 Lifts a fully-polymorphic transformation of `m` into `n`.
 
 A way to interpret a fully-polymorphic function in `m` into `n`. Such a function can be thought of
@@ -162,6 +172,10 @@ provided.
 This is the reflexive, transitive closure of `MonadFunctor`. It automatically chains together
 `MonadFunctor` instances as needed. Clients of `MonadFunctor` should typically use `MonadFunctorT`,
 but new instances should be defined for `MonadFunctor`.
+
+```lean
+MonadFunctorT.mk.{u, v, w}
+```
 
 Lifts a fully-polymorphic transformation of `m` into `n`.
 
@@ -174,6 +188,10 @@ higher-order operations automatically.
 Clients should typically use `control` or `controlAt`, which request an instance of `MonadControlT`:
 the reflexive, transitive closure of `MonadControl`. New instances should be defined for
 `MonadControl` itself.
+
+```lean
+MonadControl.mk.{u, v, w}
+```
 
 A type that can be used to reconstruct both a returned value and any state used by the outer
 monad.
@@ -192,6 +210,10 @@ higher-order operations automatically.
 Clients should typically use `control` or `controlAt`, which request an instance of `MonadControlT`:
 the reflexive, transitive closure of `MonadControl`. New instances should be defined for
 `MonadControl` itself.
+
+```lean
+MonadControlT.mk.{u, v, w}
+```
 
 A type that can be used to reconstruct both a returned value and any state used by the outer
 monad.
@@ -222,11 +244,10 @@ Exceptions and Lifting
 
 One example is `Except.tryCatch`:
 
-```
+```lean
 Except.tryCatch.{u, v} {ε : Type u} {α : Type v}
   (ma : Except ε α) (handle : ε → Except ε α) :
   Except ε α
-
 ```
 
 Both of its parameters are in `Except ε`. `MonadLift` can lift the entire application of the handler. The function `getBytes`, which extracts the single bytes from an array of `Nat`s using state and exceptions, is written without `do`-notation or automatic lifting in order to make its structure explicit.

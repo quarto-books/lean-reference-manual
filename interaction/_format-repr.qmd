@@ -368,77 +368,68 @@ selected.
 The pretty-printing algorithm is based on Wadler's paper
 [*A Prettier Printer*](https://homepages.inf.ed.ac.uk/wadler/papers/prettier/prettier.pdf).
 
-The empty format.
-
-A position where a newline may be inserted if the current group does not fit within the allotted
-column width.
-
-`align` tells the formatter to pad with spaces to the current indentation level, or else add a
-newline if we are already at or past the indent.
-
-If `force` is true, then it will pad to the indent even if it is in a flattened group.
-
-Example:
-
-```
-open Std Format in
-#eval IO.println (nest 2 <| "." ++ align ++ "a" ++ line ++ "b")
-
+```lean
+Std.Format.nil : Std.Format
 ```
 
-```
-. a
-  b
-
+```lean
+Std.Format.line : Std.Format
 ```
 
-A node containing a plain string.
-
-If the string contains newlines, the formatter emits them and then indents to the current level.
-
-`nest indent f` increases the current indentation level by `indent` while rendering `f`.
-
-Example:
-
-```
-open Std Format in
-def fmtList (l : List Format) : Format :=
-  let f := joinSep l  ("," ++ Format.line)
-  group (nest 1 <| "[" ++ f ++ "]")
-
+```lean
+Std.Format.align (force : Bool) : Std.Format
 ```
 
-This will be written all on one line, but if the text is too large, the formatter will put in
-linebreaks after the commas and indent later lines by 1.
+```lean
+Std.Format.text : String → Std.Format
+```
 
-Concatenation of two `Format`s.
+```lean
+Std.Format.nest (indent : Int) (f : Std.Format) : Std.Format
+```
 
-Creates a new flattening group for the given inner `Format`.
+```lean
+Std.Format.append : Std.Format → Std.Format → Std.Format
+```
 
-Used for associating auxiliary information (e.g. `Expr`s) with `Format` objects.
+```lean
+Std.Format.group :
+  Std.Format →
+    (behavior :
+        optParam Std.Format.FlattenBehavior
+          Std.Format.FlattenBehavior.allOrNone) →
+      Std.Format
+```
+
+```lean
+Std.Format.tag : Nat → Std.Format → Std.Format
+```
 
 Determines how groups should have linebreaks inserted when the text would overfill its remaining
 space.
 
 - `allOrNone` will make a linebreak on every `Format.line` in the group or none of them.
 
-  ```
+  ```lean
   [1,
    2,
    3]
-
   ```
 - `fill` will only make linebreaks on as few `Format.line`s as possible:
 
-  ```
+  ```lean
   [1, 2,
    3]
-
   ```
 
-Either all `Format.line`s in the group will be newlines, or all of them will be spaces.
+```lean
+Std.Format.FlattenBehavior.allOrNone :
+  Std.Format.FlattenBehavior
+```
 
-As few `Format.line`s in the group as possible will be newlines.
+```lean
+Std.Format.FlattenBehavior.fill : Std.Format.FlattenBehavior
+```
 
 Creates a group in which as few `Format.line`s as possible are rendered as newlines.
 
@@ -538,6 +529,10 @@ rendered.
 
 A monad that can be used to incrementally render `Format` objects.
 
+```lean
+Std.Format.MonadPrettyFormat.mk
+```
+
 Emits the string `s`.
 
 Emits a newline followed by `indent` columns of indentation.
@@ -557,6 +552,10 @@ expectation that the resulting string is valid code.
 
 The `Repr` class is similar, but the expectation is that instances produce valid Lean code.
 
+```lean
+Std.ToFormat.mk.{u}
+```
+
 Converts a value to a `Format` object, with no expectation that the resulting string is valid
 code.
 
@@ -568,6 +567,10 @@ The standard way of turning values of some type into `Format`.
 
 When rendered this `Format` should be as close as possible to something that can be parsed as the
 input value.
+
+```lean
+Repr.mk.{u}
+```
 
 Turn a value of type `α` into a `Format` at a given precedence. The precedence value can be used
 to avoid parentheses if they are not necessary.
@@ -624,9 +627,8 @@ However, `(NatOrInt.nat (3))` is not particularly idiomatic Lean, and redundant 
 
 The method `Repr.reprPrec` has the following signature:
 
-```
+```lean
 Repr.reprPrec.{u} {α : Type u} [Repr α] : α → Nat → Std.Format
-
 ```
 
 The first explicit parameter is the value to be represented, while the second is the *precedence* of the context in which it occurs. This precedence can be used to decide whether to insert parentheses: if the precedence of the syntax being produced by the instance is greater than that of its context, parentheses are necessary.
@@ -906,6 +908,10 @@ If the `Repr` instance for a type never generates spaces or newlines, then it sh
 
 Auxiliary class for marking types that should be considered atomic by `Repr` methods.
 We use it at `Repr (List α)` to decide whether `bracketFill` should be used or not.
+
+```lean
+ReprAtom.mk.{u}
+```
 
 Atomic Types and `Repr`
 

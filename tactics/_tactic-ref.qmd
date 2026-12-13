@@ -46,11 +46,9 @@ be a `let` or function type.
 - `intro x y` introduces two hypotheses and names them. Individual hypotheses
   can be anonymized via `_`, given a type ascription, or matched against a pattern:
 
-  ```
-  -- ... ⊢ α × β → ...
+  ```lean
   intro (a, b)
   -- ..., a : α, b : β ⊢ ...
-
   ```
 - `intro rfl` is short for `intro h; subst h`, if `h` is an equality where the left-hand or right-hand side
   is a variable.
@@ -85,7 +83,7 @@ The `intro` tactic should be preferred in this case.
 
 Implications:
 
-```
+```lean
 example (p q : Prop) : p → q → p := by
   intros
   /- Tactic state
@@ -93,24 +91,22 @@ example (p q : Prop) : p → q → p := by
      a✝ : q
      ⊢ p      -/
   assumption
-
 ```
 
 Let-bindings:
 
-```
+```lean
 example : let n := 1; let k := 2; n + k = 3 := by
   intros
   /- n✝ : Nat := 1
      k✝ : Nat := 2
      ⊢ n✝ + k✝ = 3 -/
   rfl
-
 ```
 
 Does not unfold definitions:
 
-```
+```lean
 def AllEven (f : Nat → Nat) := ∀ n, f n % 2 = 0
 
 example : ∀ (f : Nat → Nat), AllEven f → AllEven (fun k => f (k + 1)) := by
@@ -120,7 +116,6 @@ example : ∀ (f : Nat → Nat), AllEven f → AllEven (fun k => f (k + 1)) := b
      a✝ : AllEven f✝
      ⊢ AllEven fun k => f✝ (k + 1) -/
   sorry
-
 ```
 
 The `rintro` tactic is a combination of the `intros` tactic with `rcases` to
@@ -207,6 +202,10 @@ The `calc` tactic uses this so that when it sees a chain with `a ≤ b` and `b <
 it knows that this should be a proof of `a < c` because there is an instance
 `Trans (·≤·) (·<·) (·<·)`.
 
+```lean
+Trans.mk.{u, v, w, u_1, u_2, u_3}
+```
+
 Compose two proofs by transitivity, generalized over the relations involved.
 
 #### Equality {#tactic-ref-equality}
@@ -239,12 +238,11 @@ while `congr 2` produces the intended `⊢ x + y = y + x`.
 
 `ac_rfl` proves equalities up to application of an associative and commutative operator.
 
-```
+```lean
 instance : Std.Associative (α := Nat) (.+.) := ⟨Nat.add_assoc⟩
 instance : Std.Commutative (α := Nat) (.+.) := ⟨Nat.add_comm⟩
 
 example (a b c d : Nat) : a + b + c + d = d + (b + c) + a := by ac_rfl
-
 ```
 
 ### Associativity and Commutativity {#tactic-ref-associativity-commutativity}
@@ -256,14 +254,13 @@ example (a b c d : Nat) : a + b + c + d = d + (b + c) + a := by ac_rfl
   list of hypotheses in the local context. In the latter case, a turnstile `⊢` or `|-`
   can also be used, to signify the target of the goal.
 
-```
+```lean
 instance : Std.Associative (α := Nat) (.+.) := ⟨Nat.add_assoc⟩
 instance : Std.Commutative (α := Nat) (.+.) := ⟨Nat.add_comm⟩
 
 example (a b c d : Nat) : a + b + c + d = d + (b + c) + a := by
  ac_nf
  -- goal: a + (b + (c + d)) = a + (b + (c + d))
-
 ```
 
 Implementation of `ac_nf` (the full `ac_nf` calls `trivial` afterwards).
@@ -359,33 +356,28 @@ because the proof term is not duplicated.
 
 - Inductive type/family with no applicable constructors
 
-  ```
+  ```lean
   example (h : False) : p := by contradiction
-
   ```
 - Injectivity of constructors
 
-  ```
+  ```lean
   example (h : none = some true) : p := by contradiction  --
-
   ```
 - Decidable false proposition
 
-  ```
+  ```lean
   example (h : 2 + 2 = 3) : p := by contradiction
-
   ```
 - Contradictory hypotheses
 
-  ```
+  ```lean
   example (h : p) (h' : ¬ p) : q := by contradiction
-
   ```
 - Other simple contradictions such as
 
-  ```
+  ```lean
   example (x : Nat) (h : x ≠ x) : p := by contradiction
-
   ```
 
 Changes the goal to `False`, retaining as much information as possible:
@@ -517,7 +509,7 @@ For example, `↑(a + b)` will be written to `↑a + ↑b`.
 
 Example:
 
-```
+```lean
 example (a b : Nat)
     (h1 : ((a + b : Nat) : Int) = 10)
     (h2 : ((a + b + 0 : Nat) : Int) = 10) :
@@ -537,7 +529,6 @@ example (a b : Nat)
   h1 h2 : ↑a + ↑b = 10
   -/
   exact h1
-
 ```
 
 See also `norm_cast`.
@@ -675,10 +666,9 @@ For example, if `a = b`, then congruence closure will also conclude that `f a` =
 for any function `f`. This forms the foundation for efficient equality reasoning in `grind`.
 Here is an example:
 
-```
+```lean
 example (f : Nat → Nat) (h : a = b) : f (f b) = f (f a) := by
   grind
-
 ```
 
 **Applying theorems using E-matching**
@@ -690,7 +680,7 @@ non-obvious consequences of theorems and equalities automatically.
 
 Consider the following functions and theorems:
 
-```
+```lean
 def f (a : Nat) : Nat :=
   a + 1
 
@@ -700,7 +690,6 @@ def g (a : Nat) : Nat :=
 @[grind =]
 theorem gf (x : Nat) : g (f x) = x := by
   simp [f, g]
-
 ```
 
 The theorem `gf` asserts that `g (f x) = x` for all natural numbers `x`.
@@ -755,7 +744,7 @@ before the theorem is applied. This is useful for theorems such as transitivity 
 where multiple premises must be simultaneously present for the rule to apply.
 The following example demonstrates this feature using a transitivity axiom for a binary relation `R`:
 
-```
+```lean
 opaque R : Int → Int → Prop
 axiom Rtrans {x y z : Int} : R x y → R y z → R x z
 
@@ -763,7 +752,6 @@ grind_pattern Rtrans => R x y, R y z
 
 example {a b c d} : R a b → R b c → R c d → R a d := by
   grind
-
 ```
 
 By specifying the multi-pattern `R x y, R y z`, we instruct `grind` to
@@ -788,13 +776,12 @@ generate a (multi-)pattern. The complete list is available in the reference manu
 
 Here is the previous example again but using the attribute `[grind →]`
 
-```
+```lean
 opaque R : Int → Int → Prop
 @[grind →] axiom Rtrans {x y z : Int} : R x y → R y z → R x z
 
 example {a b c d} : R a b → R b c → R c d → R a d := by
   grind
-
 ```
 
 To control theorem instantiation and avoid generating an unbounded number of instances,
@@ -834,8 +821,7 @@ This *model-based* search is **complete for LIA**.
 
 **Examples:**
 
-```
--- Even + even is never odd.
+```lean
 example {x y : Int} : 2 * x + 4 * y ≠ 5 := by
   grind
 
@@ -860,7 +846,6 @@ example (x y : Int) :
 example (a b c : UInt64)
     : a ≤ 2 → b ≤ 3 → c - a - b = 0 → c ≤ 5 := by
   grind
-
 ```
 
 **Algebraic solver (`ring`)**
@@ -887,7 +872,7 @@ What it can decide:
 
 **Examples**
 
-```
+```lean
 open Lean Grind
 
 example [CommRing α] (x : α) : (x + 1) * (x - 1) = x^2 - 1 := by
@@ -912,7 +897,6 @@ example [CommRing α] (a b c : α) :
 example [Field α] [NoNatZeroDivisors α] (a : α) :
     1 / a + 1 / (2 * a) = 3 / (2 * a) := by
   grind
-
 ```
 
 **Other options**
@@ -926,7 +910,7 @@ example [Field α] [NoNatZeroDivisors α] (a : α) :
 
 **Additional Examples**
 
-```
+```lean
 example {a b} {as bs : List α} : (as ++ bs ++ [b]).getLastD a = b := by
   grind
 
@@ -936,7 +920,6 @@ example (x : BitVec (w+1)) : (BitVec.cons x.msb (x.setWidth w)) = x := by
 example (as : Array α) (lo hi i j : Nat) :
     lo ≤ i → i < j → j ≤ hi → j < as.size → min lo (as.size - 1) ≤ i := by
   grind
-
 ```
 
 Interactive `grind`
@@ -1010,10 +993,9 @@ This can be used to partially evaluate many definitions.
 that would be sufficient to close the goal. This is useful for reducing the size of the simp
 set in a local invocation to speed up processing.
 
-```
+```lean
 example (x : Nat) : (if True then x + 2 else 3) = x + 2 := by
   simp? -- prints "Try this: simp only [ite_true]"
-
 ```
 
 This command can also be used in `simp_all` and `dsimp`.
@@ -1022,10 +1004,9 @@ This command can also be used in `simp_all` and `dsimp`.
 that would be sufficient to close the goal. This is useful for reducing the size of the simp
 set in a local invocation to speed up processing.
 
-```
+```lean
 example (x : Nat) : (if True then x + 2 else 3) = x + 2 := by
   simp? -- prints "Try this: simp only [ite_true]"
-
 ```
 
 This command can also be used in `simp_all` and `dsimp`.
@@ -1048,10 +1029,9 @@ This can be used to partially evaluate many definitions.
 that would be sufficient to close the goal. This is useful for reducing the size of the simp
 set in a local invocation to speed up processing.
 
-```
+```lean
 example (x : Nat) : (if True then x + 2 else 3) = x + 2 := by
   simp? -- prints "Try this: simp only [ite_true]"
-
 ```
 
 This command can also be used in `simp_all` and `dsimp`.
@@ -1060,10 +1040,9 @@ This command can also be used in `simp_all` and `dsimp`.
 that would be sufficient to close the goal. This is useful for reducing the size of the simp
 set in a local invocation to speed up processing.
 
-```
+```lean
 example (x : Nat) : (if True then x + 2 else 3) = x + 2 := by
   simp? -- prints "Try this: simp only [ite_true]"
-
 ```
 
 This command can also be used in `simp_all` and `dsimp`.
@@ -1080,10 +1059,9 @@ This can be used to partially evaluate many definitions.
 that would be sufficient to close the goal. This is useful for reducing the size of the simp
 set in a local invocation to speed up processing.
 
-```
+```lean
 example (x : Nat) : (if True then x + 2 else 3) = x + 2 := by
   simp? -- prints "Try this: simp only [ite_true]"
-
 ```
 
 This command can also be used in `simp_all` and `dsimp`.
@@ -1092,10 +1070,9 @@ This command can also be used in `simp_all` and `dsimp`.
 that would be sufficient to close the goal. This is useful for reducing the size of the simp
 set in a local invocation to speed up processing.
 
-```
+```lean
 example (x : Nat) : (if True then x + 2 else 3) = x + 2 := by
   simp? -- prints "Try this: simp only [ite_true]"
-
 ```
 
 This command can also be used in `simp_all` and `dsimp`.
@@ -1234,6 +1211,10 @@ The legacy syntax with any location other than a single hypothesis, such as
 
 Configures the behavior of the `rewrite` and `rw` tactics.
 
+```lean
+Lean.Meta.Rewrite.Config.mk
+```
+
 The transparency mode to use for unfolding
 
 Whether to support offset constraints such as `?x + 1 =?= e`
@@ -1244,11 +1225,19 @@ How to convert the resulting metavariables into  new goals
 
 Configuration for which occurrences that match an expression should be rewritten.
 
-All occurrences should be rewritten.
+```lean
+Lean.Meta.Occurrences.all : Lean.Meta.Occurrences
+```
 
-A list of indices for which occurrences should be rewritten.
+```lean
+Lean.Meta.Occurrences.pos (idxs : List Nat) :
+  Lean.Meta.Occurrences
+```
 
-A list of indices for which occurrences should not be rewritten.
+```lean
+Lean.Meta.Occurrences.neg (idxs : List Nat) :
+  Lean.Meta.Occurrences
+```
 
 Controls which constants `isDefEq` (definitional equality) and `whnf` (weak head normal form)
 are allowed to unfold.
@@ -1329,22 +1318,33 @@ caller's transparency when `backward.isDefEq.implicitBump` is `false`.
 See also: `ReducibilityStatus`, `backward.isDefEq.respectTransparency`,
 `backward.whnf.reducibleClassField`.
 
-Unfolds all constants, even those tagged as `@[irreducible]`.
+```lean
+Lean.Meta.TransparencyMode.all : Lean.Meta.TransparencyMode
+```
 
-Unfolds all constants except those tagged as `@[irreducible]`. Used for type checking
-user-written terms where we expect the input to be correct and want to try hard.
+```lean
+Lean.Meta.TransparencyMode.default :
+  Lean.Meta.TransparencyMode
+```
 
-Unfolds only constants tagged with the `@[reducible]` attribute. Used for speculative
-`isDefEq` in proof automation (`simp`, `rw`, type class resolution) where most checks fail
-and we must not try too hard.
+```lean
+Lean.Meta.TransparencyMode.reducible :
+  Lean.Meta.TransparencyMode
+```
 
-Unfolds reducible constants and constants tagged with `@[instance_reducible]` (e.g. type
-class instances). Does *not* unfold `[implicit_reducible]`.
+```lean
+Lean.Meta.TransparencyMode.instances :
+  Lean.Meta.TransparencyMode
+```
 
-Do not unfold anything.
+```lean
+Lean.Meta.TransparencyMode.none : Lean.Meta.TransparencyMode
+```
 
-Unfolds reducible, `[instance_reducible]`, and `[implicit_reducible]` constants.
-Used for checking definitional equality of implicit and instance-implicit arguments.
+```lean
+Lean.Meta.TransparencyMode.implicit :
+  Lean.Meta.TransparencyMode
+```
 
 Controls which new mvars are turned in to goals by the `apply` tactic.
 
@@ -1434,21 +1434,19 @@ constructor equalities like `(a::b::c) = (d::e::f)`.
 Applies the first constructor when
 the goal is an inductive type with exactly two constructors, or fails otherwise.
 
-```
+```lean
 example : True ∨ False := by
   left
   trivial
-
 ```
 
 Applies the second constructor when
 the goal is an inductive type with exactly two constructors, or fails otherwise.
 
-```
+```lean
 example {p q : Prop} (h : q) : p ∨ q := by
   right
   exact h
-
 ```
 
 #### Elimination {#tactic-ref-inductive-elim}
@@ -1469,13 +1467,12 @@ isLt✝ : val✝ < n + 1
 
 This is because `Fin` is a *structure* with a single non-recursive constructor. Its recursor has a single minor premise for this constructor:
 
-```
+```lean
 Fin.rec.{u} {n : Nat} {motive : Fin n → Sort u}
   (mk : (val : Nat) →
     (isLt : val < n) →
     motive ⟨val, isLt⟩)
   (t : Fin n) : motive t
-
 ```
 
 Using the tactic `induction i using Fin.induction` instead results in:
@@ -1495,7 +1492,7 @@ a✝ : 0 + i✝.castSucc = i✝.castSucc
 
 `Fin.induction` is an alternative eliminator that implements induction on the underlying `Nat`:
 
-```
+```lean
 Fin.induction.{u} {n : Nat}
   {motive : Fin (n + 1) → Sort u}
   (zero : motive 0)
@@ -1503,7 +1500,6 @@ Fin.induction.{u} {n : Nat}
     motive i.castSucc →
     motive i.succ)
   (i : Fin (n + 1)) : motive i
-
 ```
 
 *Custom eliminators* can be registered using the `induction_eliminator` and `cases_eliminator` attributes. The eliminator is registered for its explicit targets (i.e. those that are explicit, rather than implicit, parameters to the eliminator function) and will be applied when `induction` or `cases` is used on targets of those types. When present, custom eliminators take precedence over recursors. Setting `tactic.customEliminators` to `false` disables the use of custom eliminators.
@@ -1601,9 +1597,8 @@ analysis, as appropriate.
 
 The form
 
-```
+```lean
 fun_cases f
-
 ```
 
 (with no arguments to `f`) searches the goal for a unique eligible application of `f`, and uses
@@ -1664,9 +1659,8 @@ induction, as appropriate.
 
 The form
 
-```
+```lean
 fun_induction f
-
 ```
 
 (with no arguments to `f`) searches the goal for a unique eligible application of `f`, and uses
@@ -1790,9 +1784,8 @@ To avoid this, create such instances using definitions such as `decidable_of_iff
 
 Proving inequalities:
 
-```
+```lean
 example : 2 + 2 ≠ 5 := by decide
-
 ```
 
 Trying to prove a false proposition:
@@ -1828,10 +1821,9 @@ rather than to the 'isTrue' constructor.
 
 For equality goals for types with decidable equality, usually `rfl` can be used in place of `decide`.
 
-```
+```lean
 example : 1 + 1 = 2 := by decide
 example : 1 + 1 = 2 := by rfl
-
 ```
 
 `native_decide` is a synonym for `decide +native`.
@@ -1845,9 +1837,8 @@ this method or anything that transitively depends on them. Nevertheless, because
 compiled, this can be significantly more efficient than using `decide`, and for very
 large computations this is one way to run external programs and trust the result.
 
-```
+```lean
 example : (List.range 1000).length = 1000 := by native_decide
-
 ```
 
 The `omega` tactic, for resolving integer and natural linear arithmetic problems.
@@ -1896,11 +1887,10 @@ verifying it inside Lean. The solvable goals are currently limited to
 - the Lean equivalent of [`QF_BV`](https://smt-lib.org/logics-all.shtml#QF_BV)
 - automatically splitting up `structure`s that contain information about `BitVec` or `Bool`
 
-```
+```lean
 example : ∀ (a b : BitVec 64), (a &&& b) + (a ^^^ b) = a ||| b := by
   intros
   bv_decide
-
 ```
 
 If `bv_decide` encounters an unknown definition it will be treated like an unconstrained `BitVec`
@@ -1931,9 +1921,8 @@ This tactic works just like `bv_decide` but skips calling a SAT solver by using 
 already stored on disk. It is called with the name of an LRAT file in the same directory as the
 current Lean file:
 
-```
+```lean
 bv_check "proof.lrat"
-
 ```
 
 Suggest a proof script for a `bv_decide` tactic call. Useful for caching LRAT proofs.
@@ -2350,9 +2339,13 @@ Lean includes a number of built-in simplification procedures for `cbv`. These ha
 
 #### Options {#The-Lean-Language-Reference--Tactic-Proofs--Tactic-Reference--Call-by-Value-Evaluation--Options}
 
-Controls the maximum number of steps for the `cbv` tactic.
+```lean
+100000
+```
 
-When enabled, displays a warning that the `cbv` tactic is being used.
+```lean
+false
+```
 
 ### Controlling Reduction {#tactic-reducibility}
 
@@ -2447,12 +2440,11 @@ of the `#print axioms my_thm` command, the axiom used by the implementation of `
 `dbg_trace "foo"` prints `foo` when elaborated.
 Useful for debugging tactic control flow:
 
-```
+```lean
 example : False ∨ True := by
   first
   | apply Or.inl; trivial; dbg_trace "left"
   | apply Or.inr; trivial; dbg_trace "right"
-
 ```
 
 `trace_state` displays the current state in the info view.
@@ -2474,9 +2466,8 @@ The suggestions are printed in the order of their confidence, from highest to lo
 to close the current goal.
 You can use the command `macro_rules` to extend the set of tactics used. Example:
 
-```
+```lean
 macro_rules | `(tactic| trivial) => `(tactic| simp)
-
 ```
 
 Similar to `first`, but succeeds only if one the given tactics solves the current goal.
@@ -2501,11 +2492,10 @@ make regular variables. **Warning**: Tactics may change their variable naming
 strategies at any time, so code that depends on autogenerated names is brittle.
 Users should try not to use `unhygienic` if possible.
 
-```
+```lean
 example : ∀ x : Nat, x = x := by unhygienic
   intro            -- x would normally be intro'd as inaccessible
   exact Eq.refl x  -- refer to x
-
 ```
 
 The `run_tac doSeq` tactic executes code in `TacticM Unit`.
@@ -2713,9 +2703,8 @@ vcgen frames
 carries `s.2 = 7` past the call, and `vcgen` proves that `mkFreshNat` preserves it. The named binders
 are in scope in the frame, bound to the matched arguments.
 
-```
+```lean
 vcgen simp [Nat.add_assoc, h]
-
 ```
 
 adds theorems to the simp set of `vcgen`. `vcgen` rewrites the hypotheses it introduces, the state

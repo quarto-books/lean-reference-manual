@@ -9,13 +9,12 @@ and checks that they match the contents of the docstring.
 
 Basic example:
 
-```
+```lean
 /--
 error: Unknown identifier `x`
 -/
 #guard_msgs in
 example : α := x
-
 ```
 
 This checks that there is such an error and then consumes the message.
@@ -34,26 +33,23 @@ example : α := sorry
 
 or only errors
 
-```
+```lean
 #guard_msgs(error) in
 example : α := sorry
-
 ```
 
 In the previous example, since warnings are not captured there is a warning on `sorry`.
 We can drop the warning completely with
 
-```
+```lean
 #guard_msgs(error, drop warning) in
 example : α := sorry
-
 ```
 
 In general, `#guard_msgs` accepts a comma-separated list of configuration clauses in parentheses:
 
-```
-#guard_msgs (configElt,*) in cmd
-
+```lean
+#guard_msgs (
 ```
 
 By default, the configuration list is
@@ -176,7 +172,9 @@ Leading and trailing whitespace is always ignored when comparing messages. On to
 
 The option `guard_msgs.diff` controls the content of the error message that `#guard_msgs` produces when the expected message doesn't match the produced message. By default, `#guard_msgs` shows a line-by-line difference, with a leading `+` used to indicate lines from the produced message and a leading `-` used to indicate lines from the expected message. When messages are large and only differ by a small amount, this can make it easier to notice where they differ. Setting `guard_msgs.diff` to `false` causes `#guard_msgs` to instead show just the produced message, which can be compared with the expected message in the source file. This can be convenient if the difference between the message is confusing or overwhelming.
 
-When true, show a diff between expected and actual messages if they don't match.
+```lean
+true
+```
 
 Displaying Differences
 

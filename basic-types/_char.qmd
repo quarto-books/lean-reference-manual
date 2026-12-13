@@ -8,6 +8,10 @@ From the perspective of Lean's logic, characters consist of a 32-bit unsigned in
 
 Characters are Unicode [scalar values](http://www.unicode.org/glossary/#unicode_scalar_value).
 
+```lean
+Char.mk
+```
+
 The underlying Unicode scalar value as a `UInt32`.
 
 The value must be a legal scalar value.

@@ -28,7 +28,9 @@ Type constructors may take two kinds of arguments: **parameters**  and **indices
 
 Parameters that occur prior to the colon (`':'`) in the type constructor's signature are considered parameters to the entire inductive type declaration. They are always parameters that must be uniform throughout the type's definition. Generally speaking, parameters that occur after the colon are indices that may vary throughout the definition of the type. However, if the option `inductive.autoPromoteIndices` is `true`, then syntactic indices that could have been parameters are made into parameters. An index could have been a parameter if all of its type dependencies are themselves parameters and it is used uniformly as an uninstantiated variable in all occurrences of the inductive type's type constructor in all constructors.
 
-Promote indices to parameters in inductive types whenever possible.
+```lean
+true
+```
 
 Indices can be seen as defining a *family* of types. Each choice of indices selects a type from the family, which has its own set of available constructors. Type constructors with indices are said to specify **indexed families**  of types.
 
@@ -269,21 +271,19 @@ structure MyProd (α β : Type _) where
 
 The two parameters and the two fields are constructor parameters:
 
-```
+```lean
 MyProd.mk.{u, v}
   {α : Type u}
   {β : Type v}
   (fst : α)
   (snd : β)
   : MyProd.{u, v} α β
-
 ```
 
 Additionally, the constructor is *universe polymorphic*; the type constructor `MyProd` takes two universe parameters:
 
-```
+```lean
 MyProd.{u, v} (α : Type u) (β : Type v) : Type (max u v)
-
 ```
 
 The universe level of each type of each field must be less than or equal to the universe level of the structure. Lean infers that `Type (max u v)` is the least universe that can accommodate both `Type u` and `Type v`.
@@ -302,19 +302,17 @@ structure MyStructure where
 
 Each fields in the constructor `MyStructure.mk` takes its own implicit parameter `n` of type `Nat`:
 
-```
+```lean
 MyStructure.mk
   (field1 : {n : Nat} → Fin n)
   (field2 : {n : Nat} → Fin n)
   : MyStructure
-
 ```
 
 The type constructor `MyStructure` takes no universe parameters, and the resulting type is in `Type`, which is the universe for `Nat` and `Fin n`:
 
-```
+```lean
 MyStructure : Type
-
 ```
 
 For each field, a *projection function* is generated that extracts the field's value from the underlying type's constructor. This function is in the structure's name's namespace. Structure field projections are handled specially by the elaborator (as described in the [section on structure inheritance](type-system.qmd#structure-inheritance)), which performs extra steps beyond looking up a namespace. When field types depend on prior fields, the types of the dependent projection functions are written in terms of earlier projections, rather than explicit pattern matching.
@@ -331,12 +329,11 @@ structure ArraySized (α : Type u) (length : Nat)  where
 
 The signature of the projection function `size_eq_length` takes the structure type's parameter as an implicit parameter and refers to the earlier field using the corresponding projection:
 
-```
+```lean
 ArraySized.size_eq_length.{u}
   {α : Type u} {length : Nat}
   (self : ArraySized α length)
   : self.array.size = length
-
 ```
 
 Structure fields may have default values, specified with `:=`. These values are used if no explicit value is provided.
@@ -585,21 +582,18 @@ structure Textbook extends Book, AcademicWork
 
 Because the field `author` occurs in both `Book` and `AcademicWork`, the constructor `Textbook.mk` does not take both parents as arguments. Its signature is:
 
-```
+```lean
 Textbook.mk (toBook : Book) (discipline : String) : Textbook
-
 ```
 
 The conversion functions are:
 
-```
+```lean
 Textbook.toBook (self : Textbook) : Book
-
 ```
 
-```
+```lean
 Textbook.toAcademicWork (self : Textbook) : AcademicWork
-
 ```
 
 The latter combines the `author` field of the included `Book` with the unbundled `Discipline` field, and is equivalent to:
@@ -797,12 +791,11 @@ The recursor for `Bool`
 
 The return type is the motive applied to the major premise.
 
-```
+```lean
 Bool.rec.{u} {motive : Bool → Sort u}
   (false : motive false)
   (true : motive true)
   (t : Bool) : motive t
-
 ```
 
 The recursor for `List`
@@ -819,13 +812,12 @@ The recursor for `List`
 
 Once again, the return type is the motive applied to the major premise.
 
-```
+```lean
 List.rec.{u, v} {α : Type v} {motive : List α → Sort u}
   (nil : motive [])
   (cons : (head : α) → (tail : List α) → motive tail →
     motive (head :: tail))
   (t : List α) : motive t
-
 ```
 
 Recursor with parameters and indices
@@ -845,7 +837,7 @@ The recursor `EvenOddList.rec` is very similar to that for `List`. The differenc
 - The minor premise `cons` abstracts over the index value used in its recursive occurrence, and instantiates the motive with its negation.
 - The major premise additionally abstracts over an arbitrary choice of index.
 
-```
+```lean
 EvenOddList.rec.{u, v} {α : Type v}
   {motive : (isEven : Bool) → EvenOddList α isEven → Sort u}
   (nil : motive true EvenOddList.nil)
@@ -854,7 +846,6 @@ EvenOddList.rec.{u, v} {α : Type v}
     (tail : EvenOddList α isEven) → motive isEven tail →
     motive (!isEven) (EvenOddList.cons head tail)) :
   {isEven : Bool} → (t : EvenOddList α isEven) → motive isEven t
-
 ```
 
 When using a predicate (that is, a function that returns a `Prop`) for the motive, recursors express induction. The minor premises for non-recursive constructors are the base cases, and the additional arguments supplied to minor premises for constructors with recursive arguments are the induction hypotheses.
@@ -870,20 +861,18 @@ Proofs in Lean are computationally irrelevant. In other words, having been provi
 
 `True` is a subsingleton because it has one constructor, and this constructor has no parameters. Its recursor has the following signature:
 
-```
+```lean
 True.rec.{u} {motive : True → Sort u}
   (intro : motive True.intro)
   (t : True) : motive t
-
 ```
 
 `False` is a subsingleton
 
 `False` is a subsingleton because it has no constructors. Its recursor has the following signature:
 
-```
+```lean
 False.rec.{u} (motive : False → Sort u) (t : False) : motive t
-
 ```
 
 Note that the motive is an explicit parameter. This is because it is not mentioned in any further parameters' types, so it could not be solved by unification.
@@ -892,23 +881,21 @@ Note that the motive is an explicit parameter. This is because it is not mention
 
 `And` is a subsingleton because it has one constructor, and both of the constructor's parameters' types are propositions. Its recursor has the following signature:
 
-```
+```lean
 And.rec.{u} {a b : Prop} {motive : a ∧ b → Sort u}
   (intro : (left : a) → (right : b) → motive (And.intro left right))
   (t : a ∧ b) : motive t
-
 ```
 
 `Or` is not a subsingleton
 
 `Or` is not a subsingleton because it has more than one constructor. Its recursor has the following signature:
 
-```
+```lean
 Or.rec {a b : Prop} {motive : a ∨ b → Prop}
   (inl : ∀ (h : a), motive (.inl h))
   (inr : ∀ (h : b), motive (.inr h))
   (t : a ∨ b) : motive t
-
 ```
 
 The motive's type indicates that `Or.rec` can only be used to produce proofs. A proof of a disjunction can be used to prove something else, but there's no way for a program to inspect *which* of the two disjuncts was true and used for the proof.
@@ -917,19 +904,17 @@ The motive's type indicates that `Or.rec` can only be used to produce proofs. A 
 
 `Eq` is a subsingleton because it has just one constructor, `Eq.refl`. This constructor instantiates `Eq`'s index with a parameter value, so all arguments are parameters:
 
-```
+```lean
 Eq.refl.{u} {α : Sort u} (x : α) : Eq x x
-
 ```
 
 Its recursor has the following signature:
 
-```
+```lean
 Eq.rec.{u, v} {α : Sort v} {x : α}
   {motive : (y : α) → x = y → Sort u}
   (refl : motive x (.refl x))
   {y : α} (t : x = y) : motive y t
-
 ```
 
 This means that proofs of equality can be used to rewrite the types of non-propositions.
@@ -1022,7 +1007,9 @@ Lean rejects universe-polymorphic types that could not, in practice, be used pol
 
 When such universe-polymorphic inductive types are indeed subsingletons, it can make sense to define them. Lean's standard library defines `PUnit` and `PEmpty`. To define a subsingleton that can inhabit `Prop` or a `Type`, set the option `bootstrap.inductiveCheckResultingUniverse` to `false`.
 
-by default the `inductive`/`structure` commands report an error if the resulting universe is not zero, but may be zero for some universe parameters. Reason: unless this type is a subsingleton, it is hardly what the user wants since it can only eliminate into `Prop`. In the `Init` package, we define subsingletons, and we use this option to disable the check. This option may be deleted in the future after we improve the validator
+```lean
+true
+```
 
 Overly-universe-polymorphic `Bool`
 
@@ -1070,6 +1057,10 @@ is only called on smaller values.
 If the default proof strategy fails, it is recommended to supply a custom
 size measure using the `termination_by` argument on the function definition.
 
+```lean
+SizeOf.mk.{u}
+```
+
 The "size" of an element, a natural number which decreases on fields of
 each inductive type.
 
@@ -1096,9 +1087,8 @@ Types are irrelevant
 
 Even though `List.cons` has the following signature, which indicates three parameters:
 
-```
+```lean
 List.cons.{u} {α : Type u} : α → List α → List α
-
 ```
 
 its run-time representation has only two, because the type argument is run-time irrelevant.
@@ -1107,9 +1097,8 @@ Proofs are irrelevant
 
 Even though `Fin.mk` has the following signature, which indicates three parameters:
 
-```
+```lean
 Fin.mk {n : Nat} (val : Nat) : val < n → Fin n
-
 ```
 
 its run-time representation has only two, because the proof is erased.
@@ -1128,10 +1117,9 @@ Zero-Overhead Subtypes
 
 The structure `Subtype` bundles an element of some type with a proof that it satisfies a predicate. Its constructor takes four arguments, but three of them are irrelevant:
 
-```
+```lean
 Subtype.mk.{u} {α : Sort u} {p : α → Prop}
   (val : α) (property : p val) : Subtype p
-
 ```
 
 Thus, subtypes impose no runtime overhead in compiled code, and are represented identically to the type of the `val` field.
@@ -1421,7 +1409,7 @@ mutual
 end
 ```
 
-```
+```lean
 Even.rec
   {motive_1 : (a : Nat) → Even a → Prop}
   {motive_2 : (a : Nat) → Odd a → Prop}
@@ -1429,17 +1417,15 @@ Even.rec
   (succ : {n : Nat} → (a : Odd n) → motive_2 n a → motive_1 (n + 1) (Even.succ a)) :
   (∀ {n : Nat} (a : Even n), motive_1 n a → motive_2 (n + 1) (Odd.succ a)) →
   ∀ {a : Nat} (t : Even a), motive_1 a t
-
 ```
 
-```
+```lean
 Odd.rec
   {motive_1 : (a : Nat) → Even a → Prop}
   {motive_2 : (a : Nat) → Odd a → Prop}
   (zero : motive_1 0 Even.zero)
   (succ : ∀ {n : Nat} (a : Odd n), motive_2 n a → motive_1 (n + 1) (Even.succ a)) :
   (∀ {n : Nat} (a : Even n), motive_1 n a → motive_2 (n + 1) (Odd.succ a)) → ∀ {a : Nat} (t : Odd a), motive_2 a t
-
 ```
 
 Spuriously mutual types
@@ -1457,13 +1443,12 @@ end
 
 `Two`'s recursor, `Two.rec`, nonetheless requires a motive and a case for `Three`:
 
-```
+```lean
 Two.rec.{u} {α : Type}
   {motive_1 : Two α → Sort u}
   {motive_2 : Three α → Sort u}
   (mk : (a a_1 : α) → motive_1 (Two.mk a a_1)) :
   ((a a_1 a_2 : α) → motive_2 (Three.mk a a_1 a_2)) → (t : Two α) → motive_1 t
-
 ```
 
 #### Run-Time Representation {#mutual-inductive-types-run-time}

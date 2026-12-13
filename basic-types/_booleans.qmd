@@ -7,9 +7,13 @@ public important for programming: both propositions and their proofs are erased 
 while `Bool` corresponds to the Boolean type in most programming languages and carries precisely one
 bit of run-time information.
 
-The Boolean value `false`, not to be confused with the proposition `False`.
+```lean
+Bool.false : Bool
+```
 
-The Boolean value `true`, not to be confused with the proposition `True`.
+```lean
+Bool.true : Bool
+```
 
 The constructors `Bool.true` and `Bool.false` are exported from the `Bool` namespace, so they can be written `true` and `false`.
 

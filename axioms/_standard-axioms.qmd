@@ -2,28 +2,24 @@
 
 There are four standard axioms in Lean. The first three axioms are important parts of how mathematics is done in Lean:
 
-- ```
+- ```lean
   Classical.choice.{u} {α : Sort u} : Nonempty α → α
-
   ```
-- ```
+- ```lean
   propext {a b : Prop} : (a ↔ b) → a = b
-
   ```
-- ```
+- ```lean
   Quot.sound.{u} {α : Sort u}
     {r : α → α → Prop} {a b : α} :
     r a b → Quot.mk r a = Quot.mk r b
-
   ```
 
 All three of these axioms are discussed in the book [Theorem Proving in Lean](https://lean-lang.org/theorem_proving_in_lean4/find/?domain=Verso.Genre.Manual.section&name=axioms-and-computation).
 
 The axiom `sorryAx` is used as part of the implementation of the `sorry` tactic and `sorry` term. Uses of this axiom are not intended to occur in finished proofs, as it can be used to prove anything:
 
-- ```
+- ```lean
   sorryAx {α : Sort u} (synthetic := true) : α
-
   ```
 
 In addition to the standard axioms, proofs by native evaluation introduce a dedicated axiom for each computation that is asserted by the compiled code. These axioms track proofs that depend on the correctness of the entire compiler, and not just on the much smaller *`kernel`*.

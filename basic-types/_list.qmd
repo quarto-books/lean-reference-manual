@@ -14,19 +14,14 @@ element must be traversed to find the next element.
   the value is not shared, `Array α` will have better performance because it can do destructive
   updates.
 
-The empty list, usually written `[]`.
+```lean
+List.nil.{u} {α : Type u} : List α
+```
 
-Conventions for notations in identifiers:
-
-- The recommended spelling of `[]` in identifiers is `nil`.
-
-The list whose first element is `head`, where `tail` is the rest of the list.
-Usually written `head :: tail`.
-
-Conventions for notations in identifiers:
-
-- The recommended spelling of `::` in identifiers is `cons`.
-- The recommended spelling of `[a]` in identifiers is `singleton`.
+```lean
+List.cons.{u} {α : Type u} (head : α) (tail : List α) :
+  List α
+```
 
 ### Syntax {#list-syntax}
 
@@ -189,11 +184,19 @@ operator.
 In other words, `l₁ <+ l₂` means that `l₁` can be transformed into `l₂` by repeatedly inserting new
 elements.
 
-The base case: `[]` is a sublist of `[]`
+```lean
+List.Sublist.slnil.{u_1} {α : Type u_1} : [].Sublist []
+```
 
-If `l₁` is a subsequence of `l₂`, then it is also a subsequence of `a :: l₂`.
+```lean
+List.Sublist.cons.{u_1} {α : Type u_1} {l₁ l₂ : List α}
+  (a : α) : l₁.Sublist l₂ → l₁.Sublist (a :: l₂)
+```
 
-If `l₁` is a subsequence of `l₂`, then `a :: l₁` is a subsequence of `a :: l₂`.
+```lean
+List.Sublist.cons_cons.{u_1} {α : Type u_1} {l₁ l₂ : List α}
+  (a : α) : l₁.Sublist l₂ → (a :: l₁).Sublist (a :: l₂)
+```
 
 Sublists
 
@@ -213,15 +216,24 @@ by repeatedly swapping adjacent elements.
 
 `List.isPerm` is a Boolean equivalent of this relation.
 
-The empty list is a permutation of the empty list: `[] ~ []`.
+```lean
+List.Perm.nil.{u} {α : Type u} : [].Perm []
+```
 
-If one list is a permutation of the other, adding the same element as the head of each yields
-lists that are permutations of each other: `l₁ ~ l₂ → x::l₁ ~ x::l₂`.
+```lean
+List.Perm.cons.{u} {α : Type u} (x : α) {l₁ l₂ : List α} :
+  l₁.Perm l₂ → (x :: l₁).Perm (x :: l₂)
+```
 
-If two lists are identical except for having their first two elements swapped, then they are
-permutations of each other: `x::y::l ~ y::x::l`.
+```lean
+List.Perm.swap.{u} {α : Type u} (x y : α) (l : List α) :
+  (y :: x :: l).Perm (x :: y :: l)
+```
 
-Permutation is transitive: `l₁ ~ l₂ → l₂ ~ l₃ → l₁ ~ l₃`.
+```lean
+List.Perm.trans.{u} {α : Type u} {l₁ l₂ l₃ : List α} :
+  l₁.Perm l₂ → l₂.Perm l₃ → l₁.Perm l₃
+```
 
 List Permutation
 
@@ -249,15 +261,17 @@ Examples:
 - `Pairwise (· = ·) [1, 2, 3] = False`
 - `Pairwise (· ≠ ·) [1, 2, 3] = True`
 
-All elements of the empty list are vacuously pairwise related.
+```lean
+List.Pairwise.nil.{u} {α : Type u} {R : α → α → Prop} :
+  List.Pairwise R []
+```
 
-A nonempty list is pairwise related with `R` if the head is related to every element of the tail
-and the tail is itself pairwise related.
-
-That is, `a :: l` is `Pairwise R` if:
-
-- `R` relates `a` to every element of `l`
-- `l` is `Pairwise R`.
+```lean
+List.Pairwise.cons.{u} {α : Type u} {R : α → α → Prop}
+  {a : α} {l : List α} :
+  (∀ (a' : α), a' ∈ l → R a a') →
+    List.Pairwise R l → List.Pairwise R (a :: l)
+```
 
 The list has no duplicates: it contains every element at most once.
 
@@ -273,14 +287,22 @@ Lexicographic ordering for lists with respect to an ordering of elements.
 - both `as` and `bs` are non-empty, their heads are equal, and the tail of `as` is less than the
   tail of `bs`.
 
-`[]` is the smallest element in the lexicographic order.
+```lean
+List.Lex.nil.{u} {α : Type u} {r : α → α → Prop} {a : α}
+  {l : List α} : List.Lex r [] (a :: l)
+```
 
-If the head of the first list is smaller than the head of the second, then the first list is
-lexicographically smaller than the second list.
+```lean
+List.Lex.rel.{u} {α : Type u} {r : α → α → Prop} {a₁ : α}
+  {l₁ : List α} {a₂ : α} {l₂ : List α} (h : r a₁ a₂) :
+  List.Lex r (a₁ :: l₁) (a₂ :: l₂)
+```
 
-If two lists have the same head, then their tails determine their lexicographic order. If the tail
-of the first list is lexicographically smaller than the tail of the second list, then the entire
-first list is lexicographically smaller than the entire second list.
+```lean
+List.Lex.cons.{u} {α : Type u} {r : α → α → Prop} {a : α}
+  {l₁ l₂ : List α} (h : List.Lex r l₁ l₂) :
+  List.Lex r (a :: l₁) (a :: l₂)
+```
 
 List membership, typically accessed via the `∈` operator.
 
@@ -293,9 +315,15 @@ Examples:
 
 - `a ∈ [x, y, z] ↔ a = x ∨ a = y ∨ a = z`
 
-The head of a list is a member: `a ∈ a :: as`.
+```lean
+List.Mem.head.{u} {α : Type u} {a : α} (as : List α) :
+  List.Mem a (a :: as)
+```
 
-A member of the tail of a list is a member of the list: `a ∈ l → a ∈ b :: l`.
+```lean
+List.Mem.tail.{u} {α : Type u} {a : α} (b : α)
+  {as : List α} : List.Mem a as → List.Mem a (b :: as)
+```
 
 #### Constructing Lists {#The-Lean-Language-Reference--Basic-Types--Linked-Lists--API-Reference--Constructing-Lists}
 
@@ -693,25 +721,22 @@ if no such element is found. Elements of the list are checked in order.
 
 Example:
 
-```
+```lean
 #eval [7, 6, 5, 8, 1, 2, 6].findM? fun i => do
   if i < 5 then
     return true
   if i ≤ 6 then
     IO.println s!"Almost! {i}"
   return false
-
 ```
 
-```
+```lean
 Almost! 6
 Almost! 5
-
 ```
 
-```
+```lean
 some 1
-
 ```
 
 Returns the first non-`none` result of applying `f` to each element of the list in order. Returns
@@ -731,25 +756,22 @@ list, in order. Returns `none` if `f` returns `none` for all elements.
 
 Example:
 
-```
+```lean
 #eval [7, 6, 5, 8, 1, 2, 6].findSomeM? fun i => do
   if i < 5 then
     return some (i * 10)
   if i ≤ 6 then
     IO.println s!"Almost! {i}"
   return none
-
 ```
 
-```
+```lean
 Almost! 6
 Almost! 5
-
 ```
 
-```
+```lean
 some 10
-
 ```
 
 #### Conversions {#The-Lean-Language-Reference--Basic-Types--Linked-Lists--API-Reference--Conversions}
@@ -840,44 +862,36 @@ using `f` if the index is larger than the length of the List.
 
 Examples:
 
-```
+```lean
 ["circle", "square", "triangle"].modifyTailIdx 1 List.reverse
-
 ```
 
-```
+```lean
 ["circle", "triangle", "square"]
-
 ```
 
-```
+```lean
 ["circle", "square", "triangle"].modifyTailIdx 1 (fun xs => xs ++ xs)
-
 ```
 
-```
+```lean
 ["circle", "square", "triangle", "square", "triangle"]
-
 ```
 
-```
+```lean
 ["circle", "square", "triangle"].modifyTailIdx 2 (fun xs => xs ++ xs)
-
 ```
 
-```
+```lean
 ["circle", "square", "triangle", "triangle"]
-
 ```
 
-```
+```lean
 ["circle", "square", "triangle"].modifyTailIdx 5 (fun xs => xs ++ xs)
-
 ```
 
-```
+```lean
 ["circle", "square", "triangle"]
-
 ```
 
 Removes the first occurrence of `a` from `l`. If `a` does not occur in `l`, the list is returned
@@ -1293,13 +1307,12 @@ well as to prove propositions.
 
 Example:
 
-```
+```lean
 example {xs : List Nat} : xs.foldl (· + ·) 1 > 0 := by
   apply List.foldlRecOn
   . show 0 < 1; trivial
   . show ∀ (b : Nat), 0 < b → ∀ (a : Nat), a ∈ xs → 0 < b + a
     intros; omega
-
 ```
 
 Folds a function over a list from the right, accumulating a value starting with `init`. The
@@ -1337,13 +1350,12 @@ well as to prove propositions.
 
 Example:
 
-```
+```lean
 example {xs : List Nat} : xs.foldr (· + ·) 1 > 0 := by
   apply List.foldrRecOn
   . show 0 < 1; trivial
   . show ∀ (b : Nat), 0 < b → ∀ (a : Nat), a ∈ xs → 0 < a + b
     intros; omega
-
 ```
 
 Folds a function over a list from the right, accumulating a value starting with `init`. The
@@ -1576,26 +1588,23 @@ returns the list of elements for which `p` returns `true`.
 
 Example:
 
-```
+```lean
 #eval [1, 2, 5, 2, 7, 7].filterM fun x => do
   IO.println s!"Checking {x}"
   return x < 3
-
 ```
 
-```
+```lean
 Checking 1
 Checking 2
 Checking 5
 Checking 2
 Checking 7
 Checking 7
-
 ```
 
-```
+```lean
 [1, 2, 2]
-
 ```
 
 Applies the monadic predicate `p` on every element in the list in reverse order, from right to left,
@@ -1604,26 +1613,23 @@ the same order as in the input list.
 
 Example:
 
-```
+```lean
 #eval [1, 2, 5, 2, 7, 7].filterRevM fun x => do
   IO.println s!"Checking {x}"
   return x < 3
-
 ```
 
-```
+```lean
 Checking 7
 Checking 7
 Checking 2
 Checking 5
 Checking 2
 Checking 1
-
 ```
 
-```
+```lean
 [1, 2, 2]
-
 ```
 
 Applies a function that returns an `Option` to each element of a list, collecting the non-`none`
@@ -1633,15 +1639,13 @@ values.
 
 Example:
 
-```
+```lean
 #eval [1, 2, 5, 2, 7, 7].filterMap fun x =>
   if x > 2 then some (2 * x) else none
-
 ```
 
-```
+```lean
 [10, 14, 14]
-
 ```
 
 Applies a function that returns an `Option` to each element of a list, collecting the non-`none`
@@ -1651,15 +1655,13 @@ values.
 
 Example:
 
-```
+```lean
 #eval [1, 2, 5, 2, 7, 7].filterMapTR fun x =>
   if x > 2 then some (2 * x) else none
-
 ```
 
-```
+```lean
 [10, 14, 14]
-
 ```
 
 Applies a monadic function that returns an `Option` to each element of a list, collecting the
@@ -1669,27 +1671,24 @@ non-`none` values.
 
 Example:
 
-```
+```lean
 #eval [1, 2, 5, 2, 7, 7].filterMapM fun x => do
   IO.println s!"Examining {x}"
   if x > 2 then return some (2 * x)
   else return none
-
 ```
 
-```
+```lean
 Examining 1
 Examining 2
 Examining 5
 Examining 2
 Examining 7
 Examining 7
-
 ```
 
-```
+```lean
 [10, 14, 14]
-
 ```
 
 ##### Partitioning {#The-Lean-Language-Reference--Basic-Types--Linked-Lists--API-Reference--Filtering--Partitioning}
@@ -1832,12 +1831,11 @@ This is a monadic version of `List.partition`.
 
 Example:
 
-```
+```lean
 def posOrNeg (x : Int) : Except String Bool :=
   if x > 0 then pure true
   else if x < 0 then pure false
   else throw "Zero is not positive or negative"
-
 ```
 
 ```
@@ -1845,9 +1843,8 @@ def posOrNeg (x : Int) : Except String Bool :=
 
 ```
 
-```
+```lean
 Except.ok ([2, 3], [-1])
-
 ```
 
 ```
@@ -1855,9 +1852,8 @@ Except.ok ([2, 3], [-1])
 
 ```
 
-```
+```lean
 Except.error "Zero is not positive or negative"
-
 ```
 
 Applies a function that returns a disjoint union to each element of a list, collecting the `Sum.inl`
@@ -1873,14 +1869,12 @@ each group is associated with its key. Groups preserve the relative order of ele
 
 Example:
 
-```
+```lean
 #eval [0, 1, 2, 3, 4, 5, 6].groupByKey (· % 2)
-
 ```
 
-```
+```lean
 Std.HashMap.ofList [(0, [0, 2, 4, 6]), (1, [1, 3, 5])]
-
 ```
 
 #### Element Predicates {#The-Lean-Language-Reference--Basic-Types--Linked-Lists--API-Reference--Element-Predicates}

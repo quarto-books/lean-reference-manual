@@ -262,7 +262,9 @@ true
 ```
 :::
 
-(pretty printer) use field notation when pretty printing, including for structure projections, unless '@[pp_nodot]' is applied
+```lean
+true
+```
 
 Controlling Field Notation
 

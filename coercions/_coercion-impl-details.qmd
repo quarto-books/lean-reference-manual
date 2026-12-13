@@ -26,11 +26,19 @@ coeChainDiagram
 Auxiliary class implementing `CoeHead* Coe* CoeTail?`.
 Users should generally not implement this directly.
 
+```lean
+CoeHTCT.mk.{u, v}
+```
+
 Coerces a value of type `α` to type `β`. Accessible by the notation `↑x`,
 or by double type ascription `((x : α) : β)`.
 
 Auxiliary class implementing `CoeHead CoeOut* Coe*`.
 Users should generally not implement this directly.
+
+```lean
+CoeHTC.mk.{u, v}
+```
 
 Coerces a value of type `α` to type `β`. Accessible by the notation `↑x`,
 or by double type ascription `((x : α) : β)`.
@@ -38,11 +46,19 @@ or by double type ascription `((x : α) : β)`.
 Auxiliary class implementing `CoeOut* Coe*`.
 Users should generally not implement this directly.
 
+```lean
+CoeOTC.mk.{u, v}
+```
+
 Coerces a value of type `α` to type `β`. Accessible by the notation `↑x`,
 or by double type ascription `((x : α) : β)`.
 
 Auxiliary class implementing `Coe*`.
 Users should generally not implement this directly.
+
+```lean
+CoeTC.mk.{u, v}
+```
 
 Coerces a value of type `α` to type `β`. Accessible by the notation `↑x`,
 or by double type ascription `((x : α) : β)`.

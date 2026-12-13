@@ -29,7 +29,9 @@ the functions `Float.toModel` and `Float.ofModel`), which is itself a subtype of
 the operations on `Float` are defined in terms of their `Float.Model` counterparts, while others
 are opaque to Lean's kernel.
 
-Constructs a `Float` from a `Float.Model`.
+```lean
+Float.ofModel
+```
 
 Converts a `Float` into a `Float.Model`.
 
@@ -56,7 +58,9 @@ Like other low-level types, `Float32` is special-cased by the Lean compiler to c
 Some of the operations on `Float32` are defined in terms of their `Float32.Model` counterparts,
 while others are opaque to Lean's kernel.
 
-Constructs a `Float32` from a `Float32.Model`.
+```lean
+Float32.ofModel
+```
 
 Converts a `Float32` into a `Float32.Model`.
 
@@ -85,6 +89,10 @@ interested in proving properties of their programs involving `Float` should prov
 operations defined here are equivalent to the operations defined in the separate library and then
 transfer lemmas from the library to the `Float` and `Float32` types.
 
+```lean
+Float.Model.mk
+```
+
 The underlying bit pattern of the `Float.Model`.
 
 The underlying bit pattern is valid according to the IEEE `binary64` format.
@@ -104,6 +112,10 @@ about floating-point numbers should develop such a library completely separately
 interested in proving properties of their programs involving `Float32` should prove that the
 operations defined here are equivalent to the operations defined in the separate library and then
 transfer lemmas from the library to the `Float` and `Float32` types.
+
+```lean
+Float32.Model.mk
+```
 
 The underlying bit pattern of the `Float32.Model`.
 
@@ -145,13 +157,29 @@ proving properties of their programs involving `Float` should prove that the ope
 here are equivalent to the operations defined in the separate library and then transfer lemmas from
 the library to the `Float` and `Float32` types.
 
-Signed infinity.
+```lean
+Float.Model.UnpackedFloat.infinity
+  (sign : Float.Model.UnpackedFloat.Sign) :
+  Float.Model.UnpackedFloat
+```
 
-Not a number. There is no payload attached to a NaN in this format.
+```lean
+Float.Model.UnpackedFloat.notANumber :
+  Float.Model.UnpackedFloat
+```
 
-Signed zero.
+```lean
+Float.Model.UnpackedFloat.zero
+  (sign : Float.Model.UnpackedFloat.Sign) :
+  Float.Model.UnpackedFloat
+```
 
-Finite floats consisting of a sign bit, a positive natural mantissa and an exponent.
+```lean
+Float.Model.UnpackedFloat.finite
+  (sign : Float.Model.UnpackedFloat.Sign) (mantissa : Nat)
+  (exponent : Int) (mantissa_pos : 0 < mantissa) :
+  Float.Model.UnpackedFloat
+```
 
 #### Model Operations {#The-Lean-Language-Reference--Basic-Types--Floating-Point-Numbers--Logical-Model--Model-Operations}
 

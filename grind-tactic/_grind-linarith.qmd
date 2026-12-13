@@ -70,6 +70,10 @@ Equivalently, an additive commutative monoid.
 
 Use `IntModule` if the type has negation.
 
+```lean
+Lean.Grind.NatModule.mk.{u}
+```
+
 Scalar multiplication by natural numbers.
 
 Scalar multiplication by zero is zero.
@@ -80,6 +84,10 @@ A module over the integers, i.e. a type with zero, addition, negation, subtracti
 satisfying appropriate compatibilities.
 
 Equivalently, an additive commutative group.
+
+```lean
+Lean.Grind.IntModule.mk.{u}
+```
 
 Scalar multiplication by natural numbers.
 
@@ -95,10 +103,18 @@ Scalar multiplication by natural numbers is consistent with scalar multiplicatio
 
 Addition is compatible with a preorder if `a ≤ b ↔ a + c ≤ b + c`.
 
+```lean
+Lean.Grind.OrderedAdd.mk.{u}
+```
+
 `a + c ≤ b + c` iff `a ≤ b`.
 
 A ring which is also equipped with a preorder is considered a strict ordered ring if addition, negation,
 and multiplication are compatible with the preorder, and `0 < 1`.
+
+```lean
+Lean.Grind.OrderedRing.mk.{u}
+```
 
 In a strict ordered semiring, we have `0 < 1`.
 

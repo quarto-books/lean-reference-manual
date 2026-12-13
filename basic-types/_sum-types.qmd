@@ -16,9 +16,13 @@ An element of `α ⊕ β` is either an `a : α` wrapped in `Sum.inl` or a `b : �
 indication of which of the two types was chosen. The union of a singleton set with itself contains
 one element, while `Unit ⊕ Unit` contains distinct values `inl ()` and `inr ()`.
 
-Left injection into the sum type `α ⊕ β`.
+```lean
+Sum.inl.{u, v} {α : Type u} {β : Type v} (val : α) : α ⊕ β
+```
 
-Right injection into the sum type `α ⊕ β`.
+```lean
+Sum.inr.{u, v} {α : Type u} {β : Type v} (val : β) : α ⊕ β
+```
 
 The disjoint union of arbitrary sorts `α` `β`, or `α ⊕' β`.
 
@@ -27,9 +31,13 @@ instead of restricting them to `Type u` and `Type v`. This means that it can be 
 where one side is a proposition, like `True ⊕' Nat`. However, the resulting universe level
 constraints are often more difficult to solve than those that result from `Sum`.
 
-Left injection into the sum type `α ⊕' β`.
+```lean
+PSum.inl.{u, v} {α : Sort u} {β : Sort v} (val : α) : α ⊕' β
+```
 
-Right injection into the sum type `α ⊕' β`.
+```lean
+PSum.inr.{u, v} {α : Sort u} {β : Sort v} (val : β) : α ⊕' β
+```
 
 ### Syntax {#sum-syntax}
 

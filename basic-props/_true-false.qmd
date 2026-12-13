@@ -10,8 +10,9 @@ Both `True` and `False` are [subsingletons](type-system.qmd#subsingleton-elimina
 In other words, `True` is simply true, and has a canonical proof, `True.intro`
 For more information: [Propositional Logic](https://lean-lang.org/theorem_proving_in_lean4/propositions_and_proofs.html#propositional-logic)
 
-`True` is true, and `True.intro` (or more commonly, `trivial`)
-is the proof.
+```lean
+True.intro : True
+```
 
 `False` is the empty proposition. Thus, it has no introduction rules.
 It represents a contradiction. `False` elimination rule, `False.rec`,

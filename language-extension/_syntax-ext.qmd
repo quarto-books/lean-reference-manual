@@ -26,41 +26,26 @@ Syntax trees are used pervasively throughout Lean: they are produced by the pars
 the macro expander, and elaborated. They are also produced by the delaborator and presented to
 users.
 
-A portion of the syntax tree that is missing because of a parse error.
+```lean
+Lean.Syntax.missing : Lean.Syntax
+```
 
-The indexing operator on `Syntax` also returns `Syntax.missing` when the index is out of bounds.
+```lean
+Lean.Syntax.node (info : Lean.SourceInfo)
+  (kind : Lean.SyntaxNodeKind) (args : Array Lean.Syntax) :
+  Lean.Syntax
+```
 
-A node in the syntax tree that may have further syntax as child nodes. The node's `kind`
-determines its interpretation.
+```lean
+Lean.Syntax.atom (info : Lean.SourceInfo) (val : String) :
+  Lean.Syntax
+```
 
-For nodes produced by the parser, the `info` field is typically `Lean.SourceInfo.none`, and source
-information is stored in the corresponding fields of identifiers and atoms. This field is used in
-two ways:
-
-1. The delaborator uses it to associate nodes with metadata that are used to implement
-   interactive features.
-2. Nodes created by quotations use the field to mark the syntax as synthetic (storing the result
-   of `Lean.SourceInfo.fromRef`) even when its leading or trailing tokens are not.
-
-A non-identifier atomic component of syntax.
-
-All of the following are atoms:
-
-- keywords, such as `def`, `fun`, and `inductive`
-- literals, such as numeric or string literals
-- punctuation and delimiters, such as `(`, `)`, and `=>`.
-
-Identifiers are represented by the `Lean.Syntax.ident` constructor. Atoms also correspond to
-quoted strings inside `syntax` declarations.
-
-An identifier.
-
-In addition to source information, identifiers have the following fields:
-
-- `rawVal` is the literal substring from the input file
-- `val` is the parsed Lean name, potentially including macro scopes.
-- `preresolved` is the list of possible declarations this could refer to, populated by
-  [quotations](https://lean-lang.org/doc/reference/4.37.0-rc2/find/?domain=Verso.Genre.Manual.section&name=quasiquotation).
+```lean
+Lean.Syntax.ident (info : Lean.SourceInfo)
+  (rawVal : Substring.Raw) (val : Lean.Name)
+  (preresolved : List Lean.Syntax.Preresolved) : Lean.Syntax
+```
 
 A possible binding of an identifier in the context in which it was quoted.
 
@@ -68,9 +53,15 @@ Identifiers in quotations may refer to either global declarations or to namespac
 at the site of the quotation. These are saved in the `Syntax.ident` constructor and are part of the
 implementation of hygienic macros.
 
-A potential namespace reference
+```lean
+Lean.Syntax.Preresolved.namespace (ns : Lean.Name) :
+  Lean.Syntax.Preresolved
+```
 
-A potential global constant or section variable reference, with additional field accesses
+```lean
+Lean.Syntax.Preresolved.decl (n : Lean.Name)
+  (fields : List String) : Lean.Syntax.Preresolved
+```
 
 ### Syntax Node Kinds {#The-Lean-Language-Reference--Notations-and-Macros--Defining-New-Syntax--Syntax-Node-Kinds}
 
@@ -173,38 +164,20 @@ elaboration.
 Source info is also used to relate Lean's output to the internal data that it represents; this is
 the basis for many interactive features. When used this way, it can occur on `Syntax.node` as well.
 
-A token produced by the parser from original input that includes both leading and trailing
-whitespace as well as position information.
-
-The `leading` whitespace is inferred after parsing by `Syntax.updateLeading`. This is because the
-“preceding token” is not well-defined during parsing, especially in the presence of backtracking.
-
-Synthetic syntax is syntax that was produced by a metaprogram or by Lean itself (e.g. by a
-quotation). Synthetic syntax is annotated with a source span from the original syntax, which
-relates it to the source file.
-
-The delaborator uses this constructor to store an encoded indicator of which core language
-expression gave rise to the syntax.
-
-The `canonical` flag on synthetic syntax is enabled for syntax that is not literally part of the
-original input syntax but should be treated “as if” the user really wrote it for the purpose of
-hovers and error messages. This is usually used on identifiers in order to connect the binding
-site to the user's original syntax even if the name of the identifier changes during expansion, as
-well as on tokens that should receive targeted messages.
-
-Generally speaking, a macro expansion should only use a given piece of input syntax in a single
-canonical token. An exception to this rule is when the same identifier is used to declare two
-binders, as in the macro expansion for dependent if:
-
-```
-`(if $h : $cond then $t else $e) ~>
-`(dite $cond (fun $h => $t) (fun $h => $e))
-
+```lean
+Lean.SourceInfo.original (leading : Substring.Raw)
+  (pos : String.Pos.Raw) (trailing : Substring.Raw)
+  (endPos : String.Pos.Raw) : Lean.SourceInfo
 ```
 
-In these cases, if the user hovers over `h` they will see information about both binding sites.
+```lean
+Lean.SourceInfo.synthetic (pos endPos : String.Pos.Raw)
+  (canonical : Bool := false) : Lean.SourceInfo
+```
 
-A synthesized token without position information.
+```lean
+Lean.SourceInfo.none : Lean.SourceInfo
+```
 
 ### Inspecting Syntax {#The-Lean-Language-Reference--Notations-and-Macros--Defining-New-Syntax--Inspecting-Syntax}
 
@@ -398,6 +371,10 @@ Typed syntax, which tracks the potential kinds of the `Syntax` it contains.
 While syntax quotations produce or expect `TSyntax` values of the correct kinds, this is not
 otherwise enforced; it can easily be circumvented by direct use of the constructor.
 
+```lean
+Lean.TSyntax.mk
+```
+
 The underlying `Syntax` value.
 
 `SyntaxNodeKinds` is a set of `SyntaxNodeKind`, implemented as a list.
@@ -421,6 +398,10 @@ drawn from `ks`.
 Separator arrays result from repetition operators such as `,*`.
 [Coercions](https://lean-lang.org/doc/reference/4.37.0-rc2/find/?domain=Verso.Genre.Manual.section&name=coercions) to and from `Array (TSyntax ks)` insert or remove
 separators as required. The untyped equivalent is `Lean.Syntax.SepArray`.
+
+```lean
+Lean.Syntax.TSepArray.mk
+```
 
 The array of elements and separators, ordered like
 `#[el1, sep1, el2, sep2, el3]`.
@@ -548,6 +529,10 @@ Instances do not need to guarantee that the resulting syntax will always re-elab
 equivalent value. For example, the syntax may omit implicit arguments that can usually be found
 automatically.
 
+```lean
+Lean.Quote.mk
+```
+
 Returns syntax for the given value.
 
 When defining instances of `Quote`, use `mkCIdent` and `mkCApp` to avoid variable capture in the generated syntax.
@@ -591,9 +576,8 @@ Extracts the components of a scientific numeric literal.
 
 Returns a triple `(n, sign, e) : Nat × Bool × Nat`; the number's value is given by:
 
-```
+```lean
 if sign then n * 10 ^ (-e) else n * 10 ^ e
-
 ```
 
 Returns `(0, false, 0)` if the syntax is malformed.
@@ -632,15 +616,20 @@ controlled “punning” between identifiers and keywords. This feature is used 
 reserved symbol for each built-in tactic (e.g., `apply` or `assumption`). As a result, tactic names
 can be used as identifiers.
 
-If the leading token is an identifier, then the parser just executes the parsers associated
-with the auxiliary token “ident”, which parses identifiers.
+```lean
+Lean.Parser.LeadingIdentBehavior.default :
+  Lean.Parser.LeadingIdentBehavior
+```
 
-If the leading token is an identifier `<foo>`, and there are parsers `P` associated with the token
-`<foo>`, then the parser executes `P`. Otherwise, it executes only the parsers associated with the
-auxiliary token “ident”, which parses identifiers.
+```lean
+Lean.Parser.LeadingIdentBehavior.symbol :
+  Lean.Parser.LeadingIdentBehavior
+```
 
-If the leading token is an identifier `<foo>`, then it executes the parsers associated with token
-`<foo>` and parsers associated with the auxiliary token “ident”, which parses identifiers.
+```lean
+Lean.Parser.LeadingIdentBehavior.both :
+  Lean.Parser.LeadingIdentBehavior
+```
 
 ### Syntax Rules {#syntax-rules}
 

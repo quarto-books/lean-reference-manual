@@ -15,10 +15,9 @@ known as lazy or call-by-need evaluation.
 The Lean runtime has special support for the `Thunk` type in order to implement the caching
 behavior.
 
-Constructs a new thunk from a function `Unit → α` that will be called when the thunk is first
-forced.
-
-The result is cached. It is re-used when the thunk is forced again.
+```lean
+Thunk.mk.{u}
+```
 
 Extract the getter function out of a thunk. Use `Thunk.get` instead.
 

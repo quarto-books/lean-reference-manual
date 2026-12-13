@@ -133,11 +133,17 @@ Could not synthesize a `ToExpr`, `Repr`, or `ToString` instance for type
 ```
 :::
 
-('#eval' command) enables using 'ToExpr' instances to pretty print the result, otherwise uses 'Repr' or 'ToString' instances
+```lean
+true
+```
 
-('#eval' command) enables pretty printing the type of the result
+```lean
+false
+```
 
-('#eval' command) enables auto-deriving 'Repr' instances as a fallback
+```lean
+true
+```
 
 Monads can be given the ability to execute in `#eval` by defining a suitable `MonadLift`[`MonadLift` is described in [the section on lifting monads.](monads-and-do.qmd#lifting-monads)]{.aside} or `MonadEval` instance. Just as `MonadLiftT` is the transitive closure of `MonadLift` instances, `MonadEvalT` is the transitive closure of `MonadEval` instances. As with `MonadLiftT` users should not define additional instances of `MonadEvalT` directly.
 
@@ -148,8 +154,16 @@ Every `MonadLift` instance gives a `MonadEval` instance.
 The purpose of this class is for the `#eval` command,
 which looks for a `MonadEval m CommandElabM` or `MonadEval m IO` instance.
 
+```lean
+MonadEval.mk.{u, v, w}
+```
+
 Evaluates a value from monad `m` into monad `n`.
 
 The transitive closure of `MonadEval`.
+
+```lean
+MonadEvalT.mk.{u, v, w}
+```
 
 Evaluates a value from monad `m` into monad `n`.

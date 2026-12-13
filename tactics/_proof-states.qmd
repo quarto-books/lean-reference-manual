@@ -195,17 +195,27 @@ gt : ↑i > 5
 ⊢ ⟨0, ⋯⟩ < i
 ```
 
-(pretty printer) display proofs when true, and replace proofs appearing within expressions by `⋯` when false
+```lean
+false
+```
 
-(pretty printer) when `pp.proofs` is false, controls the complexity of proofs at which they begin being replaced with `⋯`
+```lean
+0
+```
 
 Additionally, non-proof terms may be hidden when they are too large. In particular, Lean will hide terms that are below a configurable depth threshold, and it will hide the remainder of a term once a certain amount in total has been printed. Showing deep terms can be enabled or disabled with the option `pp.deepTerms`, and the depth threshold can be configured with the option `pp.deepTerms.threshold`. The maximum number of pretty printer steps can be configured with the option `pp.maxSteps`. Printing very large terms can lead to slowdowns or even stack overflows in tooling; please be conservative when adjusting these options' values.
 
-(pretty printer) display deeply nested terms, replacing them with `⋯` if set to false
+```lean
+false
+```
 
-(pretty printer) when `pp.deepTerms` is false, the depth at which terms start being replaced with `⋯`
+```lean
+50
+```
 
-(pretty printer) maximum number of expressions to visit, after which terms will pretty print as `⋯`
+```lean
+5000
+```
 
 ### Metavariables {#metavariables-in-proofs}
 
@@ -306,4 +316,6 @@ h2 : j < k
 
 The display of metavariable numbers can be disabled using the `pp.mvars`. This can be useful when using features such as `#guard_msgs` that match Lean's output against a desired string, which is very useful when writing tests for custom tactics.
 
-(pretty printer) display names of metavariables when true, and otherwise display them as '?*' (for expression metavariables) and as '*' (for universe level metavariables)
+```lean
+true
+```

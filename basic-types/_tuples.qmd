@@ -65,11 +65,9 @@ Conventions for notations in identifiers:
 
 - The recommended spelling of `×` in identifiers is `Prod`.
 
-Constructs a pair. This is usually written `(x, y)` instead of `Prod.mk x y`.
-
-Conventions for notations in identifiers:
-
-- The recommended spelling of `(a, b)` in identifiers is `mk`.
+```lean
+Prod.mk.{u, v}
+```
 
 The first element of a pair.
 
@@ -90,6 +88,10 @@ Conventions for notations in identifiers:
 
 - The recommended spelling of `×'` in identifiers is `PProd`.
 
+```lean
+PProd.mk.{u, v}
+```
+
 The first element of a pair.
 
 The second element of a pair.
@@ -97,6 +99,10 @@ The second element of a pair.
 A product type in which both `α` and `β` are in the same universe.
 
 It is called `MProd` is because it is the *universe-monomorphic* product type.
+
+```lean
+MProd.mk.{u}
+```
 
 The first element of a pair.
 
@@ -240,11 +246,9 @@ type `Sigma β` is typically written `Σ a : α, β a` or `(a : α) × β a`.
 Although its values are pairs, `Sigma` is sometimes known as the *dependent sum type*, since it is
 the type level version of an indexed summation.
 
-Constructs a dependent pair.
-
-Using this constructor in a context in which the type is not known usually requires a type
-ascription to determine `β`. This is because the desired relationship between the two values can't
-generally be determined automatically.
+```lean
+Sigma.mk.{u, v}
+```
 
 The first component of a dependent pair.
 
@@ -353,7 +357,9 @@ value exists that satisfies a predicate, use `Exists`. A dependent pair with a p
 first component is not typically useful due to proof irrelevance: there's no point in depending on a
 specific proof because all proofs are equal anyway.
 
-Constructs a fully universe-polymorphic dependent pair.
+```lean
+PSigma.mk.{u, v}
+```
 
 The first component of a dependent pair.
 

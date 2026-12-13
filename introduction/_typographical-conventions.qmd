@@ -126,6 +126,10 @@ inductive Even : Nat → Prop where
 
 Evenness: a number is even if it can be evenly divided by two.
 
-0 is considered even here
+```lean
+Even.zero : Even 0
+```
 
-If `n` is even, then so is `n + 2`.
+```lean
+Even.plusTwo {n : Nat} : Even n → Even (n + 2)
+```

@@ -291,12 +291,11 @@ local mutability, `for`-loops, and early returns in code that does not otherwise
 
 Examples:
 
-```
+```lean
 def containsFive (xs : List Nat) : Bool := Id.run do
   for x in xs do
     if x == 5 then return true
   return false
-
 ```
 
 ```
@@ -304,9 +303,8 @@ def containsFive (xs : List Nat) : Bool := Id.run do
 
 ```
 
-```
+```lean
 true
-
 ```
 
 Runs a computation in the identity monad.
@@ -347,6 +345,10 @@ provides the same operations, but allows `σ` to influence instance synthesis.
 
 The mutable state of a state monad is visible between multiple `do`-blocks or functions, unlike
 [local mutable state](https://lean-lang.org/doc/reference/4.37.0-rc2/find/?domain=Verso.Genre.Manual.section&name=do-notation-let-mut) in `do`-notation.
+
+```lean
+MonadState.mk.{u, v}
+```
 
 Retrieves the current value of the monad's mutable state.
 
@@ -389,6 +391,10 @@ In this class, `σ` is a `semiOutParam`, which means that it can influence the c
 
 The mutable state of a state monad is visible between multiple `do`-blocks or functions, unlike
 [local mutable state](https://lean-lang.org/doc/reference/4.37.0-rc2/find/?domain=Verso.Genre.Manual.section&name=do-notation-let-mut) in `do`-notation.
+
+```lean
+MonadStateOf.mk.{u, v}
+```
 
 Retrieves the current value of the monad's mutable state.
 
@@ -503,6 +509,10 @@ The transformer itself is defined as a [syntax extension](language-extension.qmd
 
 An auxiliary class used to infer the “state” of `EST` and `ST` monads.
 
+```lean
+STWorld.mk
+```
+
 `StateRefT`
 
 The syntax for `StateRefT σ m` accepts two arguments:
@@ -550,6 +560,10 @@ overridden for a sub-computation.
 In this class, `ρ` is an `outParam`, which means that it is inferred from `m`. `MonadReaderOf ρ`
 provides the same operations, but allows `ρ` to influence instance synthesis.
 
+```lean
+MonadReader.mk.{u, v}
+```
+
 Retrieves the local value.
 
 Use `readThe` to explicitly specify a type when more than one value is available.
@@ -560,6 +574,10 @@ overridden for a sub-computation.
 
 In this class, `ρ` is a `semiOutParam`, which means that it can influence the choice of instance.
 `MonadReader ρ` provides the same operations, but requires that `ρ` be inferable from `m`.
+
+```lean
+MonadReaderOf.mk.{u, v}
+```
 
 Retrieves the local value.
 
@@ -573,6 +591,10 @@ A reader monad that additionally allows the value to be locally overridden.
 In this class, `ρ` is an `outParam`, which means that it is inferred from `m`. `MonadWithReaderOf ρ`
 provides the same operations, but allows `ρ` to influence instance synthesis.
 
+```lean
+MonadWithReader.mk.{u, v}
+```
+
 Locally modifies the reader monad's value while running an action.
 
 During the inner action `x`, reading the value returns `f` applied to the original value. After
@@ -582,6 +604,10 @@ A reader monad that additionally allows the value to be locally overridden.
 
 In this class, `ρ` is a `semiOutParam`, which means that it can influence the choice of instance.
 `MonadWithReader ρ` provides the same operations, but requires that `ρ` be inferable from `m`.
+
+```lean
+MonadWithReaderOf.mk.{u, v}
+```
 
 Locally modifies the reader monad's value while running an action.
 
@@ -665,9 +691,14 @@ value of type `α`.
 the `pure` operation is `Except.ok` and the `bind` operation returns the first encountered
 `Except.error`.
 
-A failure value of type `ε`
+```lean
+Except.error.{u, v} {ε : Type u} {α : Type v} :
+  ε → Except ε α
+```
 
-A success value of type `α`
+```lean
+Except.ok.{u, v} {ε : Type u} {α : Type v} : α → Except ε α
+```
 
 A successful computation in the `Except ε` monad: `a` is returned, and no exception is thrown.
 
@@ -731,6 +762,10 @@ provides the same operations, but allows `ε` to influence instance synthesis.
 `MonadExcept.tryCatch` is used to desugar `try ... catch ...` steps inside `do`-blocks when the
 handlers do not have exception type annotations.
 
+```lean
+MonadExcept.mk.{u, v, w}
+```
+
 Throws an exception of type `ε` to the nearest enclosing handler.
 
 Catches errors thrown in `body`, passing them to `handler`. Errors in `handler` are not caught.
@@ -756,6 +791,10 @@ In this class, `ε` is a `semiOutParam`, which means that it can influence the c
 `tryCatchThe`, which takes an explicit exception type, is used to desugar `try ... catch ...` steps
 inside `do`-blocks when the handlers have type annotations.
 
+```lean
+MonadExceptOf.mk.{u, v, w}
+```
+
 Throws an exception of type `ε` to the nearest enclosing `catch`.
 
 Catches errors thrown in `body`, passing them to `handler`. Errors in `handler` are not caught.
@@ -776,6 +815,10 @@ Monads that provide the ability to ensure an action happens, regardless of excep
 failures.
 
 `MonadFinally.tryFinally'` is used to desugar `try ... finally ...` syntax.
+
+```lean
+MonadFinally.mk.{u, v}
+```
 
 Runs an action, ensuring that some other action always happens afterward.
 
@@ -852,9 +895,15 @@ automatically roll back the state.
 `Result ε σ α` is equivalent to `Except ε α × σ`, but using a single combined inductive type yields
 a more efficient data representation.
 
-A success value of type `α` and a new state `σ`.
+```lean
+EStateM.Result.ok.{u} {ε σ α : Type u} :
+  α → σ → EStateM.Result ε σ α
+```
 
-An exception of type `ε` and a new state `σ`.
+```lean
+EStateM.Result.error.{u} {ε σ α : Type u} :
+  ε → σ → EStateM.Result ε σ α
+```
 
 Executes an `EStateM` action with the initial state `s`. The returned value includes the final state
 and indicates whether an exception was thrown or a value was returned.
@@ -876,6 +925,10 @@ To avoid yet another layer of indirection via the use of `StateT σ (EStateM ε 
 
 Exception handlers in `EStateM` save some part of the state, determined by `δ`, and restore it if an
 exception is caught. By default, `δ` is `Unit`, and no information is saved.
+
+```lean
+EStateM.Backtrackable.mk.{u}
+```
 
 Extracts the information in the state that should be rolled back if an exception is handled.
 

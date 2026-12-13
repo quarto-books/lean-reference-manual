@@ -258,16 +258,17 @@ equivalent.
 
 The current state of a `Task` in the Lean runtime's task manager.
 
-The `Task` is waiting to be run.
+```lean
+IO.TaskState.waiting : IO.TaskState
+```
 
-It can be waiting for dependencies to complete or sitting in the task manager queue waiting for a
-thread to run on.
+```lean
+IO.TaskState.running : IO.TaskState
+```
 
-The `Task` is actively running on a thread or, in the case of a `Promise`, waiting for a call to
-`IO.Promise.resolve`.
-
-The `Task` has finished running and its result is available. Calling `Task.get` or `IO.wait` on
-the task will not block.
+```lean
+IO.TaskState.finished : IO.TaskState
+```
 
 Returns the thread ID of the calling thread.
 

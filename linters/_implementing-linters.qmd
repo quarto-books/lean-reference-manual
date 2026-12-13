@@ -46,6 +46,10 @@ Command linters are the simplest form of linter. A command linter is a value of 
 
 Command linters are run after the elaboration of each command, concurrently with the elaboration of the rest of the file. The linter's `run` function is applied to the command's syntax in a context where the command's info tree is available. Any environment modifications made by the linter are discarded, but new message log entries, code actions, and [code quality metrics](linters.qmd#code-quality-metrics) are saved.
 
+```lean
+Lean.Elab.Command.Linter.mk
+```
+
 Counting Tactics
 
 This custom linter issues a warning when the number of tactics in a command exceeds a configurable threshold. Tactics are found by processing the command's info tree, recording the unique starting positions of *original* syntax with tactic info whose kind is a tactic kind. Deduplication is needed because tactic info is saved for macro expansion steps and repeated executions of the same tactic. The linter terminates early if it is disabled, rather than waiting until it is time to log the message to make the decision.
@@ -165,6 +169,10 @@ Module linters run after each module's elaboration is completed. Module linters 
 Unlike command linters, module linters do not have access to the commands' info trees and cannot save code actions. They do, however, have access to the module's final environment. This means that they are primarily useful for syntactic checks. If info trees are needed for a whole-file check, consider using a [stateful linter](linters.qmd#stateful-linters) instead.
 
 The `addModuleLinter` function saves a new module linter, and must be run in an `initialize` block. The `initialize` block must be in the *meta phase* when used in a *module*.
+
+```lean
+Lean.Elab.Command.ModuleLinter.mk
+```
 
 Limiting the Number of Declarations
 
@@ -393,6 +401,10 @@ Registers an environment linter that is controlled by the indicated option name.
 
 An environment linting test for the `lake builtin-lint` command.
 
+```lean
+Lean.Linter.EnvLinter.EnvLinter.mk
+```
+
 `test` defines a test to perform on every declaration. It should never fail. Returning `none`
 signifies a passing test. Returning `some msg` reports a failing test with error `msg`.
 
@@ -518,6 +530,31 @@ Each saved value is referred to as an `Entry`. They are saved using `Lean.Linter
 Code quality entries relate a metric name, a source, and a value. The metric name may be any string, but to avoid overlap, it should typically include the linter's option name as a prefix. Using only the linter's name risks conflicting with the automatic counts of linter warnings that Lake emits as code quality metrics. The helpers `Lean.Linter.findCodeQualitySource` and `Lean.Linter.findCodeQualitySource?` determine a `Source` from syntax parsed from the file, with the former falling back to the current module if it cannot find a declaration. Sources may only be modules or declarations, and there is no way to attribute an entry to a smaller unit. Instead, dictionary values can be used that encode the finer structure. Values may be floating-point values or dictionaries that map strings to floating-point numbers. Integral measures, such as counts, should also use floating-point numbers.
 
 The same metric name may be logged any number of times for a given source. Clients are responsible for aggregating metrics appropriately.
+
+```lean
+Lean.Linter.CodeQuality.Entry.mk
+```
+
+```lean
+Lean.Linter.CodeQuality.Source.module (name : Lean.Name) :
+  Lean.Linter.CodeQuality.Source
+```
+
+```lean
+Lean.Linter.CodeQuality.Source.declaration
+  (module name : Lean.Name) : Lean.Linter.CodeQuality.Source
+```
+
+```lean
+Lean.Linter.CodeQuality.Value.scalar (value : Float) :
+  Lean.Linter.CodeQuality.Value
+```
+
+```lean
+Lean.Linter.CodeQuality.Value.dict
+  (dictionary : Std.TreeMap String Float compare) :
+  Lean.Linter.CodeQuality.Value
+```
 
 Records the code quality entry `e` into `codeQualityLogExt` so that it is persisted into the
 `.olean` and can be recovered by consumers via `getAllCodeQualityEntries`.
@@ -736,7 +773,15 @@ Package Code Quality Checks
 
 Registers a package code quality check.
 
+```lean
+Lean.Linter.CodeQuality.PackageCheck.ofFn
+```
+
 Global inputs provided by the driver to every code quality check.
+
+```lean
+Lean.Linter.CodeQuality.PackageCheckContext.mk
+```
 
 Finding Duplicate Theorems
 

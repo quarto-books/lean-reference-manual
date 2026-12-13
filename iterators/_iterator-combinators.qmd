@@ -55,13 +55,12 @@ up to the first `n` of `it`'s values in order and then terminates.
 
 **Marble diagram:**
 
-```
+```lean
 it          ---a----b---c--d-e--⊥
 it.take 3   ---a----b---c⊥
 
 it          ---a--⊥
 it.take 3   ---a--⊥
-
 ```
 
 **Termination properties:**
@@ -81,13 +80,12 @@ If some emitted value is rejected by `P`, the value is dropped and the iterator 
 
 Assuming that the predicate `P` accepts `a` and `b` but rejects `c`:
 
-```
+```lean
 it               ---a----b---c--d-e--⊥
 it.takeWhile P   ---a----b---⊥
 
 it               ---a----⊥
 it.takeWhile P   ---a----⊥
-
 ```
 
 **Termination properties:**
@@ -110,10 +108,9 @@ type as `it.take n`.
 
 **Marble diagram:**
 
-```
+```lean
 it          ---a----b---c--d-e--⊥
 it.toTake   ---a----b---c--d-e--⊥
-
 ```
 
 **Termination properties:**
@@ -130,13 +127,12 @@ Given an iterator `it` and a natural number `n`, `it.drop n` is an iterator that
 
 **Marble diagram:**
 
-```
+```lean
 it          ---a----b---c--d-e--⊥
 it.drop 3   ---------------d-e--⊥
 
 it          ---a--⊥
 it.drop 3   ------⊥
-
 ```
 
 **Termination properties:**
@@ -159,13 +155,12 @@ In situations where `P` is monadic, use `dropWhileM` instead.
 
 Assuming that the predicate `P` accepts `a` and `b` but rejects `c`:
 
-```
+```lean
 it               ---a----b---c--d-e--⊥
 it.dropWhile P   ------------c--d-e--⊥
 
 it               ---a----⊥
 it.dropWhile P   --------⊥
-
 ```
 
 **Termination properties:**
@@ -188,10 +183,9 @@ If `n = 0`, the iterator behaves like for `n = 1`: It emits all values of `it`.
 
 **Marble diagram:**
 
-```
+```lean
 it               ---1----2----3---4----5
 it.stepSize 2    ---1---------3--------5
-
 ```
 
 **Availability:**
@@ -211,10 +205,9 @@ In situations where `f` is monadic, use `mapM` instead.
 
 **Marble diagram:**
 
-```
+```lean
 it         ---a --b --c --d -e ----⊥
 it.map     ---a'--b'--c'--d'-e'----⊥
-
 ```
 
 (given that `f a = a'`, `f b = b'` etc.)
@@ -238,10 +231,9 @@ If `f` is pure, then the simpler variant `it.map` can be used instead.
 
 **Marble diagram (without monadic effects):**
 
-```
+```lean
 it          ---a --b --c --d -e ----⊥
 it.mapM     ---a'--b'--c'--d'-e'----⊥
-
 ```
 
 (given that `f a = pure a'`, `f b = pure b'` etc.)
@@ -274,10 +266,9 @@ of `f`.
 
 **Marble diagram (without monadic effects):**
 
-```
+```lean
 it                          ---a --b --c --d -e ----⊥
 it.mapWithPostcondition     ---a'--b'--c'--d'-e'----⊥
-
 ```
 
 (given that `f a = pure a'`, `f b = pure b'` etc.)
@@ -306,10 +297,9 @@ makes it possible to transition to a higher universe.
 
 **Marble diagram:**
 
-```
+```lean
 it            ---a    ----b    ---c    --d    ---⊥
 it.uLift n    ---.up a----.up b---.up c--.up d---⊥
-
 ```
 
 **Termination properties:**
@@ -462,10 +452,9 @@ In situations where `f` is monadic, use `filterM` instead.
 
 **Marble diagram (without monadic effects):**
 
-```
+```lean
 it            ---a--b--c--d-e--⊥
 it.filter     ---a-----c-------⊥
-
 ```
 
 (given that `f a = f c = true` and `f b = f d = d e = false`)
@@ -492,10 +481,9 @@ If `f` is pure, then the simpler variant `it.filter` can be used instead.
 
 **Marble diagram (without monadic effects):**
 
-```
+```lean
 it             ---a--b--c--d-e--⊥
 it.filterM     ---a-----c-------⊥
-
 ```
 
 (given that `f a = f c = pure true` and `f b = f d = d e = pure false`)
@@ -528,10 +516,9 @@ of `f`.
 
 **Marble diagram (without monadic effects):**
 
-```
+```lean
 it                             ---a--b--c--d-e--⊥
 it.filterWithPostcondition     ---a-----c-------⊥
-
 ```
 
 (given that `f a = f c = pure true` and `f b = f d = d e = pure false`)
@@ -562,10 +549,9 @@ In situations where `f` is monadic, use `filterMapM` instead.
 
 **Marble diagram:**
 
-```
+```lean
 it               ---a --b--c --d-e--⊥
 it.filterMap     ---a'-----c'-------⊥
-
 ```
 
 (given that `f a = some a'`, `f c = c'` and `f b = f d = d e = none`)
@@ -593,10 +579,9 @@ If `f` is pure, then the simpler variant `it.filterMap` can be used instead.
 
 **Marble diagram (without monadic effects):**
 
-```
+```lean
 it                ---a --b--c --d-e--⊥
 it.filterMapM     ---a'-----c'-------⊥
-
 ```
 
 (given that `f a = pure (some a)'`, `f c = pure (some c')` and `f b = f d = d e = pure none`)
@@ -632,10 +617,9 @@ of `f`.
 
 **Marble diagram (without monadic effects):**
 
-```
+```lean
 it                                ---a --b--c --d-e--⊥
 it.filterMapWithPostcondition     ---a'-----c'-------⊥
-
 ```
 
 (given that `f a = pure (some a')`, `f c = pure (some c')` and `f b = f d = d e = pure none`)
@@ -668,11 +652,10 @@ the `zip` iterator will also terminate.
 
 **Marble diagram:**
 
-```
+```lean
 left               --a        ---b        --c
 right                 --x         --y        --⊥
 left.zip right     -----(a, x)------(b, y)-----⊥
-
 ```
 
 **Termination properties:**
@@ -709,13 +692,12 @@ up to the first `n` of `it`'s values in order and then terminates.
 
 **Marble diagram:**
 
-```
+```lean
 it          ---a----b---c--d-e--⊥
 it.take 3   ---a----b---c⊥
 
 it          ---a--⊥
 it.take 3   ---a--⊥
-
 ```
 
 **Termination properties:**
@@ -737,13 +719,12 @@ In situations where `P` is monadic, use `takeWhileM` instead.
 
 Assuming that the predicate `P` accepts `a` and `b` but rejects `c`:
 
-```
+```lean
 it               ---a----b---c--d-e--⊥
 it.takeWhile P   ---a----b---⊥
 
 it               ---a----⊥
 it.takeWhile P   ---a----⊥
-
 ```
 
 **Termination properties:**
@@ -769,13 +750,12 @@ If `P` is pure, then the simpler variant `takeWhile` can be used instead.
 
 Assuming that the predicate `P` accepts `a` and `b` but rejects `c`:
 
-```
+```lean
 it                ---a----b---c--d-e--⊥
 it.takeWhileM P   ---a----b---⊥
 
 it                ---a----⊥
 it.takeWhileM P   ---a----⊥
-
 ```
 
 **Termination properties:**
@@ -807,13 +787,12 @@ termination proofs depending on the specific behavior of `P`.
 
 Assuming that the predicate `P` accepts `a` and `b` but rejects `c`:
 
-```
+```lean
 it                                ---a----b---c--d-e--⊥
 it.takeWhileWithPostcondition P   ---a----b---⊥
 
 it                                ---a----⊥
 it.takeWhileWithPostcondition P   ---a----⊥
-
 ```
 
 **Termination properties:**
@@ -837,10 +816,9 @@ type as `it.take n`.
 
 **Marble diagram:**
 
-```
+```lean
 it          ---a----b---c--d-e--⊥
 it.toTake   ---a----b---c--d-e--⊥
-
 ```
 
 **Termination properties:**
@@ -857,13 +835,12 @@ Given an iterator `it` and a natural number `n`, `it.drop n` is an iterator that
 
 **Marble diagram:**
 
-```
+```lean
 it          ---a----b---c--d-e--⊥
 it.drop 3   ---------------d-e--⊥
 
 it          ---a--⊥
 it.drop 3   ------⊥
-
 ```
 
 **Termination properties:**
@@ -886,13 +863,12 @@ In situations where `P` is monadic, use `dropWhileM` instead.
 
 Assuming that the predicate `P` accepts `a` and `b` but rejects `c`:
 
-```
+```lean
 it               ---a----b---c--d-e--⊥
 it.dropWhile P   ------------c--d-e--⊥
 
 it               ---a----⊥
 it.dropWhile P   --------⊥
-
 ```
 
 **Termination properties:**
@@ -915,13 +891,12 @@ If `P` is pure, then the simpler variant `dropWhile` can be used instead.
 
 Assuming that the predicate `P` accepts `a` and `b` but rejects `c`:
 
-```
+```lean
 it                ---a----b---c--d-e--⊥
 it.dropWhileM P   ------------c--d-e--⊥
 
 it                ---a----⊥
 it.dropWhileM P   --------⊥
-
 ```
 
 **Termination properties:**
@@ -953,13 +928,12 @@ termination proofs depending on the specific behavior of `P`.
 
 Assuming that the predicate `P` accepts `a` and `b` but rejects `c`:
 
-```
+```lean
 it                                ---a----b---c--d-e--⊥
 it.dropWhileWithPostcondition P   ------------c--d-e--⊥
 
 it                                ---a----⊥
 it.dropWhileWithPostcondition P   --------⊥
-
 ```
 
 **Termination properties:**
@@ -982,10 +956,9 @@ If `n = 0`, the iterator behaves like for `n = 1`: It emits all values of `it`.
 
 **Marble diagram:**
 
-```
+```lean
 it               ---1----2----3---4----5
 it.stepSize 2    ---1---------3--------5
-
 ```
 
 **Availability:**
@@ -1005,10 +978,9 @@ In situations where `f` is monadic, use `mapM` instead.
 
 **Marble diagram:**
 
-```
+```lean
 it         ---a --b --c --d -e ----⊥
 it.map     ---a'--b'--c'--d'-e'----⊥
-
 ```
 
 (given that `f a = a'`, `f b = b'` etc.)
@@ -1032,10 +1004,9 @@ If `f` is pure, then the simpler variant `it.map` can be used instead.
 
 **Marble diagram (without monadic effects):**
 
-```
+```lean
 it          ---a --b --c --d -e ----⊥
 it.mapM     ---a'--b'--c'--d'-e'----⊥
-
 ```
 
 (given that `f a = pure a'`, `f b = pure b'` etc.)
@@ -1069,10 +1040,9 @@ of `f`.
 
 **Marble diagram (without monadic effects):**
 
-```
+```lean
 it                          ---a --b --c --d -e ----⊥
 it.mapWithPostcondition     ---a'--b'--c'--d'-e'----⊥
-
 ```
 
 (given that `f a = pure a'`, `f b = pure b'` etc.)
@@ -1099,10 +1069,9 @@ values in `ULift β`. Requires a `MonadLift m (ULiftT n)` instance.
 
 **Marble diagram:**
 
-```
+```lean
 it            ---a    ----b    ---c    --d    ---⊥
 it.uLift n    ---.up a----.up b---.up c--.up d---⊥
-
 ```
 
 **Termination properties:**
@@ -1255,10 +1224,9 @@ In situations where `f` is monadic, use `filterM` instead.
 
 **Marble diagram (without monadic effects):**
 
-```
+```lean
 it            ---a--b--c--d-e--⊥
 it.filter     ---a-----c-------⊥
-
 ```
 
 (given that `f a = f c = true` and `f b = f d = d e = false`)
@@ -1288,10 +1256,9 @@ If `f` is pure, then the simpler variant `it.filter` can be used instead.
 
 **Marble diagram (without monadic effects):**
 
-```
+```lean
 it             ---a--b--c--d-e--⊥
 it.filterM     ---a-----c-------⊥
-
 ```
 
 (given that `f a = f c = pure true` and `f b = f d = d e = pure false`)
@@ -1325,10 +1292,9 @@ of `f`.
 
 **Marble diagram (without monadic effects):**
 
-```
+```lean
 it                             ---a--b--c--d-e--⊥
 it.filterWithPostcondition     ---a-----c-------⊥
-
 ```
 
 (given that `f a = f c = pure true` and `f b = f d = d e = pure false`)
@@ -1359,10 +1325,9 @@ In situations where `f` is monadic, use `filterMapM` instead.
 
 **Marble diagram:**
 
-```
+```lean
 it               ---a --b--c --d-e--⊥
 it.filterMap     ---a'-----c'-------⊥
-
 ```
 
 (given that `f a = some a'`, `f c = c'` and `f b = f d = d e = none`)
@@ -1393,10 +1358,9 @@ If `f` is pure, then the simpler variant `it.filterMap` can be used instead.
 
 **Marble diagram (without monadic effects):**
 
-```
+```lean
 it                ---a --b--c --d-e--⊥
 it.filterMapM     ---a'-----c'-------⊥
-
 ```
 
 (given that `f a = pure (some a)'`, `f c = pure (some c')` and `f b = f d = d e = pure none`)
@@ -1433,10 +1397,9 @@ of `f`.
 
 **Marble diagram (without monadic effects):**
 
-```
+```lean
 it                                ---a --b--c --d-e--⊥
 it.filterMapWithPostcondition     ---a'-----c'-------⊥
-
 ```
 
 (given that `f a = pure (some a)'`, `f c = pure (some c')` and `f b = f d = d e = pure none`)
@@ -1469,11 +1432,10 @@ the `zip` iterator will also terminate.
 
 **Marble diagram:**
 
-```
+```lean
 left               --a        ---b        --c
 right                 --x         --y        --⊥
 left.zip right     -----(a, x)------(b, y)-----⊥
-
 ```
 
 **Termination properties:**

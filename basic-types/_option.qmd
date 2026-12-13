@@ -8,12 +8,11 @@ Options as Nullability
 
 The function `Std.HashMap.get?` looks up a specified key `a : α` inside a `HashMap α β`:
 
-```
+```lean
 Std.HashMap.get?.{u, v} {α : Type u} {β : Type v}
   [BEq α] [Hashable α]
   (m : HashMap α β) (a : α) :
   Option β
-
 ```
 
 Because there is no way to know in advance whether the key is actually in the map, the return type is `Option β`, where `none` means the key was not in the map, and `some b` means that the key was found and `b` is the value retrieved.
@@ -71,9 +70,13 @@ Optional values, which are either `some` around a value from the underlying type
 `Option` can represent nullable types or computations that might fail. In the codomain of a function
 type, it can also represent partiality.
 
-No value.
+```lean
+Option.none.{u} {α : Type u} : Option α
+```
 
-Some value of type `α`.
+```lean
+Option.some.{u} {α : Type u} (val : α) : Option α
+```
 
 ### Coercions {#The-Lean-Language-Reference--Basic-Types--Optional-Values--Coercions}
 
@@ -300,12 +303,11 @@ This function only requires `m` to be an applicative functor.
 
 Example:
 
-```
+```lean
 #eval show IO (Option String) from
   Option.sequence <| some do
     IO.println "hello"
     return "world"
-
 ```
 
 ```
@@ -313,9 +315,8 @@ hello
 
 ```
 
-```
+```lean
 some "world"
-
 ```
 
 Recover from failing `Option` computations with a handler function.
@@ -379,24 +380,20 @@ value.
 
 Examples:
 
-```
+```lean
 #eval ((some 5).forM set : StateM Nat Unit).run 0
-
 ```
 
-```
+```lean
 ((), 5)
-
 ```
 
-```
+```lean
 #eval (none.forM (fun x : Nat => set x) : StateM Nat Unit).run 0
-
 ```
 
-```
+```lean
 ((), 0)
-
 ```
 
 Apply a function to an optional value, if present.
@@ -470,10 +467,9 @@ equivalent to that of `Option.bind`.
 
 Examples:
 
-```
+```lean
 def attach (v : Option α) : Option { y : α // v = some y } :=
   v.pbind fun x h => some ⟨x, h⟩
-
 ```
 
 ```
@@ -481,9 +477,8 @@ def attach (v : Option α) : Option { y : α // v = some y } :=
 
 ```
 
-```
+```lean
 some ⟨3, ⋯⟩
-
 ```
 
 ```
@@ -491,9 +486,8 @@ some ⟨3, ⋯⟩
 
 ```
 
-```
+```lean
 none
-
 ```
 
 Given an optional value and a function that can be applied when the value is `some`, returns the
@@ -506,10 +500,9 @@ equivalent to that of `Option.elim`.
 
 Examples:
 
-```
+```lean
 def attach (v : Option α) : Option { y : α // v = some y } :=
   v.pelim none fun x h => some ⟨x, h⟩
-
 ```
 
 ```
@@ -517,9 +510,8 @@ def attach (v : Option α) : Option { y : α // v = some y } :=
 
 ```
 
-```
+```lean
 some ⟨3, ⋯⟩
-
 ```
 
 ```
@@ -527,9 +519,8 @@ some ⟨3, ⋯⟩
 
 ```
 
-```
+```lean
 none
-
 ```
 
 Given a function from the elements of `α` that satisfy `p` to `β` and a proof that an optional value
@@ -537,10 +528,9 @@ satisfies `p` if it's present, applies the function to the value.
 
 Examples:
 
-```
+```lean
 def attach (v : Option α) : Option { y : α // v = some y } :=
   v.pmap (fun a (h : a ∈ v) => ⟨_, h⟩) (fun _ h => h)
-
 ```
 
 ```
@@ -548,9 +538,8 @@ def attach (v : Option α) : Option { y : α // v = some y } :=
 
 ```
 
-```
+```lean
 some ⟨3, ⋯⟩
-
 ```
 
 ```
@@ -558,7 +547,6 @@ some ⟨3, ⋯⟩
 
 ```
 
-```
+```lean
 none
-
 ```

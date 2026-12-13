@@ -292,6 +292,10 @@ to get anything out of the hash map.
 Two hash maps are equivalent in the sense of `Equiv` iff
 all the keys and values are equal.
 
+```lean
+Std.HashMap.Equiv.mk.{u, v}
+```
+
 Internal implementation detail of the hash map
 
 Equivalence
@@ -492,12 +496,20 @@ instance is lawful, i.e., if `a == b` implies `a = b`.
 Dependent hash maps, in which keys may occur in their values' types, are available as
 `Std.Data.Raw.DHashMap`.
 
+```lean
+Std.HashMap.Raw.mk.{u, v}
+```
+
 Internal implementation detail of the hash map
 
 Well-formedness predicate for hash maps. Users of `HashMap` will not need to interact with this.
 Users of `HashMap.Raw` will need to provide proofs of `WF` to lemmas and should use lemmas
 `WF.empty` and `WF.insert` (which are always named exactly like the operations they are about) to
 show that map operations preserve well-formedness.
+
+```lean
+Std.HashMap.Raw.WF.mk.{u, v}
+```
 
 Internal implementation detail of the hash map
 
@@ -548,6 +560,10 @@ to get anything out of the hash map.
 
 Two hash maps are equivalent in the sense of `Equiv` iff
 all the keys and values are equal.
+
+```lean
+Std.DHashMap.Equiv.mk.{u, v}
+```
 
 Internal implementation detail of the hash map
 
@@ -737,6 +753,10 @@ should be an equivalence relation and `a == b` should imply `hash a = hash b` (s
 `EquivBEq` and `LawfulHashable` typeclasses). Both of these conditions are automatic if the BEq
 instance is lawful, i.e., if `a == b` implies `a = b`.
 
+```lean
+Std.DHashMap.Raw.mk.{u, v}
+```
+
 The number of mappings present in the hash map
 
 Internal implementation detail of the hash map
@@ -747,35 +767,145 @@ like `WF.empty` and `WF.insert` (which are always named exactly like the operati
 to show that map operations preserve well-formedness. The constructors of this type are internal
 implementation details and should not be accessed by users.
 
-Internal implementation detail of the hash map
+```lean
+Std.DHashMap.Raw.WF.wf.{u, v} {α : Type u} {β : α → Type v}
+  [BEq α] [Hashable α] {m : Std.DHashMap.Raw α β} :
+  0 < m.buckets.size →
+    (∀ [EquivBEq α] [LawfulHashable α],
+        Std.DHashMap.Internal.Raw.WFImp m) →
+      m.WF
+```
 
-Internal implementation detail of the hash map
+```lean
+Std.DHashMap.Raw.WF.emptyWithCapacity₀.{u, v} {α : Type u}
+  {β : α → Type v} [BEq α] [Hashable α] {c : Nat} :
+  (Std.DHashMap.Internal.Raw₀.emptyWithCapacity c).val.WF
+```
 
-Internal implementation detail of the hash map
+```lean
+Std.DHashMap.Raw.WF.insert₀.{u, v} {α : Type u}
+  {β : α → Type v} [BEq α] [Hashable α]
+  {m : Std.DHashMap.Raw α β} {h : 0 < m.buckets.size}
+  {a : α} {b : β a} :
+  m.WF →
+    (Std.DHashMap.Internal.Raw₀.insert ⟨m, h⟩ a b).val.WF
+```
 
-Internal implementation detail of the hash map
+```lean
+Std.DHashMap.Raw.WF.containsThenInsert₀.{u, v} {α : Type u}
+  {β : α → Type v} [BEq α] [Hashable α]
+  {m : Std.DHashMap.Raw α β} {h : 0 < m.buckets.size}
+  {a : α} {b : β a} :
+  m.WF →
+    (Std.DHashMap.Internal.Raw₀.containsThenInsert ⟨m, h⟩ a
+            b).snd.val.WF
+```
 
-Internal implementation detail of the hash map
+```lean
+Std.DHashMap.Raw.WF.containsThenInsertIfNew₀.{u, v}
+  {α : Type u} {β : α → Type v} [BEq α] [Hashable α]
+  {m : Std.DHashMap.Raw α β} {h : 0 < m.buckets.size}
+  {a : α} {b : β a} :
+  m.WF →
+    (Std.DHashMap.Internal.Raw₀.containsThenInsertIfNew
+            ⟨m, h⟩ a b).snd.val.WF
+```
 
-Internal implementation detail of the hash map
+```lean
+Std.DHashMap.Raw.WF.erase₀.{u, v} {α : Type u}
+  {β : α → Type v} [BEq α] [Hashable α]
+  {m : Std.DHashMap.Raw α β} {h : 0 < m.buckets.size}
+  {a : α} :
+  m.WF → (Std.DHashMap.Internal.Raw₀.erase ⟨m, h⟩ a).val.WF
+```
 
-Internal implementation detail of the hash map
+```lean
+Std.DHashMap.Raw.WF.insertIfNew₀.{u, v} {α : Type u}
+  {β : α → Type v} [BEq α] [Hashable α]
+  {m : Std.DHashMap.Raw α β} {h : 0 < m.buckets.size}
+  {a : α} {b : β a} :
+  m.WF →
+    (Std.DHashMap.Internal.Raw₀.insertIfNew ⟨m, h⟩ a
+          b).val.WF
+```
 
-Internal implementation detail of the hash map
+```lean
+Std.DHashMap.Raw.WF.getThenInsertIfNew?₀.{u, v} {α : Type u}
+  {β : α → Type v} [BEq α] [Hashable α] [LawfulBEq α]
+  {m : Std.DHashMap.Raw α β} {h : 0 < m.buckets.size}
+  {a : α} {b : β a} :
+  m.WF →
+    (Std.DHashMap.Internal.Raw₀.getThenInsertIfNew? ⟨m, h⟩ a
+            b).snd.val.WF
+```
 
-Internal implementation detail of the hash map
+```lean
+Std.DHashMap.Raw.WF.filter₀.{u, v} {α : Type u}
+  {β : α → Type v} [BEq α] [Hashable α]
+  {m : Std.DHashMap.Raw α β} {h : 0 < m.buckets.size}
+  {f : (a : α) → β a → Bool} :
+  m.WF → (Std.DHashMap.Internal.Raw₀.filter f ⟨m, h⟩).val.WF
+```
 
-Internal implementation detail of the hash map
+```lean
+Std.DHashMap.Raw.WF.constGetThenInsertIfNew?₀.{u, v}
+  {α : Type u} {β : Type v} [BEq α] [Hashable α]
+  {m : Std.DHashMap.Raw α fun x => β}
+  {h : 0 < m.buckets.size} {a : α} {b : β} :
+  m.WF →
+    (Std.DHashMap.Internal.Raw₀.Const.getThenInsertIfNew?
+            ⟨m, h⟩ a b).snd.val.WF
+```
 
-Internal implementation detail of the hash map
+```lean
+Std.DHashMap.Raw.WF.modify₀.{u, v} {α : Type u}
+  {β : α → Type v} [BEq α] [Hashable α] [LawfulBEq α]
+  {m : Std.DHashMap.Raw α β} {h : 0 < m.buckets.size}
+  {a : α} {f : β a → β a} :
+  m.WF →
+    (Std.DHashMap.Internal.Raw₀.modify ⟨m, h⟩ a f).val.WF
+```
 
-Internal implementation detail of the hash map
+```lean
+Std.DHashMap.Raw.WF.constModify₀.{u, v} {α : Type u}
+  {β : Type v} [BEq α] [Hashable α]
+  {m : Std.DHashMap.Raw α fun x => β}
+  {h : 0 < m.buckets.size} {a : α} {f : β → β} :
+  m.WF →
+    (Std.DHashMap.Internal.Raw₀.Const.modify ⟨m, h⟩ a
+          f).val.WF
+```
 
-Internal implementation detail of the hash map
+```lean
+Std.DHashMap.Raw.WF.alter₀.{u, v} {α : Type u}
+  {β : α → Type v} [BEq α] [Hashable α] [LawfulBEq α]
+  {m : Std.DHashMap.Raw α β} {h : 0 < m.buckets.size}
+  {a : α} {f : Option (β a) → Option (β a)} :
+  m.WF →
+    (Std.DHashMap.Internal.Raw₀.alter ⟨m, h⟩ a f).val.WF
+```
 
-Internal implementation detail of the hash map
+```lean
+Std.DHashMap.Raw.WF.constAlter₀.{u, v} {α : Type u}
+  {β : Type v} [BEq α] [Hashable α]
+  {m : Std.DHashMap.Raw α fun x => β}
+  {h : 0 < m.buckets.size} {a : α}
+  {f : Option β → Option β} :
+  m.WF →
+    (Std.DHashMap.Internal.Raw₀.Const.alter ⟨m, h⟩ a
+          f).val.WF
+```
 
-Internal implementation detail of the hash map
+```lean
+Std.DHashMap.Raw.WF.inter₀.{u, v} {α : Type u}
+  {β : α → Type v} [BEq α] [Hashable α]
+  {m₁ m₂ : Std.DHashMap.Raw α β} {h₁ : 0 < m₁.buckets.size}
+  {h₂ : 0 < m₂.buckets.size} :
+  m₁.WF →
+    m₂.WF →
+      (Std.DHashMap.Internal.Raw₀.inter ⟨m₁, h₁⟩
+            ⟨m₂, h₂⟩).val.WF
+```
 
 ### Extensional Hash Maps {#ExtHashMap}
 
@@ -1112,6 +1242,10 @@ be used in nested inductive types. For these use cases, `Std.Data.HashSet.Raw` a
 `Std.Data.HashSet.Raw.WF` unbundle the invariant from the hash set. When in doubt, prefer
 `HashSet` over `HashSet.Raw`.
 
+```lean
+Std.HashSet.mk.{u}
+```
+
 Internal implementation detail of the hash set.
 
 #### Creation {#The-Lean-Language-Reference--Basic-Types--Maps-and-Sets--Hash-Sets--Creation}
@@ -1132,6 +1266,10 @@ for all `a`.
 The number of elements present in the set
 
 Two hash sets are equivalent in the sense of `Equiv` iff all their values are equal.
+
+```lean
+Std.HashSet.Equiv.mk.{u}
+```
 
 Internal implementation detail of the hash map
 
@@ -1252,12 +1390,20 @@ should be an equivalence relation and `a == b` should imply `hash a = hash b` (s
 `EquivBEq` and `LawfulHashable` typeclasses). Both of these conditions are automatic if the BEq
 instance is lawful, i.e., if `a == b` implies `a = b`.
 
+```lean
+Std.HashSet.Raw.mk.{u}
+```
+
 Internal implementation detail of the hash set.
 
 Well-formedness predicate for hash sets. Users of `HashSet` will not need to interact with this.
 Users of `HashSet.Raw` will need to provide proofs of `WF` to lemmas and should use lemmas like
 `WF.empty` and `WF.insert` (which are always named exactly like the operations they are about) to
 show that set operations preserve well-formedness.
+
+```lean
+Std.HashSet.Raw.WF.mk.{u}
+```
 
 Internal implementation detail of the hash set
 
@@ -1287,6 +1433,10 @@ These hash sets contain a bundled well-formedness invariant, which means that th
 be used in nested inductive types. For these use cases, `Std.HashSet.Raw` and
 `Std.HashSet.Raw.WF` unbundle the invariant from the hash set. When in doubt, prefer
 `HashSet` or `ExtHashSet` over `HashSet.Raw`.
+
+```lean
+Std.ExtHashSet.mk.{u}
+```
 
 Internal implementation detail of the hash set.
 
@@ -1773,6 +1923,10 @@ To avoid expensive copies, users should make sure that the tree map is used line
 Internally, the tree maps are represented as size-bounded trees, a type of self-balancing binary
 search tree with efficient order statistic lookups.
 
+```lean
+Std.TreeMap.Raw.mk.{u, v}
+```
+
 Internal implementation detail of the tree map.
 
 Well-formedness predicate for tree maps. Users of `TreeMap` will not need to interact with
@@ -1780,6 +1934,10 @@ this. Users of `TreeMap.Raw` will need to provide proofs of `WF` to lemmas and s
 like `WF.empty` and `WF.insert` (which are always named exactly like the operations they are about)
 to show that map operations preserve well-formedness. The constructors of this type are internal
 implementation details and should not be accessed by users.
+
+```lean
+Std.TreeMap.Raw.WF.mk.{u, v}
+```
 
 Internal implementation detail of the tree map.
 
@@ -2011,6 +2169,10 @@ To avoid expensive copies, users should make sure that the tree map is used line
 Internally, the tree maps are represented as size-bounded trees, a type of self-balancing binary
 search tree with efficient order statistic lookups.
 
+```lean
+Std.DTreeMap.Raw.mk.{u, v}
+```
+
 Internal implementation detail of the tree map.
 
 Well-formedness predicate for tree maps. Users of `DTreeMap` will not need to interact with
@@ -2018,6 +2180,10 @@ this. Users of `DTreeMap.Raw` will need to provide proofs of `WF` to lemmas and 
 like `WF.empty` and `WF.insert` (which are always named exactly like the operations they are about)
 to show that map operations preserve well-formedness. The constructors of this type are internal
 implementation details and should not be accessed by users.
+
+```lean
+Std.DTreeMap.Raw.WF.mk.{u, v}
+```
 
 Internal implementation detail of the tree map.
 
@@ -2269,6 +2435,10 @@ To avoid expensive copies, users should make sure that the tree set is used line
 Internally, the tree sets are represented as size-bounded trees, a type of self-balancing binary
 search tree with efficient order statistic lookups.
 
+```lean
+Std.TreeSet.Raw.mk.{u}
+```
+
 Internal implementation detail of the tree set.
 
 Well-formedness predicate for tree sets. Users of `TreeSet` will not need to interact with
@@ -2276,5 +2446,9 @@ this. Users of `TreeSet.Raw` will need to provide proofs of `WF` to lemmas and s
 like `WF.empty` and `WF.insert` (which are always named exactly like the operations they are about)
 to show that set operations preserve well-formedness. The constructors of this type are internal
 implementation details and should not be accessed by users.
+
+```lean
+Std.TreeSet.Raw.WF.mk.{u}
+```
 
 Internal implementation detail of the tree map.

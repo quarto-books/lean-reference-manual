@@ -30,6 +30,10 @@ Runs an `EST` computation, in which mutable state and exceptions are the only si
 Mutable reference cells that contain values of type `α`. These cells can read from and mutated in
 the `ST σ` monad.
 
+```lean
+ST.Ref.mk
+```
+
 Creates a new mutable reference that contains the provided value `a`.
 
 #### Reading and Writing {#The-Lean-Language-Reference--IO--Mutable-References--State-Transformers--Reading-and-Writing}

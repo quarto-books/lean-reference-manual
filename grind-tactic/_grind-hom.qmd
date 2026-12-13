@@ -70,9 +70,13 @@ irrelevant instantiations.
 
 When debugging, homomorphism rewrites can be observed by setting `trace.grind.hom` or `trace.grind.hom.pred` to `true`.
 
-enable/disable tracing for the given module and submodules
+```lean
+false
+```
 
-enable/disable tracing for the given module and submodules
+```lean
+false
+```
 
 Very Small Integers
 

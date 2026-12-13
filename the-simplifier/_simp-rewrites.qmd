@@ -37,11 +37,10 @@ x z : β
 
 The default simp set contains `Prod.mk.injEq`, which shows the equivalence of the two statements:
 
-```
+```lean
 Prod.mk.injEq.{u, v} {α : Type u} {β : Type v} (fst : α) (snd : β) :
   ∀ (fst_1 : α) (snd_1 : β),
     ((fst, snd) = (fst_1, snd_1)) = (fst = fst_1 ∧ snd = snd_1)
-
 ```
 
 In addition to rewrite rules, `simp` has a number of built-in reduction rules, [controlled by the `config` parameter](the-simplifier.qmd#simp-config). Even when the simp set is empty, `simp` can replace `let`-bound variables with their values, reduce `match` expressions whose *discriminants* are constructor applications, reduce structure projections applied to constructors, or apply lambdas to their arguments.

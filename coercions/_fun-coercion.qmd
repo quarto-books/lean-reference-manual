@@ -10,6 +10,10 @@ The second parameter to `CoeFun` is an output parameter that determines the resu
 `f` does not have a function type.
 `CoeFun` instances apply to `CoeOut` as well.
 
+```lean
+CoeFun.mk.{u, v}
+```
+
 Coerces a value `f : α` to type `γ f`, which should be either be a
 function type or another `CoeFun` type, in order to resolve a mistyped
 application `f x`.

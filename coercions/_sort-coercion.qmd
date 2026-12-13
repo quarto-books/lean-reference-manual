@@ -11,6 +11,10 @@ triggered when `a : α` appears in a place where a type is expected, like
 `(x : a)` or `a → a`.
 `CoeSort` instances apply to `CoeOut` as well.
 
+```lean
+CoeSort.mk.{u, v}
+```
+
 Coerces a value of type `α` to `β`, which must be a universe.
 
 Explicit Coercion to Sorts

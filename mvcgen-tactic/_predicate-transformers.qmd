@@ -16,9 +16,8 @@ A predicate over states, where each state is defined by a list of component stat
 
 Example:
 
-```
+```lean
 SPred [Nat, Bool] = (Nat → Bool → ULift Prop)
-
 ```
 
 Ordinary propositions that do not mention the state can be used as stateful predicates by adding a trivial universal quantification. This is written with the syntax `⌜P⌝`, which is syntactic sugar for `SPred.pure`.
@@ -138,13 +137,19 @@ The “shape” of the postconditions that are used to reason about a monad.
 
 A postcondition shape is an abstraction of many possible monadic effects, based on the structure of pure functions that can simulate them. The postcondition shape of a monad is given by its `WP` instance. This shape is used to determine both its `Assertion`s and its `PostCond`s.
 
-The assertions and postconditions in this monad use neither state nor exceptions.
+```lean
+Std.Do.PostShape.pure.{u} : PostShape
+```
 
-The assertions in this monad may mention the current value of a state of type `σ`, and
-postconditions may mention the state's final value.
+```lean
+Std.Do.PostShape.arg.{u} (σ : Type u) :
+  PostShape → PostShape
+```
 
-The postconditions in this monad include assertions about exceptional values of type `ε` that
-result from premature termination.
+```lean
+Std.Do.PostShape.except.{u} (ε : Type u) :
+  PostShape → PostShape
+```
 
 Extracts the list of state types under `PostShape.arg` constructors, discarding exception types.
 
@@ -258,6 +263,10 @@ A predicate transformer is a function from postconditions for some postcondition
 The type of predicate transformers for a given `ps : PostShape` and return type `α : Type`. A
 predicate transformer `x : PredTrans ps α` is a function that takes a postcondition `Q : PostCond α ps` and returns a precondition `x.apply Q : Assertion ps`.
 
+```lean
+Std.Do.PredTrans.mk.{u}
+```
+
 The function implementing the predicate transformer.
 
 The predicate transformer is conjunctive: `t (Q₁ ∧ₚ Q₂) ⊣⊢ₛ t Q₁ ∧ t Q₂`.
@@ -307,6 +316,10 @@ transformer `PredTrans ps α`. The monad `m` determines `ps : PostShape`.
 
 For practical reasoning, an instance of `WPMonad m ps` is typically needed in addition to `WP m ps`.
 
+```lean
+Std.Do.WP.mk.{u, v}
+```
+
 Interpret a monadic program `x : m α` in terms of a predicate transformer `PredTrans ps α`.
 
 Weakest Preconditions
@@ -323,6 +336,10 @@ A monad with weakest preconditions (`WP`) that is also a monad morphism, preserv
 In practice, `mvcgen` is not useful for reasoning about programs in a monad that is without a
 `WPMonad` instance. The specification lemmas for `Pure.pure` and `Bind.bind`, as well as those for
 operators like `Functor.map`, require that their monad have a `WPMonad` instance.
+
+```lean
+Std.Do.WPMonad.mk.{u, v}
+```
 
 `WP.wp` preserves `pure`.
 
@@ -533,6 +550,10 @@ A pointer at a specific location in a list. List cursors are used in loop invari
 
 Moving the cursor to the left or right takes time linear in the current position of the cursor, so
 this data structure is not appropriate for run-time code.
+
+```lean
+List.Cursor.mk.{u}
+```
 
 The elements before to the current position in the list.
 
