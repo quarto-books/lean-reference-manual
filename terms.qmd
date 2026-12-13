@@ -1,0 +1,29 @@
+# Terms {#terms}
+
+**Terms** are the principal means of writing mathematics and programs in Lean. The *elaborator* translates them to Lean's minimal core language, which is then checked by the kernel and compiled for execution. The syntax of terms is [arbitrarily extensible](language-extension.qmd#syntax-ext); this chapter documents the term syntax that Lean provides out-of-the-box.
+
+{{< include terms/_identifiers-and-resolution.qmd >}}
+
+{{< include terms/_function-types.qmd >}}
+
+{{< include terms/_function-terms.qmd >}}
+
+{{< include terms/_function-application.qmd >}}
+
+{{< include terms/_numeric-literals.qmd >}}
+
+{{< include terms/_structures-and-constructors.qmd >}}
+
+{{< include terms/_if-then-else.qmd >}}
+
+{{< include terms/_pattern-matching.qmd >}}
+
+{{< include terms/_holes.qmd >}}
+
+{{< include terms/_type-ascription.qmd >}}
+
+{{< include terms/_quotation-and-antiquotation.qmd >}}
+
+{{< include terms/_do-notation.qmd >}}
+
+{{< include terms/_proofs.qmd >}}

@@ -1,0 +1,5 @@
+## Attributes as Modifiers {#The-Lean-Language-Reference--Attributes--Attributes-as-Modifiers}
+
+Attributes can be added to declarations as a [declaration modifier](definitions.qmd#declaration-modifiers). They are placed between the documentation comment and the visibility modifiers.
+
+Attributes

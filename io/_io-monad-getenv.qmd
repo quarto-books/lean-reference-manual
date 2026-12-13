@@ -1,0 +1,4 @@
+## Environment Variables {#io-monad-getenv}
+
+Returns the value of the environment variable `var`, or `none` if it is not present in the
+environment.

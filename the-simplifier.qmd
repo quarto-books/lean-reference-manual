@@ -1,0 +1,17 @@
+# The Simplifier {#the-simplifier}
+
+The simplifier is one of the most-used features of Lean. It performs inside-out rewriting of terms based on a database of simplification rules. The simplifier is highly configurable, and a number of tactics use it in different ways.
+
+{{< include the-simplifier/_simp-tactic-naming.qmd >}}
+
+{{< include the-simplifier/_simp-rewrites.qmd >}}
+
+{{< include the-simplifier/_simp-sets.qmd >}}
+
+{{< include the-simplifier/_simp-normal-forms.qmd >}}
+
+{{< include the-simplifier/_terminal-simp.qmd >}}
+
+{{< include the-simplifier/_simp-config.qmd >}}
+
+{{< include the-simplifier/_simp-vs-rw.qmd >}}

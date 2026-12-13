@@ -1,0 +1,45 @@
+# Basic Types {#basic-types}
+
+Lean includes a number of built-in types that are specially supported by the compiler. Some, such as `Nat`, additionally have special support in the kernel. Other types don't have special compiler support *per se*, but rely in important ways on the internal representation of types for performance reasons.
+
+{{< include basic-types/_nat.qmd >}}
+
+{{< include basic-types/_int.qmd >}}
+
+{{< include basic-types/_fin.qmd >}}
+
+{{< include basic-types/_fixed-ints.qmd >}}
+
+{{< include basic-types/_bitvec.qmd >}}
+
+{{< include basic-types/_float.qmd >}}
+
+{{< include basic-types/_char.qmd >}}
+
+{{< include basic-types/_string.qmd >}}
+
+{{< include basic-types/_the-unit-type.qmd >}}
+
+{{< include basic-types/_empty.qmd >}}
+
+{{< include basic-types/_booleans.qmd >}}
+
+{{< include basic-types/_option.qmd >}}
+
+{{< include basic-types/_tuples.qmd >}}
+
+{{< include basic-types/_sum-types.qmd >}}
+
+{{< include basic-types/_list.qmd >}}
+
+{{< include basic-types/_array.qmd >}}
+
+{{< include basic-types/_bytearray.qmd >}}
+
+{{< include basic-types/_ranges.qmd >}}
+
+{{< include basic-types/_maps.qmd >}}
+
+{{< include basic-types/_subtype.qmd >}}
+
+{{< include basic-types/_thunk.qmd >}}

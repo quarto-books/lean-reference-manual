@@ -1,0 +1,9 @@
+# Namespaces and Sections {#namespaces-sections}
+
+Names are organized into hierarchical **namespaces**, which are collections of names. Namespaces are the primary means of organizing APIs in Lean: they provide an ontology of operations, grouping related items. Additionally, while this is not done by giving them names in the namespace, the effects of features such as [syntax extensions](language-extension.qmd#language-extension), *instances*, and *attributes* can be attached to a namespace.
+
+Sorting operations into namespaces organizes libraries conceptually, from a global perspective. Any given Lean file will, however, typically not use all names equally. *Sections* provide a means of ordering a local view of the globally-available collection of names, as well as a way to precisely control the scope of compiler options along with language extensions, instances, and attributes. They also allow parameters shared by many declarations to be declared centrally and propagated as needed using the `variable` command.
+
+{{< include namespaces-sections/_namespaces.qmd >}}
+
+{{< include namespaces-sections/_scopes.qmd >}}

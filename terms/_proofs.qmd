@@ -1,0 +1,3 @@
+## Proofs {#The-Lean-Language-Reference--Terms--Proofs}
+
+The syntax for invoking tactics (`by`) is described in [the section on proofs](tactics.qmd#by).

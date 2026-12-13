@@ -1,0 +1,9 @@
+## Options {#tactic-language-options}
+
+These options affect the meaning of tactics.
+
+enable using custom eliminators in the `induction` and `cases` tactics defined using the `@[induction_eliminator]` and `@[cases_eliminator]` attributes
+
+in the `rw` and `simp` tactics, if an instance implicit argument is assigned, do not try to synthesize instance.
+
+When tracing is enabled, calls to `simp` or `dsimp` will print an equivalent `simp only` call.

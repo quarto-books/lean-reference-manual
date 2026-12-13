@@ -1,0 +1,103 @@
+# Release Notes {#release-notes .unnumbered}
+
+This section provides release notes about recent versions of Lean. When updating to a new version, please read the corresponding release notes. They may contain advice that will help you understand the differences with the previous version and upgrade your projects.
+
+{{< include releases/_v4.37.0.qmd >}}
+
+{{< include releases/_v4.36.0.qmd >}}
+
+{{< include releases/_v4.35.0.qmd >}}
+
+{{< include releases/_v4.34.1.qmd >}}
+
+{{< include releases/_v4.34.0.qmd >}}
+
+{{< include releases/_v4.33.1.qmd >}}
+
+{{< include releases/_v4.33.0.qmd >}}
+
+{{< include releases/_v4.32.2.qmd >}}
+
+{{< include releases/_v4.32.1.qmd >}}
+
+{{< include releases/_v4.32.0.qmd >}}
+
+{{< include releases/_v4.31.0.qmd >}}
+
+{{< include releases/_v4.30.0.qmd >}}
+
+{{< include releases/_v4.29.1.qmd >}}
+
+{{< include releases/_v4.29.0.qmd >}}
+
+{{< include releases/_v4.28.1.qmd >}}
+
+{{< include releases/_v4.28.0.qmd >}}
+
+{{< include releases/_v4.27.0.qmd >}}
+
+{{< include releases/_v4.26.0.qmd >}}
+
+{{< include releases/_v4.25.1.qmd >}}
+
+{{< include releases/_v4.25.0.qmd >}}
+
+{{< include releases/_v4.24.0.qmd >}}
+
+{{< include releases/_v4.23.0.qmd >}}
+
+{{< include releases/_v4.22.0.qmd >}}
+
+{{< include releases/_v4.21.0.qmd >}}
+
+{{< include releases/_v4.20.0.qmd >}}
+
+{{< include releases/_v4.19.0.qmd >}}
+
+{{< include releases/_v4.18.0.qmd >}}
+
+{{< include releases/_v4.17.0.qmd >}}
+
+{{< include releases/_v4.16.0.qmd >}}
+
+{{< include releases/_v4.15.0.qmd >}}
+
+{{< include releases/_v4.14.0.qmd >}}
+
+{{< include releases/_v4.13.0.qmd >}}
+
+{{< include releases/_v4.12.0.qmd >}}
+
+{{< include releases/_v4.11.0.qmd >}}
+
+{{< include releases/_v4.10.0.qmd >}}
+
+{{< include releases/_v4.9.0.qmd >}}
+
+{{< include releases/_v4.8.0.qmd >}}
+
+{{< include releases/_v4.7.0.qmd >}}
+
+{{< include releases/_v4.6.0.qmd >}}
+
+{{< include releases/_v4.5.0.qmd >}}
+
+{{< include releases/_v4.4.0.qmd >}}
+
+{{< include releases/_v4.3.0.qmd >}}
+
+{{< include releases/_v4.2.0.qmd >}}
+
+{{< include releases/_v4.1.0.qmd >}}
+
+{{< include releases/_v4.0.0.qmd >}}
+
+{{< include releases/_v4.0.0-m5.qmd >}}
+
+{{< include releases/_v4.0.0-m4.qmd >}}
+
+{{< include releases/_v4.0.0-m3.qmd >}}
+
+{{< include releases/_v4.0.0-m2.qmd >}}
+
+{{< include releases/_v4.0.0-m1.qmd >}}

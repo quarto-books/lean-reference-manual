@@ -1,0 +1,11 @@
+# Basic Propositions {#basic-props}
+
+With the exception of implication and universal quantification, logical connectives and quantifiers are implemented as *inductive types* in the `Prop` universe. In some sense, the connectives described in this chapter are not special—they could be implemented by any user. However, these basic connectives are used pervasively in the standard library and built-in proof automation tools.
+
+{{< include basic-props/_true-false.qmd >}}
+
+{{< include basic-props/_logical-connectives.qmd >}}
+
+{{< include basic-props/_quantifiers.qmd >}}
+
+{{< include basic-props/_propositional-equality.qmd >}}

@@ -1,0 +1,3 @@
+## Structures and Constructors {#The-Lean-Language-Reference--Terms--Structures-and-Constructors}
+
+[Anonymous constructors](type-system.qmd#anonymous-constructor-syntax) and [structure instance syntax](type-system.qmd#structure-constructors) are described in their respective sections.

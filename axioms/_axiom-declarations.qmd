@@ -1,0 +1,7 @@
+## Axiom Declarations {#axiom-declarations}
+
+Axioms declarations include a name and a type:
+
+Axiom Declarations
+
+Axioms declarations may be modified with all possible [declaration modifiers](definitions.qmd#declaration-modifiers). Documentation comments, attributes, `private`, and `protected` have the same meaning as for other declarations. The modifiers `partial`, `nonrec`, `noncomputable` and `unsafe` have no effect.

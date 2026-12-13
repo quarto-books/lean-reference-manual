@@ -1,0 +1,45 @@
+project:
+  type: book
+
+book:
+  title: "The Lean Language Reference"
+  chapters:
+    - index.qmd
+    - introduction.qmd
+    - elaboration-and-compilation.qmd
+    - interaction.qmd
+    - type-system.qmd
+    - files.qmd
+    - namespaces-sections.qmd
+    - definitions.qmd
+    - axioms.qmd
+    - attributes.qmd
+    - type-classes.qmd
+    - coercions.qmd
+    - runtime.qmd
+    - terms.qmd
+    - tactics.qmd
+    - the-simplifier.qmd
+    - grind-tactic.qmd
+    - vcgen-tactic.qmd
+    - mvcgen-tactic.qmd
+    - monads-and-do.qmd
+    - basic-props.qmd
+    - basic-types.qmd
+    - io.qmd
+    - iterators.qmd
+    - lean-as-a-library.qmd
+    - language-extension.qmd
+    - build-tools-and-distribution.qmd
+    - linters.qmd
+    - external-kernels.qmd
+    - ValidatingProofs.qmd
+    - error-explanations.qmd
+    - releases.qmd
+    - platforms.qmd
+    - the-index.qmd
+
+format:
+  html:
+    theme: cosmo
+    toc: true

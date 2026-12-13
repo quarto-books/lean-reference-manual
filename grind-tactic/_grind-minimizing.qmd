@@ -1,0 +1,5 @@
+## Minimizing `grind` calls {#grind-minimizing}
+
+The `grind only [...]` tactic invokes `grind` with a limited set of theorems, which can improve performance. Calls to `grind only` can be conveniently constructed using `grind?`, which automatically records the theorems used by `grind` and suggests a suitable `grind only` or [script](grind-tactic.qmd#grind-interactive).
+
+These theorems will typically include a symbol prefix such as `=`, `←`, or `→`, indicating the pattern that triggered the instantiation. See the [section on E-matching](grind-tactic.qmd#e-matching) for details. Some theorems may be labelled with a `usr` prefix, which indicates that a custom pattern was used.

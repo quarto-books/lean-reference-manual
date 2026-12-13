@@ -1,0 +1,5 @@
+# Supported Platforms {#platforms .unnumbered}
+
+{{< include platforms/_tier-1.qmd >}}
+
+{{< include platforms/_tier-2.qmd >}}

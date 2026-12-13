@@ -1,0 +1,25 @@
+# The `vcgen` tactic {#vcgen-tactic}
+
+Tutorials
+
+- Verifying Imperative Programs Using `vcgen`
+
+The `vcgen` tactic implements a *verification condition generator*: It breaks down a goal involving a program, for example one written using Lean's imperative `do` notation, into a number of smaller **verification conditions** (*VCs*) that are sufficient to prove the goal. In addition to a reference that describes the use of `vcgen`, this chapter includes a tutorial that can be read independently of the reference.
+
+In order to use the `vcgen` tactic, `Std.WP` and `Std.Tactic.Do` must be imported and the namespaces `Std.WP` and `Lean.Order` must be opened. The dependency on `Lean.Order` is a temporary measure: this namespace holds the [order theory behind `partial_fixpoint`](definitions.qmd#partial-fixpoint-theory), which is yet to move into `Std`.
+
+Verification Condition Generation
+
+Generates *verification conditions* for the current goal.
+
+The `until` clause stops verification condition generation at the first goal that matches the provided pattern. The `invariants` clause allows *loop invariants* to be specified. These invariants are used during verification condition generation and can inform the simplification and automation passes. By default, all the hypotheses that `vcgen` introduces, the program's intermediate states, and the resulting verification conditions are simplified according to the `vcgen_simp` set. The `simp` clause adds further theorems. Simplification can be switched off by setting the `simp` flag to `false`. Because `vcgen` shares much of its implementation with `grind`, the `with` clause allows either an [`interactive `](grind-tactic.qmd#grind-interactive)grind` tactic` or an ordinary tactic to be applied in all generated verification conditions.
+
+{{< include vcgen-tactic/_overview.qmd >}}
+
+{{< include vcgen-tactic/_predicate-transformers.qmd >}}
+
+{{< include vcgen-tactic/_vcgen-verification-conditions.qmd >}}
+
+{{< include vcgen-tactic/_enabling-vcgen-for-monads.qmd >}}
+
+{{< include vcgen-tactic/_vcgen-discharging.qmd >}}

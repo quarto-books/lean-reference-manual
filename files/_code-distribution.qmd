@@ -1,0 +1,5 @@
+## Packages, Libraries, and Targets {#code-distribution}
+
+Lean modules are organized into **packages**, which are units of code distribution. A *package* may contain multiple libraries or executables.
+
+Code in a package that is intended for use by other Lean packages is organized into *libraries*. Code that is intended to be compiled and run as independent programs is organized into *executables*. Packages, libraries, and executables are described in detail in the section on [Lake, the standard Lean build tool](build-tools-and-distribution.qmd#lake).

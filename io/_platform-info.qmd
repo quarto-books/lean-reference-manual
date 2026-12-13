@@ -1,0 +1,11 @@
+## System and Platform Information {#platform-info}
+
+The word size of the current platform, which may be 64 or 32 bits.
+
+The LLVM target triple of the current platform. Empty if missing when Lean was compiled.
+
+Is the current platform Windows?
+
+Is the current platform macOS?
+
+Is the current platform [Emscripten](https://emscripten.org/)?
